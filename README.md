@@ -26641,3 +26641,668 @@ Next, open your `package.json` and identify:
 5. Project module type, if declared.
 
 You do not need to install additional packages for this exercise.
+
+
+## **Final Assessment**
+
+# **Section 1: JavaScript language fundamentals**
+
+### **Q1. What is the difference between&#x20;**`undefined`**&#x20;and an undeclared variable?**
+
+`undefined` means a variable exists but has no assigned value.
+
+An undeclared variable has no accessible declaration in the current scope.
+
+```
+let employee;
+
+console.log(employee); // undefined
+
+console.log(salary);   // ReferenceError
+```
+
+### **Q2. What is the difference between&#x20;**`Object.is()`**&#x20;and&#x20;**`===`**?**
+
+Both compare values, but they differ in two important edge cases.
+
+```
+console.log(NaN === NaN);       // false
+console.log(Object.is(NaN, NaN)); // true
+
+console.log(+0 === -0);         // true
+console.log(Object.is(+0, -0)); // false
+```
+
+Use `Object.is()` when you need these distinctions.
+
+### **Q3. What is the difference between&#x20;**`null`**&#x20;and an empty object?**
+
+```
+const a = null;
+const b = {};
+
+console.log(a); // null
+console.log(b); // {}
+```
+
+- `null` represents an intentional absence of an object value.
+- `{}` is an existing object with no own properties.
+
+### **Q4. What is the difference between&#x20;**`for...in`**&#x20;and&#x20;**`for...of`**?**
+
+`for...in` iterates over enumerable property keys.
+
+`for...of` iterates over values from an iterable.
+
+```
+const employees = ["Rahul", "Priya"];
+
+for (const index in employees) {
+    console.log(index);
+}
+
+// 0
+// 1
+
+for (const employee of employees) {
+    console.log(employee);
+}
+
+// Rahul
+// Priya
+```
+
+Use `for...of` for array values. Be careful with `for...in` because it can include inherited enumerable properties.
+
+### **Q5. What is the difference between&#x20;**`Object.keys()`**&#x20;and&#x20;**`Reflect.ownKeys()`**?**
+
+```
+const id = Symbol("id");
+
+const employee = {
+    name: "Rahul",
+    [id]: 101
+};
+
+console.log(Object.keys(employee));
+// ["name"]
+
+console.log(Reflect.ownKeys(employee));
+// ["name", Symbol(id)]
+```
+
+`Object.keys()` returns own enumerable string keys.
+
+`Reflect.ownKeys()` returns all own string and Symbol keys, including non-enumerable ones.
+
+# **Section 2: Functions and objects**
+
+### **Q6. What is the difference between a function declaration and a function expression?**
+
+Function declaration:
+
+```
+function greet() {
+    return "Hello";
+}
+```
+
+Function expression:
+
+```
+const greet = function () {
+    return "Hello";
+};
+```
+
+Function declarations are initialized during the relevant scope's instantiation phase and can generally be called before their declaration in that scope.
+
+Function expressions depend on the variable declaration and assignment.
+
+### **Q7. What is the difference between&#x20;**`Object.create()`**&#x20;and a class constructor?**
+
+`Object.create()` creates an object with a specified prototype.
+
+```
+const employeePrototype = {
+    greet() {
+        console.log("Hello");
+    }
+};
+
+const employee = Object.create(employeePrototype);
+
+employee.greet();
+```
+
+A class provides a structured syntax for creating objects and defining methods and inheritance.
+
+```
+class Employee {
+    greet() {
+        console.log("Hello");
+    }
+}
+
+const employee = new Employee();
+
+employee.greet();
+```
+
+Both use JavaScript's prototype system.
+
+### **Q8. What happens when you use&#x20;**`delete`**&#x20;on an object property?**
+
+```
+const employee = {
+    name: "Rahul",
+    salary: 45000
+};
+
+delete employee.salary;
+
+console.log(employee);
+```
+
+Output:
+
+```
+{ name: "Rahul" }
+```
+
+`delete` removes a configurable own property.
+
+It does not delete a variable declaration.
+
+### **Q9. What is the difference between&#x20;**`Object.freeze()`**&#x20;and&#x20;**`const`**?**
+
+```
+const employee = {
+    name: "Rahul"
+};
+
+employee.name = "Priya"; // Allowed
+
+employee = {}; // TypeError
+```
+
+`const` prevents reassignment of the variable binding.
+
+`Object.freeze()` prevents modification of an object's own properties at the top level.
+
+```
+const employee = Object.freeze({
+    name: "Rahul"
+});
+
+employee.name = "Priya"; // Fails to modify
+```
+
+Freezing is shallow unless you recursively freeze nested objects.
+
+# **Section 3: Asynchronous JavaScript**
+
+### **Q10. What is the difference between a microtask and a task?**
+
+Microtasks include:
+
+- Promise callbacks.
+- `queueMicrotask()` callbacks.
+- MutationObserver callbacks.
+
+Tasks include:
+
+- Timer callbacks.
+- Many user interaction event callbacks.
+- Other host-scheduled tasks.
+
+After a task completes, the browser generally processes the microtask queue before proceeding to a rendering opportunity or another task.
+
+Example:
+
+```
+console.log("A");
+
+setTimeout(() => {
+    console.log("B");
+}, 0);
+
+Promise.resolve().then(() => {
+    console.log("C");
+});
+
+console.log("D");
+```
+
+Output:
+
+```
+A
+D
+C
+B
+```
+
+Why?
+
+1. Synchronous code runs first.
+2. The Promise callback enters the microtask queue.
+3. The timer callback enters a task queue.
+4. Microtasks run before the next timer task.
+
+### **Q11. Does&#x20;**`setTimeout(fn, 0)`**&#x20;execute immediately?**
+
+No.
+
+It schedules a timer callback for a later task.
+
+The callback runs after the current synchronous work and relevant microtasks, subject to browser scheduling and timer rules.
+
+### **Q12. What is the difference between&#x20;**`Promise.all()`**&#x20;and&#x20;**`Promise.allSettled()`**?**
+
+`Promise.all()` rejects when one input rejects.
+
+`Promise.allSettled()` waits until every input settles and reports each outcome.
+
+```
+const results = await Promise.allSettled([
+    Promise.resolve("Success"),
+    Promise.reject("Failed")
+]);
+
+console.log(results);
+```
+
+The result contains one fulfilled entry and one rejected entry.
+
+### **Q13. What is the difference between concurrency and parallelism?**
+
+Concurrency means multiple operations make progress during overlapping periods.
+
+Parallelism means multiple operations execute at the same time.
+
+For example:
+
+- JavaScript can manage multiple asynchronous network requests concurrently.
+- Web Workers can execute JavaScript in separate threads, allowing parallel computation.
+
+### **Q14. What is a race condition in frontend applications?**
+
+A race condition occurs when the order of asynchronous completion affects the result.
+
+Example:
+
+- Search request A starts.
+- Search request B starts.
+- B finishes first.
+- A finishes later and overwrites B's result.
+
+Use cancellation, request identifiers or latest-result checks to prevent stale updates.
+
+# **Section 4: Browser and DOM**
+
+### **Q15. What is the difference between the DOM and BOM?**
+
+DOM means Document Object Model.
+
+It represents the document as a tree of nodes.
+
+BOM means Browser Object Model.
+
+It refers broadly to browser-provided objects such as:
+
+- `window`
+- `location`
+- `history`
+- `navigator`
+- `screen`
+
+The DOM provides document manipulation APIs. The BOM provides browser environment APIs.
+
+### **Q16. What is the difference between&#x20;**`DOMContentLoaded`**&#x20;and&#x20;**`load`**?**
+
+`DOMContentLoaded` fires after the HTML has been parsed and deferred scripts have executed.
+
+`load` fires after the page and its dependent resources, such as images and stylesheets, have loaded.
+
+```
+document.addEventListener("DOMContentLoaded", () => {
+    console.log("HTML parsed");
+});
+
+window.addEventListener("load", () => {
+    console.log("Page resources loaded");
+});
+```
+
+### **Q17. What is event delegation?**
+
+Event delegation attaches one listener to a parent instead of attaching listeners to many child elements.
+
+```
+document.querySelector("#employeeList")
+    .addEventListener("click", (event) => {
+
+        const button = event.target.closest(".delete-button");
+
+        if (!button) return;
+
+        console.log("Delete employee");
+    });
+```
+
+This also works for matching child elements added later.
+
+### **Q18. What causes layout thrashing?**
+
+Repeatedly alternating DOM writes and layout-dependent reads can force the browser to calculate layout repeatedly.
+
+Problematic pattern:
+
+```
+element.style.width = "200px";
+
+console.log(element.offsetWidth);
+
+element.style.height = "100px";
+
+console.log(element.offsetHeight);
+```
+
+A better approach is to group DOM writes and perform necessary reads separately.
+
+This reduces unnecessary layout calculations.
+
+# **Section 5: Networking and security**
+
+### **Q19. What is the difference between HTTP and HTTPS?**
+
+HTTP is an application-layer protocol used for web communication.
+
+HTTPS is HTTP protected by TLS.
+
+TLS provides:
+
+- Encryption.
+- Integrity protection.
+- Server authentication through certificates.
+
+### **Q20. What is the difference between 401 and 403?**
+
+`401 Unauthorized` means valid authentication credentials are missing or not accepted.
+
+`403 Forbidden` means the server refuses access to the requested resource.
+
+The user might be authenticated but lack permission.
+
+### **Q21. Does CORS protect an API from unauthorized access?**
+
+No.
+
+CORS controls whether browser JavaScript from one origin is allowed to read responses from another origin.
+
+It does not replace server-side authentication or authorization.
+
+An API must validate access independently.
+
+### **Q22. What is the difference between XSS and CSRF?**
+
+XSS injects malicious script into a trusted website's execution context.
+
+CSRF tricks a user's browser into sending an unwanted authenticated request to another site.
+
+Defences differ:
+
+- XSS: safe output handling, sanitization, CSP.
+- CSRF: SameSite cookies, CSRF tokens and origin checks.
+
+# **Section 6: Data, storage and memory**
+
+### **Q23. What is the difference between localStorage and IndexedDB?**
+
+| localStorage                   | IndexedDB                            |
+| ------------------------------ | ------------------------------------ |
+| Synchronous API                | Asynchronous API                     |
+| Stores strings                 | Stores structured data               |
+| Simple key-value storage       | Object stores and indexes            |
+| Suitable for small preferences | Suitable for larger application data |
+
+### **Q24. What causes a memory leak?**
+
+A memory leak occurs when an application retains objects that it no longer needs.
+
+Examples:
+
+- Unremoved event listeners.
+- Unclosed timers or intervals.
+- Growing collections.
+- Detached DOM elements retained by references.
+- Closures holding unnecessary data.
+
+### **Q25. What is garbage collection?**
+
+Garbage collection is automatic memory management.
+
+A JavaScript engine identifies objects that are no longer reachable from its roots and reclaims their memory.
+
+Circular references alone do not cause memory leaks in modern reachability-based garbage collectors.
+
+# **Section 7: Build tools and project workflow**
+
+### **Q26. What is the difference between development and production builds?**
+
+Development builds prioritize fast feedback, debugging and source updates.
+
+Production builds prioritize optimized output, smaller files and deployment.
+
+### **Q27. What is tree shaking?**
+
+Tree shaking removes unused code from a production build when the bundler can determine it is safe.
+
+### **Q28. What is the difference between a dependency and a devDependency?**
+
+A dependency is needed by the application at runtime.
+
+A devDependency is primarily needed during development, testing or building.
+
+### **Q29. Why should environment variables not contain frontend secrets?**
+
+Vite-exposed variables are included in the client application.
+
+Users can inspect the generated JavaScript and discover those values.
+
+Never put private credentials or secret API keys in frontend environment variables.
+
+# **Section 8: Coding readiness**
+
+These final problems check whether you understand the main JavaScript building blocks used in coding interviews.
+
+### **Q30. Find the first non-repeating character.**
+
+Input:
+
+```
+"swiss"
+```
+
+Expected output:
+
+```
+w
+```
+
+Solution:
+
+```
+function firstNonRepeating(str) {
+    const frequency = new Map();
+
+    for (const char of str) {
+        frequency.set(
+            char,
+            (frequency.get(char) || 0) + 1
+        );
+    }
+
+    for (const char of str) {
+        if (frequency.get(char) === 1) {
+            return char;
+        }
+    }
+
+    return null;
+}
+
+console.log(firstNonRepeating("swiss"));
+```
+
+Explanation:
+
+1. Count every character.
+2. Traverse the string again.
+3. Return the first character with frequency one.
+
+Time complexity: O(n).
+
+Auxiliary space: O(k), where k is the number of distinct characters.
+
+### **Q31. Remove duplicates from an array.**
+
+Input:
+
+```
+[1, 2, 2, 3, 4, 4, 5]
+```
+
+Expected output:
+
+```
+[1, 2, 3, 4, 5]
+```
+
+Solution:
+
+```
+function removeDuplicates(arr) {
+    return [...new Set(arr)];
+}
+
+console.log(removeDuplicates([1, 2, 2, 3, 4, 4, 5]));
+```
+
+Explanation:
+
+A Set stores unique values and preserves their insertion order.
+
+Time complexity: Expected O(n).
+
+Auxiliary space: O(n).
+
+### **Q32. Find the second-largest distinct number.**
+
+Input:
+
+```
+[10, 5, 20, 8, 20, 15]
+```
+
+Expected output:
+
+```
+15
+```
+
+Solution:
+
+```
+function secondLargest(arr) {
+    let largest = -Infinity;
+    let second = -Infinity;
+
+    for (const num of arr) {
+        if (num > largest) {
+            second = largest;
+            largest = num;
+        } else if (num < largest && num > second) {
+            second = num;
+        }
+    }
+
+    return second === -Infinity ? null : second;
+}
+
+console.log(secondLargest([10, 5, 20, 8, 20, 15]));
+```
+
+Explanation:
+
+- Track the largest number.
+- Track the second-largest distinct number.
+- Update both as you traverse the array.
+
+Time complexity: O(n).
+
+Auxiliary space: O(1).
+
+This solution assumes the input contains finite numbers. It returns `null` when there is no second-largest distinct value.
+
+### **Q33. Check whether two strings are anagrams.**
+
+Input:
+
+```
+"listen"
+"silent"
+```
+
+Expected output:
+
+```
+true
+```
+
+Solution:
+
+```
+function areAnagrams(str1, str2) {
+    if (str1.length !== str2.length) {
+        return false;
+    }
+
+    const frequency = new Map();
+
+    for (const char of str1) {
+        frequency.set(
+            char,
+            (frequency.get(char) || 0) + 1
+        );
+    }
+
+    for (const char of str2) {
+        const count = frequency.get(char) || 0;
+
+        if (count === 0) {
+            return false;
+        }
+
+        frequency.set(char, count - 1);
+    }
+
+    return true;
+}
+
+console.log(areAnagrams("listen", "silent"));
+```
+
+Explanation:
+
+1. Count the characters in the first string.
+2. Decrease the counts using the second string.
+3. If a character is missing, return false.
+4. Otherwise, the strings are anagrams.
+
+Time complexity: O(n).
+
+Auxiliary space: O(k), where k is the number of distinct characters.
+
+This version compares exact characters and case. It does not normalize spaces, punctuation or letter case.
