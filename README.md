@@ -27306,3 +27306,4336 @@ Time complexity: O(n).
 Auxiliary space: O(k), where k is the number of distinct characters.
 
 This version compares exact characters and case. It does not normalize spaces, punctuation or letter case.
+
+
+## **JavaScript Internationalization and Unicode Text Processing**
+
+Let's start with a basic problem.
+
+Suppose you have this JavaScript string:
+
+```
+const text = "Hello 😊";
+console.log(text.length);
+```
+
+You might expect the length to be `7`, because it contains five letters, one space and one emoji.
+
+But JavaScript prints:
+
+```
+8
+```
+
+Why?
+
+To understand this, we need to learn how JavaScript stores and processes text.
+
+## **How JavaScript represents strings**
+
+JavaScript uses UTF-16 encoding to represent strings.
+
+UTF-16 represents text using 16-bit code units.
+
+A code unit is a basic unit JavaScript uses when storing and processing a string.
+
+Consider:
+
+```
+const name = "A";
+
+console.log(name.length); // 1
+```
+
+The letter `A` uses one UTF-16 code unit.
+
+Now consider:
+
+```
+const emoji = "😊";
+
+console.log(emoji.length); // 2
+```
+
+The emoji uses two UTF-16 code units.
+
+This explains why `length` does not always return the number of visible characters.
+
+## **Unicode, code points and code units**
+
+These three terms are important.
+
+Unicode
+
+Unicode is a universal standard that assigns a unique number to characters used by different writing systems.
+
+Examples:
+
+- `A` has Unicode code point U+0041.
+- `₹` has Unicode code point U+20B9.
+- `😊` has Unicode code point U+1F60A.
+
+Code point
+
+A code point is the number assigned to a Unicode character.
+
+JavaScript provides `codePointAt()` to retrieve a code point.
+
+```
+const text = "😊";
+
+console.log(text.codePointAt(0).toString(16));
+// 1f60a
+```
+
+Code unit
+
+A code unit is the 16-bit unit used by UTF-16.
+
+JavaScript provides `charCodeAt()` to retrieve a code unit.
+
+```
+const text = "😊";
+
+console.log(text.charCodeAt(0).toString(16));
+// d83d
+
+console.log(text.charCodeAt(1).toString(16));
+// de0a
+```
+
+The emoji is represented by two code units called a surrogate pair.
+
+**How the emoji is represented**
+
+# **D83D**
+
+High surrogate
+
+# **DE0A**
+
+Low surrogate
+
+Together, these two code units represent 😊, Unicode code point U+1F60A.
+
+## **Why string.length sometimes gives unexpected results**
+
+Let's compare three strings.
+
+```
+const a = "A";
+const b = "😊";
+const c = "𐐷";
+
+console.log(a.length); // 1
+console.log(b.length); // 2
+console.log(c.length); // 2
+```
+
+The first character uses one code unit. The other two use surrogate pairs.
+
+Remember:
+
+`string.length` counts UTF-16 code units, not visible characters.
+
+## **Iterating over Unicode characters**
+
+A common mistake is using a traditional `for` loop.
+
+```
+const text = "A😊B";
+
+for (let i = 0; i < text.length; i++) {
+    console.log(text[i]);
+}
+```
+
+Output:
+
+```
+A
+� 
+�
+B
+```
+
+The emoji gets split into its two surrogate halves.
+
+Use `for...of` instead.
+
+```
+const text = "A😊B";
+
+for (const char of text) {
+    console.log(char);
+}
+```
+
+Output:
+
+```
+A
+😊
+B
+```
+
+`for...of` iterates over Unicode code points rather than individual UTF-16 code units.
+
+You can also use the spread operator:
+
+```
+const text = "A😊B";
+
+console.log([...text]);
+// ["A", "😊", "B"]
+
+console.log([...text].length);
+// 3
+```
+
+Important distinction: even code-point iteration does not always count user-perceived characters correctly. Some visible characters consist of multiple Unicode code points. We'll cover those next.
+
+## **Practical coding example**
+
+Problem: Count Unicode code points in a string.
+
+Solution:
+
+```
+function countCharacters(text) {
+    return [...text].length;
+}
+
+console.log(countCharacters("Hello"));
+// 5
+
+console.log(countCharacters("Hello 😊"));
+// 7
+
+console.log(countCharacters("A😊B"));
+// 3
+```
+
+Explanation:
+
+1. `[...text]` converts the string into an array of Unicode code points.
+2. `.length` counts the array elements.
+3. This avoids splitting surrogate pairs.
+
+Complexity:
+
+- Time: O(n)
+- Space: O(n)
+
+Here, n represents the number of Unicode code points.
+
+## **Interview questions with answers**
+
+Q1. What is the difference between `charAt()` and `codePointAt()`?
+
+Answer:
+
+`charAt()` returns a string containing one UTF-16 code unit.
+
+`codePointAt()` returns the Unicode code point beginning at the specified UTF-16 index.
+
+```
+const text = "😊";
+
+console.log(text.charAt(0)); 
+// First surrogate half
+
+console.log(text.codePointAt(0));
+// 128522
+```
+
+Q2. Why does `"😊".length` return 2?
+
+Answer:
+
+Because the emoji is outside the Basic Multilingual Plane and UTF-16 represents it using two code units.
+
+Q3. Does `[...text].length` always give the number of visible characters?
+
+Answer:
+
+No. It counts Unicode code points. A visible character sometimes consists of multiple code points.
+
+Q4. Which is better for Unicode iteration, a traditional `for` loop or `for...of`?
+
+Answer:
+
+`for...of` is better because it iterates over code points and preserves surrogate pairs.
+
+## **Important topic: Code points vs visible characters**
+
+Consider these strings:
+
+```
+const text1 = "é";
+const text2 = "e\u0301";
+```
+
+They look identical on screen.
+
+But their internal representations differ.
+
+- `text1` uses one Unicode code point, U+00E9.
+- `text2` uses two code points: U+0065 and U+0301.
+
+The second string combines the letter `e` with a combining acute accent.
+
+```
+console.log(text1.length); // 1
+console.log(text2.length); // 2
+
+console.log([...text1].length); // 1
+console.log([...text2].length); // 2
+```
+
+This introduces another concept: grapheme clusters.
+
+A grapheme cluster represents a user-perceived character. It might contain one or multiple Unicode code points.
+
+JavaScript provides `Intl.Segmenter` to split text into grapheme clusters.
+
+```
+const text = "e\u0301";
+
+const segmenter = new Intl.Segmenter(
+    "en",
+    { granularity: "grapheme" }
+);
+
+const characters = [...segmenter.segment(text)];
+
+console.log(characters.length);
+// 1
+```
+
+This correctly counts the combined `é` as one visible character.
+
+Another example:
+
+```
+const text = "😊👨‍👩‍👧‍👦";
+
+const segmenter = new Intl.Segmenter(
+    "en",
+    { granularity: "grapheme" }
+);
+
+console.log([...segmenter.segment(text)].length);
+// 2
+```
+
+The family emoji contains multiple code points joined together, but it is one grapheme cluster.
+
+**Three different ways to count text**
+
+| Method             | What it counts      |
+| ------------------ | ------------------- |
+| `text.length`      | UTF-16 code units   |
+| `[...text].length` | Unicode code points |
+| `Intl.Segmenter`   | Grapheme clusters   |
+
+## **Practical interview problem**
+
+Problem: Write a function that counts the number of user-perceived characters in a string.
+
+Solution:
+
+```
+function countVisibleCharacters(text) {
+    const segmenter = new Intl.Segmenter(
+        undefined,
+        { granularity: "grapheme" }
+    );
+
+    return [...segmenter.segment(text)].length;
+}
+
+console.log(countVisibleCharacters("Hello"));
+// 5
+
+console.log(countVisibleCharacters("😊"));
+// 1
+
+console.log(countVisibleCharacters("e\u0301"));
+// 1
+
+console.log(countVisibleCharacters("👨‍👩‍👧‍👦"));
+// 1
+```
+
+Explanation:
+
+- `Intl.Segmenter` splits text into grapheme clusters.
+- `granularity: "grapheme"` requests user-perceived character boundaries.
+- The spread operator converts the segments into an array.
+- `.length` returns the number of segments.
+
+Time complexity: O(n), where n is the length of the input text.
+
+Space complexity: O(n) for the resulting array.
+
+## **Unicode normalization**
+
+Two strings sometimes look identical but have different internal representations.
+
+For example:
+
+```
+const text1 = "é";
+const text2 = "e\u0301";
+
+console.log(text1 === text2);
+// false
+```
+
+Why?
+
+- `text1` contains one code point: U+00E9.
+- `text2` contains two code points: U+0065 and U+0301.
+
+JavaScript compares their underlying string sequences. It does not automatically treat them as equivalent.
+
+This creates problems in:
+
+- Search functionality.
+- Username comparisons.
+- Duplicate detection.
+- Text validation.
+- Sorting and filtering.
+
+### **The&#x20;**`normalize()`**&#x20;method**
+
+JavaScript provides `String.prototype.normalize()`.
+
+It supports four normalization forms:
+
+| Form | Meaning                     |
+| ---- | --------------------------- |
+| NFC  | Canonical composition       |
+| NFD  | Canonical decomposition     |
+| NFKC | Compatibility composition   |
+| NFKD | Compatibility decomposition |
+
+Let's understand each one.
+
+### **NFC: Canonical Composition**
+
+NFC combines characters into a composed form where one exists.
+
+```
+const text = "e\u0301";
+
+const result = text.normalize("NFC");
+
+console.log(result);
+console.log(result === "é");
+// true
+```
+
+### **NFD: Canonical Decomposition**
+
+NFD decomposes characters into their canonical components.
+
+```
+const text = "é";
+
+const result = text.normalize("NFD");
+
+console.log([...result]);
+// ["e", "́"]
+```
+
+The accented character becomes a base letter and a combining accent.
+
+### **NFKC: Compatibility Composition**
+
+NFKC also handles compatibility characters.
+
+For example, some full-width characters have compatibility equivalents.
+
+```
+const text = "ＡＢＣ";
+
+console.log(text.normalize("NFKC"));
+// ABC
+```
+
+### **NFKD: Compatibility Decomposition**
+
+NFKD decomposes compatibility characters into their compatibility equivalents.
+
+```
+const text = "Ａ";
+
+console.log(text.normalize("NFKD"));
+// A
+```
+
+### **When should you use normalization?**
+
+For ordinary text search, NFC is a sensible default when you want canonically equivalent text to compare consistently.
+
+```
+function areEquivalent(a, b) {
+    return a.normalize("NFC") === b.normalize("NFC");
+}
+
+console.log(areEquivalent("é", "e\u0301"));
+// true
+```
+
+For compatibility matching, NFKC or NFKD might help. But they can change distinctions that matter.
+
+For example, compatibility normalization can turn certain presentation or formatting characters into ordinary characters. Do not apply it blindly to passwords, legal text, source code or identifiers.
+
+Normalization also does not remove accents.
+
+```
+const text = "café";
+
+console.log(text.normalize("NFD"));
+// Still displays café
+```
+
+To remove combining marks for a search feature, you need an additional step:
+
+```
+function removeAccents(text) {
+    return text
+        .normalize("NFD")
+        .replace(/\p{M}/gu, "");
+}
+
+console.log(removeAccents("café"));
+// cafe
+```
+
+This is a search-oriented transformation. It is not appropriate for every language or every text-processing task.
+
+## **Advanced Unicode regular expressions**
+
+JavaScript regular expressions support Unicode property escapes.
+
+These help you identify character categories across writing systems.
+
+### **Common Unicode properties**
+
+| Pattern | Matches         |
+| ------- | --------------- |
+| `\p{L}` | Letters         |
+| `\p{N}` | Numbers         |
+| `\p{M}` | Combining marks |
+| `\p{P}` | Punctuation     |
+| `\p{S}` | Symbols         |
+| `\p{Z}` | Separators      |
+
+Use the `u` flag for Unicode-aware matching.
+
+```
+const text = "Hello नमस्ते 123";
+
+const letters = text.match(/\p{L}+/gu);
+
+console.log(letters);
+// ["Hello", "नमस्ते"]
+```
+
+The `+` means one or more consecutive matching characters.
+
+### **Match numbers from different writing systems**
+
+```
+const text = "Price: 123, मूल्य: १२३";
+
+console.log(text.match(/\p{N}+/gu));
+// ["123", "१२३"]
+```
+
+This is more comprehensive than ASCII-only digit matching.
+
+### **Match Greek letters**
+
+```
+const text = "Hello Ελληνικά";
+
+console.log(text.match(/\p{Script=Greek}+/gu));
+// ["Ελληνικά"]
+```
+
+### **Why&#x20;**`\w`**&#x20;and&#x20;**`\d`**&#x20;are limited**
+
+Many developers assume:
+
+- `\w` matches every language's letters.
+- `\d` matches every writing system's digits.
+
+That is not a safe assumption.
+
+In ordinary JavaScript regex usage:
+
+- `\w` primarily matches ASCII letters, digits and underscore.
+- `\d` matches ASCII digits `0` through `9`.
+
+For Unicode letters and numbers, use property escapes.
+
+### **The&#x20;**`u`**&#x20;and&#x20;**`v`**&#x20;flags**
+
+The `u` flag enables Unicode-aware regex behavior.
+
+Modern JavaScript also supports the `v` flag, which adds advanced Unicode set operations and string-property matching.
+
+Use `v` only when your target JavaScript environments support it.
+
+## **Locale-sensitive case conversion**
+
+Consider the letter `I`.
+
+In English:
+
+```
+console.log("INDIGO".toLowerCase());
+// indigo
+```
+
+But Turkish has two different lowercase forms:
+
+- `I` becomes `ı`.
+- `İ` becomes `i`.
+
+Use `toLocaleLowerCase()` when locale-specific casing matters.
+
+```
+console.log("INDIGO".toLocaleLowerCase("tr"));
+// ındıgo
+
+console.log("İSTANBUL".toLocaleLowerCase("tr"));
+// istanbul
+```
+
+Compare it with:
+
+```
+console.log("INDIGO".toLowerCase());
+// indigo
+```
+
+The result differs.
+
+### `toLowerCase()`**&#x20;vs&#x20;**`toLocaleLowerCase()`
+
+| Method                | Purpose                               |
+| --------------------- | ------------------------------------- |
+| `toLowerCase()`       | General Unicode lowercase conversion  |
+| `toLocaleLowerCase()` | Locale-sensitive lowercase conversion |
+
+Uppercase has the same distinction:
+
+```
+console.log("istanbul".toLocaleUpperCase("tr"));
+// ISTANBUL
+```
+
+### **Important Greek example**
+
+Greek sigma has different lowercase forms depending on its position.
+
+```
+console.log("ΟΣ".toLowerCase());
+// ος
+```
+
+The final sigma is `ς`, while the normal lowercase sigma is `σ`.
+
+This is an example of context-sensitive casing.
+
+### **Case conversion is not full Unicode case folding**
+
+Case folding is a more comprehensive process used for caseless text comparison.
+
+Lowercasing does not always produce a universal case-insensitive comparison key.
+
+For example, the German letter `ß` has special uppercase behavior:
+
+```
+console.log("straße".toUpperCase());
+// STRASSE
+```
+
+For internationalized search, define your matching rules carefully. Lowercasing alone is not a complete solution.
+
+## **Locale-aware sorting with Intl.Collator**
+
+Suppose you sort employee names:
+
+```
+const names = ["Zara", "Álvaro", "Ana", "Ömer"];
+
+console.log(names.sort());
+```
+
+JavaScript's default sorting compares strings by UTF-16 code units. It does not automatically follow the alphabetic rules of a particular language.
+
+Use `Intl.Collator`.
+
+```
+const names = ["Zara", "Álvaro", "Ana", "Ömer"];
+
+const collator = new Intl.Collator("en");
+
+names.sort((a, b) => collator.compare(a, b));
+
+console.log(names);
+```
+
+The collator applies locale-specific comparison rules.
+
+### **Numeric sorting**
+
+Consider:
+
+```
+const versions = ["Item 10", "Item 2", "Item 1"];
+
+versions.sort();
+
+console.log(versions);
+```
+
+Lexicographic sorting does not give the expected numeric order.
+
+Use:
+
+```
+const collator = new Intl.Collator("en", {
+    numeric: true
+});
+
+versions.sort(collator.compare);
+
+console.log(versions);
+// ["Item 1", "Item 2", "Item 10"]
+```
+
+### **Sensitivity options**
+
+`Intl.Collator` supports several comparison settings.
+
+| Option    | Behavior                                        |
+| --------- | ----------------------------------------------- |
+| `base`    | Ignores differences in base letters and accents |
+| `accent`  | Considers accents, ignores case                 |
+| `case`    | Considers case, generally ignores accents       |
+| `variant` | Considers both case and accents                 |
+
+Example:
+
+```
+const collator = new Intl.Collator("en", {
+    sensitivity: "base"
+});
+
+console.log(collator.compare("cafe", "café"));
+// 0
+```
+
+A result of `0` means the strings compare as equivalent under the selected options.
+
+### **Practical employee sorting**
+
+```
+const employees = [
+    { name: "Zara", salary: 50000 },
+    { name: "Álvaro", salary: 60000 },
+    { name: "Ana", salary: 45000 }
+];
+
+const collator = new Intl.Collator("en", {
+    sensitivity: "base"
+});
+
+employees.sort((a, b) =>
+    collator.compare(a.name, b.name)
+);
+
+console.log(employees);
+```
+
+This is useful when your application displays names from different languages.
+
+Remember, `sort()` mutates the original array. Use `[...employees].sort(...)` when you need to preserve it.
+
+## **Advanced number formatting with Intl.NumberFormat**
+
+Avoid manually adding commas or currency symbols.
+
+Different locales follow different formatting rules.
+
+```
+const number = 1234567.89;
+
+console.log(
+    new Intl.NumberFormat("en-IN").format(number)
+);
+// 12,34,567.89
+
+console.log(
+    new Intl.NumberFormat("en-US").format(number)
+);
+// 1,234,567.89
+```
+
+### **Currency formatting**
+
+```
+const salary = 75000;
+
+const formatter = new Intl.NumberFormat("en-IN", {
+    style: "currency",
+    currency: "INR"
+});
+
+console.log(formatter.format(salary));
+// ₹75,000.00
+```
+
+### **Percentage formatting**
+
+```
+const formatter = new Intl.NumberFormat("en-IN", {
+    style: "percent"
+});
+
+console.log(formatter.format(0.25));
+// 25%
+```
+
+Notice that `0.25` becomes `25%`.
+
+### **Unit formatting**
+
+```
+const formatter = new Intl.NumberFormat("en-US", {
+    style: "unit",
+    unit: "kilometer",
+    unitDisplay: "long"
+});
+
+console.log(formatter.format(25));
+// 25 kilometers
+```
+
+### **Controlling decimal places**
+
+```
+const formatter = new Intl.NumberFormat("en-IN", {
+    minimumFractionDigits: 2,
+    maximumFractionDigits: 2
+});
+
+console.log(formatter.format(1234.5));
+// 1,234.50
+```
+
+### **Significant digits**
+
+Significant digits control the total number of meaningful digits.
+
+```
+const formatter = new Intl.NumberFormat("en-US", {
+    maximumSignificantDigits: 4
+});
+
+console.log(formatter.format(12345.678));
+// 12,350
+```
+
+### **formatToParts()**
+
+Sometimes you need the individual components of a formatted number.
+
+```
+const formatter = new Intl.NumberFormat("en-IN", {
+    style: "currency",
+    currency: "INR"
+});
+
+console.log(formatter.formatToParts(75000));
+```
+
+The result is an array of objects containing parts such as:
+
+- Currency symbol.
+- Integer digits.
+- Group separators.
+- Decimal separator.
+- Fraction digits.
+
+This is useful when building custom financial displays without guessing where separators and currency symbols belong.
+
+## **Advanced date and time formatting**
+
+Use `Intl.DateTimeFormat` instead of manually assembling dates.
+
+```
+const date = new Date("2026-12-03T10:30:00Z");
+
+const formatter = new Intl.DateTimeFormat("en-IN", {
+    dateStyle: "long",
+    timeStyle: "short",
+    timeZone: "Asia/Kolkata"
+});
+
+console.log(formatter.format(date));
+```
+
+The output is localized for India and uses the specified time zone.
+
+### **Why timeZone matters**
+
+The same instant appears at different local times in different time zones.
+
+```
+const date = new Date("2026-12-03T10:30:00Z");
+
+const india = new Intl.DateTimeFormat("en-IN", {
+    timeZone: "Asia/Kolkata",
+    hour: "numeric",
+    minute: "2-digit"
+});
+
+const london = new Intl.DateTimeFormat("en-GB", {
+    timeZone: "Europe/London",
+    hour: "numeric",
+    minute: "2-digit"
+});
+
+console.log(india.format(date));
+console.log(london.format(date));
+```
+
+Both format the same instant. They display different local times.
+
+Important:
+
+- A locale controls formatting conventions.
+- A time zone controls how an instant maps to local clock time.
+- A JavaScript `Date` represents an instant in time, not a stored time zone.
+
+### **formatToParts()**
+
+```
+const formatter = new Intl.DateTimeFormat("en-IN", {
+    day: "2-digit",
+    month: "long",
+    year: "numeric"
+});
+
+console.log(
+    formatter.formatToParts(new Date())
+);
+```
+
+This gives you individual date components for custom rendering.
+
+## **More useful Intl APIs**
+
+JavaScript's internationalization API includes several other useful classes.
+
+### **Intl.RelativeTimeFormat**
+
+Formats relative time.
+
+```
+const formatter = new Intl.RelativeTimeFormat("en", {
+    numeric: "auto"
+});
+
+console.log(formatter.format(-1, "day"));
+// yesterday
+
+console.log(formatter.format(2, "day"));
+// in 2 days
+```
+
+### **Intl.ListFormat**
+
+Formats lists according to locale rules.
+
+```
+const formatter = new Intl.ListFormat("en", {
+    style: "long",
+    type: "conjunction"
+});
+
+console.log(formatter.format(["Vue", "React", "Angular"]));
+// Vue, React, and Angular
+```
+
+It also supports disjunction:
+
+```
+const formatter = new Intl.ListFormat("en", {
+    type: "disjunction"
+});
+
+console.log(formatter.format(["Tea", "Coffee"]));
+// Tea or Coffee
+```
+
+### **Intl.PluralRules**
+
+Determines the plural category for a number.
+
+```
+const rules = new Intl.PluralRules("en");
+
+console.log(rules.select(1));
+// one
+
+console.log(rules.select(5));
+// other
+```
+
+You can use this to select localized messages.
+
+```
+function getEmployeeMessage(count) {
+    const rules = new Intl.PluralRules("en");
+
+    return rules.select(count) === "one"
+        ? `${count} employee`
+        : `${count} employees`;
+}
+
+console.log(getEmployeeMessage(1));
+// 1 employee
+
+console.log(getEmployeeMessage(5));
+// 5 employees
+```
+
+Different languages have different plural categories. Do not assume every language follows English singular/plural rules.
+
+### **Intl.DisplayNames**
+
+Displays localized names for languages, regions and currencies.
+
+```
+const languages = new Intl.DisplayNames("en", {
+    type: "language"
+});
+
+console.log(languages.of("te"));
+// Telugu
+
+console.log(languages.of("hi"));
+// Hindi
+```
+
+### **Intl.Locale**
+
+Provides information about a locale identifier.
+
+```
+const locale = new Intl.Locale("en-IN");
+
+console.log(locale.language);
+// en
+
+console.log(locale.region);
+// IN
+```
+
+### **Intl.Segmenter**
+
+We already used it for grapheme clusters. It also supports word and sentence segmentation.
+
+```
+const text = "Hello world. Welcome to JavaScript.";
+
+const segmenter = new Intl.Segmenter("en", {
+    granularity: "word"
+});
+
+for (const item of segmenter.segment(text)) {
+    if (item.isWordLike) {
+        console.log(item.segment);
+    }
+}
+```
+
+This is useful for language-aware word segmentation. Splitting on spaces is not sufficient for every writing system.
+
+## **Locale identifiers and language negotiation**
+
+A locale identifier follows the BCP 47 language-tag format.
+
+Examples:
+
+- `en-US`: English, United States.
+- `en-IN`: English, India.
+- `te-IN`: Telugu, India.
+- `hi-IN`: Hindi, India.
+- `fr-FR`: French, France.
+- `ja-JP`: Japanese, Japan.
+
+You can inspect the browser's preferred languages:
+
+```
+console.log(navigator.language);
+console.log(navigator.languages);
+```
+
+For example, the browser might return:
+
+```
+en-IN
+["en-IN", "te-IN", "hi-IN"]
+```
+
+These values depend on the user's browser settings.
+
+When creating formatters, you can pass a locale explicitly:
+
+```
+const formatter = new Intl.NumberFormat("te-IN", {
+    style: "currency",
+    currency: "INR"
+});
+```
+
+Or allow the runtime's default locale:
+
+```
+const formatter = new Intl.NumberFormat();
+```
+
+For production applications, it is often better to use the user's selected application language rather than relying only on the browser default.
+
+## **Unicode security and data quality**
+
+Unicode introduces some subtle security risks.
+
+### **Confusable characters**
+
+Two characters can look similar but have different code points.
+
+For example, Latin `a` and Cyrillic `а` look almost identical.
+
+This creates risks in:
+
+- Usernames.
+- Domain names.
+- Account identification.
+- Search and duplicate detection.
+
+Do not assume two visually similar strings are identical.
+
+### **Bidirectional control characters**
+
+Some Unicode control characters influence how text is displayed from right to left or left to right.
+
+They are useful for legitimate multilingual text, but malicious use can make source code, filenames or messages appear misleading.
+
+### **Practical precautions**
+
+- Normalize text according to a clearly defined policy.
+- Validate identifiers on the server.
+- Do not treat visual similarity as proof of identity.
+- Avoid removing arbitrary Unicode characters.
+- Use established internationalization and security libraries for advanced identifier handling.
+- Preserve original user text when exact representation matters.
+
+## **Practical Employee Management System example**
+
+Let's combine several concepts.
+
+Requirements:
+
+1. Sort employee names using locale-aware comparison.
+2. Display salaries using Indian currency formatting.
+3. Display joining dates using Indian date formatting.
+4. Count visible characters in employee names.
+
+```
+const employees = [
+    {
+        name: "Ravi",
+        salary: 75000,
+        joiningDate: "2024-11-15"
+    },
+    {
+        name: "Álvaro",
+        salary: 85000,
+        joiningDate: "2023-06-10"
+    },
+    {
+        name: "Ananya",
+        salary: 65000,
+        joiningDate: "2025-01-20"
+    }
+];
+
+const collator = new Intl.Collator("en-IN", {
+    sensitivity: "base"
+});
+
+const currencyFormatter = new Intl.NumberFormat("en-IN", {
+    style: "currency",
+    currency: "INR",
+    maximumFractionDigits: 0
+});
+
+const dateFormatter = new Intl.DateTimeFormat("en-IN", {
+    day: "2-digit",
+    month: "short",
+    year: "numeric",
+    timeZone: "Asia/Kolkata"
+});
+
+const segmenter = new Intl.Segmenter("en-IN", {
+    granularity: "grapheme"
+});
+
+const sortedEmployees = [...employees].sort(
+    (a, b) => collator.compare(a.name, b.name)
+);
+
+for (const employee of sortedEmployees) {
+    const visibleCharacters =
+        [...segmenter.segment(employee.name)].length;
+
+    console.log({
+        name: employee.name,
+        salary: currencyFormatter.format(employee.salary),
+        joiningDate: dateFormatter.format(
+            new Date(`${employee.joiningDate}T00:00:00`)
+        ),
+        visibleCharacters
+    });
+}
+```
+
+This example combines Unicode-aware text processing with locale-specific formatting.
+
+## **Interview questions and answers**
+
+Q1. What is the difference between Unicode and UTF-16?
+
+Answer:
+
+Unicode assigns code points to characters. UTF-16 is an encoding that represents those code points using one or two 16-bit code units.
+
+Q2. Why does JavaScript string length return 2 for some emoji?
+
+Answer:
+
+Because those emoji require two UTF-16 code units.
+
+Q3. Does `Array.from()` count visible characters?
+
+Answer:
+
+No. It iterates over Unicode code points. Use `Intl.Segmenter` with `granularity: "grapheme"` to count grapheme clusters.
+
+Q4. What is the difference between NFC and NFD?
+
+Answer:
+
+NFC composes canonically equivalent sequences where possible. NFD decomposes them into canonical components.
+
+Q5. What is the difference between NFC and NFKC?
+
+Answer:
+
+NFC handles canonical equivalence. NFKC also applies compatibility transformations, which can remove distinctions such as certain presentation forms.
+
+Q6. Why should you use `Intl.Collator` instead of default sorting?
+
+Answer:
+
+Because default string sorting is based on UTF-16 code units. `Intl.Collator` applies locale-specific comparison rules and supports options such as numeric sorting and accent sensitivity.
+
+Q7. What is the difference between `toLowerCase()` and `toLocaleLowerCase()`?
+
+Answer:
+
+`toLowerCase()` performs general Unicode lowercase conversion. `toLocaleLowerCase()` applies locale-specific casing rules, such as Turkish dotted and dotless I.
+
+Q8. Does `Intl.NumberFormat` change the stored number?
+
+Answer:
+
+No. It formats a number for display. It does not change the underlying numeric value.
+
+Q9. Why should you specify a time zone in `Intl.DateTimeFormat`?
+
+Answer:
+
+Because the same instant displays at different local clock times in different time zones. Explicit time-zone selection makes the display predictable.
+
+Q10. What does `Intl.PluralRules` do?
+
+Answer:
+
+It determines the plural category for a number according to locale rules. It helps applications select the correct localized message.
+
+## **Coding problems with solutions**
+
+### **Problem 1: Count visible characters**
+
+```
+function countVisibleCharacters(text) {
+    const segmenter = new Intl.Segmenter(undefined, {
+        granularity: "grapheme"
+    });
+
+    return [...segmenter.segment(text)].length;
+}
+
+console.log(countVisibleCharacters("Hello 😊"));
+// 7
+
+console.log(countVisibleCharacters("👨‍👩‍👧‍👦"));
+// 1
+```
+
+### **Problem 2: Compare two strings after canonical normalization**
+
+```
+function compareNormalized(a, b) {
+    return a.normalize("NFC") === b.normalize("NFC");
+}
+
+console.log(compareNormalized("é", "e\u0301"));
+// true
+```
+
+### **Problem 3: Sort product names with numeric ordering**
+
+```
+function sortProducts(products) {
+    const collator = new Intl.Collator("en", {
+        numeric: true,
+        sensitivity: "base"
+    });
+
+    return [...products].sort(collator.compare);
+}
+
+console.log(
+    sortProducts(["Product 10", "Product 2", "Product 1"])
+);
+
+// ["Product 1", "Product 2", "Product 10"]
+```
+
+### **Problem 4: Format employee salaries**
+
+```
+function formatSalary(salary) {
+    return new Intl.NumberFormat("en-IN", {
+        style: "currency",
+        currency: "INR",
+        maximumFractionDigits: 0
+    }).format(salary);
+}
+
+console.log(formatSalary(125000));
+// ₹1,25,000
+```
+
+## **Advanced JavaScript Regular Expressions and Parsing**
+
+Regular expressions, commonly called regex, help you search, match, validate and extract patterns from text.
+
+You already know basic regex concepts. Now we'll cover the advanced features used in real applications and technical interviews.
+
+## **Review of basic regex syntax**
+
+A regular expression is a pattern used to match text.
+
+```
+const pattern = /hello/i;
+
+console.log(pattern.test("Hello World"));
+// true
+```
+
+Here:
+
+- `/hello/` defines the pattern.
+- `i` makes matching case-insensitive.
+- `test()` returns a Boolean.
+
+Common symbols:
+
+| Pattern | Meaning                                                          |
+| ------- | ---------------------------------------------------------------- |
+| `.`     | Any character except line terminators by default                 |
+| `^`     | Start of input                                                   |
+| `$`     | End of input                                                     |
+| `*`     | Zero or more                                                     |
+| `+`     | One or more                                                      |
+| `?`     | Zero or one                                                      |
+| `{n}`   | Exactly n repetitions                                            |
+| `{n,m}` | Between n and m repetitions                                      |
+| `[]`    | Character set                                                    |
+| `()`    | Capturing group                                                  |
+| `\d`    | ASCII digit                                                      |
+| `\s`    | Whitespace                                                       |
+| `\w`    | ASCII word character set, broadly letters, digits and underscore |
+
+Example:
+
+```
+const pattern = /^\d{3}-\d{4}$/;
+
+console.log(pattern.test("123-4567"));
+// true
+
+console.log(pattern.test("12-4567"));
+// false
+```
+
+The anchors ensure the entire string matches the pattern.
+
+## **Capturing groups**
+
+Parentheses create capturing groups.
+
+They let you extract specific parts of a match.
+
+```
+const text = "Employee: Ravi, ID: 105";
+
+const pattern = /Employee: (\w+), ID: (\d+)/;
+
+const result = text.match(pattern);
+
+console.log(result[0]);
+// Employee: Ravi, ID: 105
+
+console.log(result[1]);
+// Ravi
+
+console.log(result[2]);
+// 105
+```
+
+Explanation:
+
+- Group 1 captures the employee name.
+- Group 2 captures the employee ID.
+- `result[0]` contains the entire match.
+
+### **Non-capturing groups**
+
+Sometimes you need grouping without storing the captured value.
+
+Use `(?:...)`.
+
+```
+const pattern = /(?:Mr|Ms|Dr)\. (\w+)/;
+
+const result = "Dr. Ravi".match(pattern);
+
+console.log(result[0]);
+// Dr. Ravi
+
+console.log(result[1]);
+// Ravi
+```
+
+The prefix group is non-capturing. Only the name is captured.
+
+This is useful when you need grouping for alternatives or repetition but do not need the group value.
+
+## **Named capturing groups**
+
+Numbered groups become difficult to understand when a pattern has many captures.
+
+JavaScript supports named capturing groups.
+
+Syntax:
+
+```
+(?<name>pattern)
+```
+
+Example:
+
+```
+const text = "2026-12-03";
+
+const pattern =
+    /(?<year>\d{4})-(?<month>\d{2})-(?<day>\d{2})/;
+
+const result = text.match(pattern);
+
+console.log(result.groups.year);
+// 2026
+
+console.log(result.groups.month);
+// 12
+
+console.log(result.groups.day);
+// 03
+```
+
+You can also use named groups in replacement strings.
+
+```
+const text = "2026-12-03";
+
+const result = text.replace(
+    /(?<year>\d{4})-(?<month>\d{2})-(?<day>\d{2})/,
+    "$<day>/$<month>/$<year>"
+);
+
+console.log(result);
+// 03/12/2026
+```
+
+Named groups improve readability and reduce dependence on group positions.
+
+## **Backreferences**
+
+A backreference matches the same text previously captured by a group.
+
+Suppose you want to identify repeated words.
+
+```
+const text = "hello hello";
+
+const pattern = /\b(\w+)\s+\1\b/i;
+
+console.log(pattern.test(text));
+// true
+```
+
+Explanation:
+
+- `(\w+)` captures a word.
+- `\s+` matches one or more whitespace characters.
+- `\1` matches the exact text captured by group 1.
+- `\b` marks word boundaries.
+
+Another example:
+
+```
+const text = "2026-2026";
+
+const pattern = /^(\d{4})-\1$/;
+
+console.log(pattern.test(text));
+// true
+```
+
+The second four-digit section must match the first.
+
+### **Named backreferences**
+
+You can also reference named groups.
+
+```
+const pattern =
+    /^(?<word>\w+)\s+\k<word>$/i;
+
+console.log(pattern.test("hello hello"));
+// true
+
+console.log(pattern.test("hello world"));
+// false
+```
+
+`\k<word>` refers to the named group.
+
+## **Lookahead assertions**
+
+A lookahead checks what appears next without consuming those characters.
+
+There are two types.
+
+### **Positive lookahead**
+
+Syntax:
+
+```
+(?=pattern)
+```
+
+Example: Match a number only when it is followed by `USD`.
+
+```
+const text = "100 USD, 200 INR";
+
+const pattern = /\d+(?=\sUSD)/g;
+
+console.log(text.match(pattern));
+// ["100"]
+```
+
+The lookahead checks for ` USD`, but does not include it in the match.
+
+### **Negative lookahead**
+
+Syntax:
+
+```
+(?!pattern)
+```
+
+Example: Match numbers not followed by `USD`.
+
+```
+const text = "100 USD, 200 INR";
+
+const pattern = /\d+(?!\sUSD)/g;
+
+console.log(text.match(pattern));
+```
+
+Be careful with this pattern. The engine can backtrack and match a shorter digit sequence if the negative assertion succeeds there. A better pattern for this particular example is:
+
+```
+const pattern = /\b\d+\b(?!\sUSD)/g;
+
+console.log(text.match("100 USD, 200 INR"));
+// ["200"]
+```
+
+The word boundaries prevent partial-number matches.
+
+## **Lookbehind assertions**
+
+A lookbehind checks what appears before the match.
+
+### **Positive lookbehind**
+
+Syntax:
+
+```
+(?<=pattern)
+```
+
+Example: Extract numbers preceded by `₹`.
+
+```
+const text = "₹500 and $200";
+
+const pattern = /(?<=₹)\d+/g;
+
+console.log(text.match(pattern));
+// ["500"]
+```
+
+The currency symbol is checked but excluded from the matched text.
+
+### **Negative lookbehind**
+
+Syntax:
+
+```
+(?<!pattern)
+```
+
+Example: Match numbers not preceded by `₹`.
+
+```
+const text = "₹500 and $200";
+
+const pattern = /(?<!₹)\b\d+\b/g;
+
+console.log(text.match(pattern));
+// ["200"]
+```
+
+Lookbehind support is available in modern JavaScript engines. Check your target browser or runtime if you support older environments.
+
+## **Greedy and lazy quantifiers**
+
+This is one of the most important regex concepts.
+
+Consider:
+
+```
+const text = "<b>Hello</b><b>World</b>";
+
+console.log(text.match(/<b>.*<\/b>/)[0]);
+```
+
+Output:
+
+```
+<b>Hello</b><b>World</b>
+```
+
+Why?
+
+Because `*` is greedy. It tries to match as much text as possible while allowing the entire pattern to succeed.
+
+### **Lazy matching**
+
+Add `?` after a quantifier to make it lazy.
+
+```
+const text = "<b>Hello</b><b>World</b>";
+
+console.log(text.match(/<b>.*?<\/b>/g));
+```
+
+Output:
+
+```
+["<b>Hello</b>", "<b>World</b>"]
+```
+
+Comparison:
+
+| Greedy  | Lazy     |
+| ------- | -------- |
+| `*`     | `*?`     |
+| `+`     | `+?`     |
+| `?`     | `??`     |
+| `{2,5}` | `{2,5}?` |
+
+Greedy means maximum possible match.
+
+Lazy means minimum possible match that allows the rest of the pattern to succeed.
+
+Important: Lazy matching does not automatically make a regex faster or safer.
+
+Also, regex is not a reliable HTML parser. Nested tags, attributes, comments and malformed markup require an HTML parser.
+
+## **Character classes and advanced matching**
+
+You can define custom character sets.
+
+```
+const pattern = /[a-zA-Z]+/g;
+
+console.log("Hello123 World".match(pattern));
+// ["Hello", "World"]
+```
+
+Negated character sets use `^` inside brackets.
+
+```
+const pattern = /[^0-9]+/g;
+
+console.log("abc123xyz".match(pattern));
+// ["abc", "xyz"]
+```
+
+### **Character ranges**
+
+```
+const pattern = /[a-f0-9]+/gi;
+
+console.log("A1B2Z9".match(pattern));
+// ["A1B2", "9"]
+```
+
+### **Unicode property escapes**
+
+From our previous lesson:
+
+```
+const text = "Hello नमस्ते 123";
+
+console.log(text.match(/\p{L}+/gu));
+// ["Hello", "नमस्ते"]
+```
+
+Use Unicode property escapes when processing international text.
+
+## **Regex flags**
+
+Flags control how a regular expression behaves.
+
+| Flag | Meaning                              |
+| ---- | ------------------------------------ |
+| `g`  | Global matching                      |
+| `i`  | Case-insensitive                     |
+| `m`  | Multiline anchors                    |
+| `s`  | Dot matches line terminators         |
+| `u`  | Unicode-aware matching               |
+| `y`  | Sticky matching                      |
+| `d`  | Include match indices                |
+| `v`  | Advanced Unicode sets and properties |
+
+### **Global flag**
+
+```
+const text = "cat dog cat";
+
+console.log(text.match(/cat/g));
+// ["cat", "cat"]
+```
+
+Without `g`, `match()` returns only the first match and its captures.
+
+### **Multiline flag**
+
+```
+const text = `Ravi
+Ananya
+Kiran`;
+
+console.log(text.match(/^Ananya$/m));
+// ["Ananya"]
+```
+
+With `m`, `^` and `$` match the start and end of individual lines.
+
+### **DotAll flag**
+
+```
+const text = "Hello\nWorld";
+
+console.log(/Hello.World/.test(text));
+// false
+
+console.log(/Hello.World/s.test(text));
+// true
+```
+
+The `s` flag allows `.` to match line terminators.
+
+### **Sticky flag**
+
+The `y` flag requires matching at the regex's current `lastIndex`.
+
+```
+const text = "hello world";
+
+const pattern = /\w+/y;
+
+console.log(pattern.exec(text)[0]);
+// hello
+
+console.log(pattern.lastIndex);
+// 5
+
+console.log(pattern.exec(text));
+// null
+```
+
+The next attempt starts exactly at index 5, which contains a space. It does not skip ahead to `world`.
+
+Sticky matching is useful when building tokenizers.
+
+### **Match indices with the&#x20;**`d`**&#x20;flag**
+
+```
+const pattern = /(?<name>\w+)/d;
+
+const result = pattern.exec("Employee Ravi");
+
+console.log(result.indices[0]);
+// [0, 12]
+
+console.log(result.indices.groups.name);
+// [0, 12]
+```
+
+The `d` flag provides start and end indices for matches and capture groups.
+
+## **Important issue: Global regex and lastIndex**
+
+A global or sticky regex maintains an internal `lastIndex`.
+
+```
+const pattern = /cat/g;
+
+console.log(pattern.test("cat")); 
+// true
+
+console.log(pattern.lastIndex);
+// 3
+
+console.log(pattern.test("cat"));
+// false
+
+console.log(pattern.lastIndex);
+// 0
+```
+
+Why does the second call return false?
+
+- First call starts at index 0 and matches.
+- `lastIndex` becomes 3.
+- Second call starts at index 3, which is the end of the string.
+- No match is found.
+- `lastIndex` resets to 0.
+
+This behavior often causes bugs when you reuse global regex objects.
+
+For independent tests, reset `lastIndex`:
+
+```
+pattern.lastIndex = 0;
+
+console.log(pattern.test("cat"));
+// true
+```
+
+## **The&#x20;**`exec()`**&#x20;method**
+
+`exec()` returns detailed match information.
+
+```
+const text = "Employee Ravi, Employee Ananya";
+
+const pattern = /Employee (\w+)/g;
+
+let result;
+
+while ((result = pattern.exec(text)) !== null) {
+    console.log(result[1]);
+}
+```
+
+Output:
+
+```
+Ravi
+Ananya
+```
+
+With a global regex, repeated calls to `exec()` find successive matches.
+
+The `lastIndex` property tracks where the next search begins.
+
+This pattern is commonly used in tokenizers and parsers.
+
+## **Replacing text with a function**
+
+`replace()` supports a replacement callback.
+
+```
+const text = "ravi:50000, ananya:70000";
+
+const result = text.replace(
+    /(\w+):(\d+)/g,
+    (match, name, salary) => {
+        return `${name.toUpperCase()}: ₹${salary}`;
+    }
+);
+
+console.log(result);
+// RAVI: ₹50000, ANANYA: ₹70000
+```
+
+The callback receives:
+
+1. Entire matched text.
+2. Captured group 1.
+3. Captured group 2.
+4. Match position.
+5. Original input string.
+
+Named captures are also available through the final groups argument when present.
+
+This is useful for dynamic text transformation.
+
+## **Regex performance and catastrophic backtracking**
+
+This is an important software engineering topic.
+
+Some regex patterns take an extremely long time on certain inputs.
+
+This can cause Regular Expression Denial of Service, or ReDoS.
+
+Consider:
+
+```
+const pattern = /^(a+)+$/;
+```
+
+For a long string containing many `a` characters followed by `!`, the engine may explore many possible ways to divide the `a` characters among the nested repetitions.
+
+For example:
+
+```
+const text = "aaaaaaaaaaaaaaaaaaaa!";
+
+console.log(pattern.test(text));
+```
+
+The example is short enough to illustrate the pattern. Avoid experimenting with extremely long strings against vulnerable patterns because execution time can grow dramatically.
+
+### **Why does this happen?**
+
+The nested quantifiers create overlapping ways to match the same characters.
+
+For a sequence of `a` characters, the engine explores different groupings:
+
+```
+aaaa
+a + aaa
+aa + aa
+aaa + a
+a + a + aa
+...
+```
+
+When the final `!` causes the match to fail, the engine may backtrack through many possibilities.
+
+This can produce exponential-time behavior.
+
+### **Safer approach**
+
+For this specific pattern, a simpler regex works:
+
+```
+const pattern = /^a+$/;
+
+console.log(pattern.test("aaaa"));
+// true
+
+console.log(pattern.test("aaaa!"));
+// false
+```
+
+General prevention:
+
+- Avoid nested ambiguous quantifiers.
+- Avoid overlapping alternatives with repetition.
+- Keep input length bounded.
+- Validate untrusted input carefully.
+- Use simpler patterns where possible.
+- Use a parser for structured languages.
+- Consider regex engines with guaranteed linear-time behavior for suitable workloads.
+
+JavaScript's built-in regex engine does not offer a general timeout option for synchronous regex execution.
+
+## **Regex vs parser**
+
+A regex is suitable for relatively local text patterns.
+
+Examples:
+
+- Checking a simple identifier format.
+- Extracting a date-shaped string.
+- Finding repeated words.
+- Splitting simple delimited text.
+- Extracting fields from predictable log lines.
+
+A parser is better for nested or structured languages.
+
+Examples:
+
+- HTML.
+- JSON.
+- Programming languages.
+- Nested expressions.
+- Complex configuration files.
+
+For JSON, use:
+
+```
+const data = JSON.parse('{"name":"Ravi","salary":50000}');
+
+console.log(data.name);
+// Ravi
+```
+
+Do not try to parse arbitrary JSON using a giant regular expression.
+
+For HTML, use the browser's DOM parser:
+
+```
+const parser = new DOMParser();
+
+const documentObject = parser.parseFromString(
+    "<p>Hello</p>",
+    "text/html"
+);
+
+console.log(
+    documentObject.querySelector("p").textContent
+);
+// Hello
+```
+
+For untrusted HTML, parsing alone does not sanitize it. Apply an established sanitization strategy before inserting untrusted content into the live DOM.
+
+## **Building a simple tokenizer**
+
+A tokenizer breaks input into meaningful units called tokens.
+
+Consider this expression:
+
+```
+salary + bonus * 2
+```
+
+We want to identify:
+
+- Identifiers.
+- Numbers.
+- Operators.
+
+A simple tokenizer:
+
+```
+function tokenize(input) {
+    const pattern = /\s*(?<token>[A-Za-z_]\w*|\d+|[+*/()-])/gy;
+
+    const tokens = [];
+
+    let result;
+
+    while (pattern.lastIndex < input.length) {
+        result = pattern.exec(input);
+
+        if (!result) {
+            throw new Error(
+                `Unexpected character at index ${pattern.lastIndex}`
+            );
+        }
+
+        tokens.push(result.groups.token);
+    }
+
+    return tokens;
+}
+
+console.log(tokenize("salary + bonus * 2"));
+```
+
+Output:
+
+```
+["salary", "+", "bonus", "*", "2"]
+```
+
+Explanation:
+
+- `\s*` skips optional whitespace.
+- The named group captures the token.
+- `[A-Za-z_]\w*` matches identifiers.
+- `\d+` matches integers.
+- `[+*/()-]` matches operators and parentheses.
+- The sticky flag `y` forces matching at the current position.
+- `lastIndex` tracks the next position.
+
+This is a basic tokenizer, not a complete expression parser. It does not handle decimals, Unicode identifiers, strings or operator precedence.
+
+## **Advanced interview questions with answers**
+
+Q1. What is the difference between capturing and non-capturing groups?
+
+Answer:
+
+Capturing groups store matched text for later extraction or backreferences. Non-capturing groups `(?:...)` group patterns without storing their match.
+
+Q2. What is a backreference?
+
+Answer:
+
+A backreference matches the same text captured earlier by a group. For example, `\1` refers to the first capturing group.
+
+Q3. What is the difference between lookahead and lookbehind?
+
+Answer:
+
+Lookahead checks what follows the current position. Lookbehind checks what precedes it. Neither assertion consumes the checked text.
+
+Q4. What is the difference between greedy and lazy matching?
+
+Answer:
+
+Greedy quantifiers try to match as much text as possible. Lazy quantifiers try to match as little as possible while still allowing the pattern to succeed.
+
+Q5. What is the difference between `match()` and `exec()`?
+
+Answer:
+
+`match()` returns matches according to the regex flags. With `g`, it returns all matched strings. `exec()` returns detailed information about one match at a time and updates `lastIndex` for global or sticky patterns.
+
+Q6. What is catastrophic backtracking?
+
+Answer:
+
+It occurs when a regex engine explores an enormous number of possible matching paths because of ambiguous or nested repetition. It can cause severe performance problems.
+
+Q7. What is ReDoS?
+
+Answer:
+
+Regular Expression Denial of Service. An attacker supplies input designed to make a vulnerable regex consume excessive CPU time.
+
+Q8. What is the difference between `g` and `y`?
+
+Answer:
+
+`g` searches forward for the next match. `y` requires a match exactly at `lastIndex`.
+
+Q9. Why is regex not ideal for parsing HTML?
+
+Answer:
+
+HTML has nested structure, attributes, comments and complex syntax. A proper HTML parser understands this structure, while regex does not reliably handle arbitrary nesting.
+
+Q10. What is the purpose of named capturing groups?
+
+Answer:
+
+They give captured values meaningful names, improving readability and making extraction easier through `result.groups`.
+
+## **Coding problems with solutions**
+
+### **Problem 1: Extract all email-shaped strings**
+
+```
+function extractEmails(text) {
+    const pattern =
+        /[A-Z0-9._%+-]+@[A-Z0-9.-]+\.[A-Z]{2,}/gi;
+
+    return text.match(pattern) || [];
+}
+
+const text = "Contact ravi@example.com or ananya@test.org";
+
+console.log(extractEmails(text));
+// ["ravi@example.com", "ananya@test.org"]
+```
+
+Note: This is a practical pattern for extracting common email-shaped strings. It is not a complete implementation of the email address standard. Use confirmation and appropriate server-side validation for real registration workflows.
+
+### **Problem 2: Find consecutive repeated words**
+
+```
+function findRepeatedWords(text) {
+    const pattern = /\b(\w+)\s+\1\b/gi;
+
+    return text.match(pattern) || [];
+}
+
+console.log(
+    findRepeatedWords("This is is a test test")
+);
+
+// ["is is", "test test"]
+```
+
+This example uses ASCII-oriented `\w`. For international text, use a Unicode-aware pattern and appropriate word segmentation.
+
+### **Problem 3: Convert dates from YYYY-MM-DD to DD/MM/YYYY**
+
+```
+function convertDate(text) {
+    const pattern =
+        /^(?<year>\d{4})-(?<month>\d{2})-(?<day>\d{2})$/;
+
+    const result = pattern.exec(text);
+
+    if (!result) {
+        return "Invalid format";
+    }
+
+    const { year, month, day } = result.groups;
+
+    return `${day}/${month}/${year}`;
+}
+
+console.log(convertDate("2026-12-03"));
+// 03/12/2026
+```
+
+This validates the format, not whether the date exists. For example, `2026-99-99` still matches the pattern. Real date validation needs an additional calendar check.
+
+### **Problem 4: Remove extra whitespace**
+
+```
+function normalizeWhitespace(text) {
+    return text.trim().replace(/\s+/g, " ");
+}
+
+console.log(
+    normalizeWhitespace("  Hello    JavaScript   World  ")
+);
+
+// Hello JavaScript World
+```
+
+### **Problem 5: Extract key-value pairs from a simple log line**
+
+Input:
+
+```
+name=Ravi salary=50000 department=Frontend
+```
+
+Solution:
+
+```
+function extractFields(text) {
+    const pattern = /(\w+)=([^\s]+)/g;
+
+    const result = {};
+
+    let match;
+
+    while ((match = pattern.exec(text)) !== null) {
+        const key = match[1];
+        const value = match[2];
+
+        result[key] = value;
+    }
+
+    return result;
+}
+
+console.log(
+    extractFields(
+        "name=Ravi salary=50000 department=Frontend"
+    )
+);
+```
+
+Output:
+
+```
+{
+    name: "Ravi",
+    salary: "50000",
+    department: "Frontend"
+}
+```
+
+This is suitable for the simple format shown. It does not support quoted values containing spaces or escaped delimiters.
+
+## **Advanced Browser Performance Profiling**
+
+You already studied browser rendering, reflow, repaint, JavaScript execution and performance optimization.
+
+Now we'll focus on measuring performance, finding bottlenecks and diagnosing real production problems.
+
+This is important for frontend engineers because writing code that looks correct does not guarantee a fast application.
+
+## **What is browser performance profiling?**
+
+Performance profiling means measuring how your application uses browser resources and identifying what makes it slow.
+
+You should investigate four major areas:
+
+1. JavaScript execution.
+2. Rendering and layout.
+3. Network loading.
+4. Memory usage.
+
+Consider an Employee Management System.
+
+A user clicks the Employees page. The page takes four seconds to become usable.
+
+Possible causes:
+
+- A large JavaScript bundle.
+- A slow API request.
+- Expensive calculations.
+- Too many DOM elements.
+- Repeated layout calculations.
+- Memory pressure.
+
+Profiling helps identify the actual cause instead of guessing.
+
+## **Chrome DevTools Performance panel**
+
+Chrome DevTools provides a Performance panel for recording browser activity.
+
+### **How to record a performance trace**
+
+1. Open your application in Chrome.
+2. Press F12.
+3. Open the Performance tab.
+4. Click Record.
+5. Perform the action you want to investigate.
+6. Stop recording.
+7. Inspect the timeline and flame chart.
+
+For example:
+
+- Load the employee list.
+- Search for an employee.
+- Sort the employee table.
+- Open an employee details page.
+
+Record each action separately when possible. This makes the results easier to interpret.
+
+### **What does the Performance panel show?**
+
+| Section | What it shows            |
+| ------- | ------------------------ |
+| FPS     | Frame rate over time     |
+| CPU     | Processor activity       |
+| Network | Resource loading         |
+| Main    | Main-thread activity     |
+| Timings | Important browser events |
+| Frames  | Rendering frames         |
+| Memory  | Memory usage over time   |
+
+The exact track names and layout depend on Chrome version and recording settings.
+
+## **Understanding the flame chart**
+
+A flame chart visualizes how long functions execute and how they call one another.
+
+Suppose you see:
+
+```
+handleSearch()
+    filterEmployees()
+        normalizeName()
+        normalizeName()
+        normalizeName()
+    renderResults()
+```
+
+The width of a function's block represents its time contribution within the recorded interval.
+
+A wide block indicates that the function or its descendants consumed substantial time.
+
+### **Self time vs total time**
+
+Self time:
+
+Time spent directly inside a function, excluding its child calls.
+
+Total time:
+
+Time spent inside a function, including its child calls.
+
+Example:
+
+```
+function handleSearch() {
+    filterEmployees();
+}
+
+function filterEmployees() {
+    normalizeEmployees();
+}
+
+function normalizeEmployees() {
+    // Expensive processing
+}
+```
+
+Suppose the measured timings are:
+
+| Function           | Self time | Total time |
+| ------------------ | --------- | ---------- |
+| handleSearch       | 2 ms      | 42 ms      |
+| filterEmployees    | 5 ms      | 40 ms      |
+| normalizeEmployees | 35 ms     | 35 ms      |
+
+The biggest direct bottleneck is `normalizeEmployees()`.
+
+Optimizing `handleSearch()` itself would not solve the main problem.
+
+## **Main thread and long tasks**
+
+The browser's main thread handles important work such as:
+
+- JavaScript execution.
+- DOM updates.
+- Style calculation.
+- Layout.
+- Paint-related work.
+- User interaction processing.
+
+A long-running JavaScript task blocks other work on the main thread.
+
+A task exceeding 50 milliseconds is classified as a long task by the browser performance model.
+
+Consider:
+
+```
+function processEmployees() {
+    const start = performance.now();
+
+    while (performance.now() - start < 200) {
+        // Simulate expensive synchronous work
+    }
+}
+
+processEmployees();
+```
+
+This blocks the main thread for roughly 200 milliseconds.
+
+During this time, the browser has less opportunity to respond to user input and render frames.
+
+### **Why does 50 milliseconds matter?**
+
+At 60 frames per second, one frame takes approximately:
+
+1000/60 ~= 16.67 ms
+
+At 120 frames per second:
+
+1000/120} ~=8.33 ms
+
+A 50 ms task spans roughly three 60 Hz frame intervals.
+
+This is why long tasks often cause visible stuttering and delayed interactions.
+
+### **Identify long tasks**
+
+You can use `PerformanceObserver`.
+
+```
+const observer = new PerformanceObserver((list) => {
+    for (const entry of list.getEntries()) {
+        console.log({
+            name: entry.name,
+            startTime: entry.startTime,
+            duration: entry.duration
+        });
+    }
+});
+
+observer.observe({
+    type: "longtask",
+    buffered: true
+});
+```
+
+Browser support for the Long Tasks API is not universal. Check support before depending on it.
+
+Disconnect when you no longer need the observer:
+
+```
+observer.disconnect();
+```
+
+## **Measuring JavaScript execution time**
+
+The Performance API provides high-resolution timing.
+
+### **performance.now()**
+
+```
+const start = performance.now();
+
+const employees = Array.from(
+    { length: 100000 },
+    (_, index) => ({
+        id: index + 1,
+        salary: 30000 + index
+    })
+);
+
+const end = performance.now();
+
+console.log(`Execution time: ${end - start} ms`);
+```
+
+`performance.now()` returns a high-resolution timestamp relative to the performance time origin.
+
+It is better suited to measuring short durations than `Date.now()`.
+
+### **performance.mark() and performance.measure()**
+
+These methods help measure named operations.
+
+```
+performance.mark("search-start");
+
+const results = employees.filter(
+    employee => employee.salary > 50000
+);
+
+performance.mark("search-end");
+
+performance.measure(
+    "employee-search",
+    "search-start",
+    "search-end"
+);
+
+const measurements = performance.getEntriesByName(
+    "employee-search"
+);
+
+console.log(measurements);
+```
+
+This is useful when measuring application workflows.
+
+You can clear the marks and measurements after collecting them:
+
+```
+performance.clearMarks();
+performance.clearMeasures();
+```
+
+## **Finding layout thrashing**
+
+You already learned that layout thrashing happens when JavaScript repeatedly alternates between DOM writes and layout reads.
+
+Consider:
+
+```
+const items = document.querySelectorAll(".employee");
+
+items.forEach(item => {
+    item.style.width = "200px";
+
+    console.log(item.offsetWidth);
+});
+```
+
+The browser might need to calculate layout repeatedly because:
+
+1. JavaScript changes an element's width.
+2. JavaScript requests its layout-dependent width.
+3. The browser calculates layout.
+4. The process repeats for other elements.
+
+### **Better approach**
+
+Separate DOM writes from layout reads.
+
+```
+const items = document.querySelectorAll(".employee");
+
+items.forEach(item => {
+    item.style.width = "200px";
+});
+
+items.forEach(item => {
+    console.log(item.offsetWidth);
+});
+```
+
+This reduces unnecessary repeated layout calculations.
+
+It does not guarantee exactly one layout pass in every browser situation, but it avoids the repeated write-read pattern.
+
+### **Layout-related properties**
+
+Reading these properties might require current layout information:
+
+- `offsetWidth`
+- `offsetHeight`
+- `clientWidth`
+- `clientHeight`
+- `scrollWidth`
+- `getBoundingClientRect()`
+
+Use them carefully when making frequent DOM changes.
+
+## **Rendering performance and frame analysis**
+
+A smooth animation needs the browser to produce frames consistently.
+
+At 60 Hz, the target interval is approximately 16.67 ms per frame.
+
+The rendering pipeline includes:
+
+1. JavaScript.
+2. Style calculation.
+3. Layout.
+4. Paint.
+5. Compositing.
+
+Not every frame requires all five stages.
+
+### **Prefer transform and opacity for animations**
+
+Less efficient example:
+
+```
+element.style.left = "100px";
+element.style.width = "200px";
+```
+
+These properties often trigger layout and potentially paint.
+
+A more suitable animation:
+
+```
+element.style.transform = "translateX(100px)";
+element.style.opacity = "0.5";
+```
+
+Transform and opacity are often composited efficiently, although actual rendering behavior depends on the browser and page.
+
+### **Use requestAnimationFrame()**
+
+```
+function animate() {
+    element.style.transform = `translateX(${position}px)`;
+
+    position += 2;
+
+    if (position < 300) {
+        requestAnimationFrame(animate);
+    }
+}
+
+requestAnimationFrame(animate);
+```
+
+`requestAnimationFrame()` schedules visual updates before a browser repaint.
+
+It is generally preferable to using `setInterval()` for animation.
+
+## **Memory profiling with Chrome DevTools**
+
+A page can become slower because it retains unnecessary objects and DOM nodes.
+
+Open Chrome DevTools → Memory.
+
+Important tools:
+
+| Tool                         | Purpose                                        |
+| ---------------------------- | ---------------------------------------------- |
+| Heap Snapshot                | Inspect allocated objects                      |
+| Allocation instrumentation   | Track allocations over time                    |
+| Allocation sampling          | Identify functions responsible for allocations |
+| Detached elements inspection | Find DOM nodes retained after removal          |
+
+### **Shallow size vs retained size**
+
+Shallow size:
+
+Memory directly occupied by an object.
+
+Retained size:
+
+Memory that would become reclaimable if the object and the objects kept alive only through it became unreachable.
+
+An object with a small shallow size might retain a large object graph.
+
+### **Example: Memory leak**
+
+```
+const employees = [];
+
+function addEmployee() {
+    employees.push({
+        name: "Ravi",
+        details: new Array(10000).fill("Employee data")
+    });
+}
+```
+
+If `addEmployee()` runs repeatedly and the array never removes old entries, memory usage grows.
+
+### **Another common leak: Event listeners**
+
+```
+function setup() {
+    const employee = {
+        name: "Ravi"
+    };
+
+    function handleClick() {
+        console.log(employee.name);
+    }
+
+    document.addEventListener("click", handleClick);
+}
+```
+
+If this function runs repeatedly, listeners remain registered.
+
+They retain their associated function closures and referenced data.
+
+A cleanup approach:
+
+```
+function setup() {
+    const employee = {
+        name: "Ravi"
+    };
+
+    function handleClick() {
+        console.log(employee.name);
+    }
+
+    document.addEventListener("click", handleClick);
+
+    return function cleanup() {
+        document.removeEventListener("click", handleClick);
+    };
+}
+
+const cleanup = setup();
+
+// When the listener is no longer needed:
+cleanup();
+```
+
+### **How to confirm a memory leak**
+
+1. Take a heap snapshot.
+2. Perform the same operation several times.
+3. Take another snapshot.
+4. Compare the snapshots.
+5. Inspect objects that keep accumulating.
+6. Check retaining paths to find what prevents garbage collection.
+
+One snapshot alone does not prove a leak. Compare repeated measurements under similar conditions.
+
+## **Network performance profiling**
+
+The Network panel helps identify slow resources and requests.
+
+Important columns:
+
+- Name
+- Status
+- Type
+- Initiator
+- Size
+- Time
+- Waterfall
+
+### **Understand request timing**
+
+A network request can involve:
+
+- Queueing and stalled time.
+- DNS lookup.
+- Connection setup.
+- TLS negotiation.
+- Request transmission.
+- Waiting for the response.
+- Receiving response data.
+
+For example:
+
+| Stage                | Duration |
+| -------------------- | -------- |
+| DNS                  | 20 ms    |
+| Connection           | 40 ms    |
+| Request sent         | 5 ms     |
+| Waiting for response | 500 ms   |
+| Download             | 35 ms    |
+| Total                | 600 ms   |
+
+In this example, waiting for the response takes most of the time.
+
+The likely investigation target is the server, backend processing or network path, not frontend rendering.
+
+### **Common network optimizations**
+
+- Compress responses.
+- Use appropriate caching.
+- Reduce unnecessary requests.
+- Avoid oversized images.
+- Use lazy loading for off-screen images.
+- Split large JavaScript bundles.
+- Use HTTP/2 or HTTP/3 where supported.
+- Avoid downloading resources the current page does not need.
+
+## **Core Web Vitals**
+
+Core Web Vitals are Google's user-experience metrics.
+
+Three important metrics are:
+
+**LCP**
+
+Good: ≤ 2.5 s
+
+Largest Contentful Paint
+
+Measures when the largest relevant content element becomes visible.
+
+**INP**
+
+Good: ≤ 200 ms
+
+Interaction to Next Paint
+
+Measures interaction responsiveness across a page's lifetime.
+
+**CLS**
+
+Good: ≤ 0.1
+
+Cumulative Layout Shift
+
+Measures unexpected visual layout movement.
+
+These are the good-performance thresholds at the 75th percentile of page visits, evaluated separately for mobile and desktop.
+
+### **LCP: Largest Contentful Paint**
+
+Suppose your page contains:
+
+- A navigation bar.
+- A heading.
+- A large employee dashboard image.
+- A table.
+
+If the large dashboard image is the largest contentful element, its rendering might determine LCP.
+
+Common causes of poor LCP:
+
+- Slow server response.
+- Large images.
+- Render-blocking resources.
+- Slow CSS or JavaScript loading.
+- Client-side rendering delays.
+
+Possible improvements:
+
+- Optimize image size and format.
+- Preload critical images when appropriate.
+- Reduce render-blocking resources.
+- Improve server response time.
+- Prioritize important page content.
+
+### **INP: Interaction to Next Paint**
+
+Suppose a user clicks the Search button.
+
+The application takes 600 ms to respond visually.
+
+Possible causes:
+
+- Expensive JavaScript.
+- Large synchronous loops.
+- Heavy event handlers.
+- Expensive DOM updates.
+- Too much rendering work.
+
+Improve INP by:
+
+- Reducing long tasks.
+- Breaking up large computations.
+- Moving suitable calculations to Web Workers.
+- Reducing unnecessary component updates.
+- Simplifying event handlers.
+
+### **CLS: Cumulative Layout Shift**
+
+Suppose an employee profile image loads without reserved dimensions.
+
+The image appears later and pushes the employee details downward.
+
+This causes unexpected layout movement.
+
+Avoid it by reserving space:
+
+```
+<img
+  src="/employee.jpg"
+  width="200"
+  height="200"
+  alt="Employee"
+/>
+```
+
+Or define an aspect ratio:
+
+```
+.employee-image {
+    width: 100%;
+    aspect-ratio: 1 / 1;
+    object-fit: cover;
+}
+```
+
+Other common CLS causes:
+
+- Ads loading without reserved space.
+- Dynamic content inserted above existing content.
+- Web fonts changing text dimensions.
+- Late-loading banners.
+
+## **Lighthouse performance auditing**
+
+Lighthouse audits a page and provides performance and quality information.
+
+You can access it through:
+
+1. Chrome DevTools.
+2. Lighthouse tab.
+3. Select the device category.
+4. Select audit categories.
+5. Run the audit.
+
+Lighthouse reports:
+
+- Performance.
+- Accessibility.
+- Best practices.
+- SEO.
+- Progressive Web App information where applicable.
+
+### **Important distinction**
+
+Lighthouse and Core Web Vitals are not the same thing.
+
+Lighthouse provides a controlled lab audit.
+
+Core Web Vitals measure real user experience in the field.
+
+Lab results help reproduce and investigate problems. Field data shows how users experience your application across real devices and networks.
+
+## **Resource loading and JavaScript bundle analysis**
+
+A large JavaScript bundle delays page startup and increases download, parse, compile and execution work.
+
+Consider:
+
+```
+import { format } from "some-large-library";
+```
+
+If the build includes much more code than the page needs, bundle size can increase.
+
+Possible improvements:
+
+- Tree shaking.
+- Code splitting.
+- Dynamic imports.
+- Removing unused dependencies.
+- Choosing smaller libraries.
+- Loading route-specific code only when needed.
+
+### **Dynamic import example**
+
+```
+async function openReports() {
+    const reportsModule = await import("./reports.js");
+
+    reportsModule.loadReports();
+}
+```
+
+The module is loaded when the function runs, rather than being part of the initial static import path.
+
+This is useful for features that users do not need immediately.
+
+### **Analyze your Vite build**
+
+In your Vue project:
+
+```
+npm run build
+```
+
+Inspect the generated `dist` directory and the build output.
+
+For detailed bundle visualization, use a compatible Vite bundle analyzer plugin such as `rollup-plugin-visualizer`.
+
+It helps identify:
+
+- Large dependencies.
+- Duplicate packages.
+- Unexpectedly large modules.
+- Opportunities for code splitting.
+
+## **Real workplace debugging example**
+
+Suppose your Employee Management System has 10,000 employees.
+
+Users report:
+
+"When I type in the search box, the page freezes."
+
+A good debugging workflow:
+
+Step 1. Reproduce the problem.
+
+- Open the employee list.
+- Type a search term.
+- Observe the delay.
+
+Step 2. Record the interaction.
+
+- Open Performance.
+- Start recording.
+- Type into the search box.
+- Stop recording.
+
+Step 3. Inspect the main thread.
+
+Suppose the recording shows:
+
+```
+input event
+    searchEmployees()       180 ms
+        normalizeNames()    110 ms
+        filterEmployees()   60 ms
+        renderResults()     10 ms
+```
+
+Step 4. Identify the bottleneck.
+
+`normalizeNames()` repeatedly converts all employee names during every keystroke.
+
+Step 5. Optimize.
+
+Precompute normalized names when employee data loads.
+
+```
+const searchableEmployees = employees.map(employee => ({
+    ...employee,
+    normalizedName: employee.name.toLocaleLowerCase("en")
+}));
+
+function searchEmployees(query) {
+    const normalizedQuery = query.toLocaleLowerCase("en");
+
+    return searchableEmployees.filter(employee =>
+        employee.normalizedName.includes(normalizedQuery)
+    );
+}
+```
+
+This reduces repeated string normalization.
+
+If the list is large, consider debouncing input and rendering only visible rows through virtualization.
+
+Step 6. Record again.
+
+Compare the new trace with the original.
+
+Do not assume the optimization worked until you measure it.
+
+## **Additional performance tools and concepts**
+
+### **PerformanceObserver**
+
+You can observe several browser performance entry types.
+
+```
+const observer = new PerformanceObserver(list => {
+    for (const entry of list.getEntries()) {
+        console.log(entry.entryType, entry);
+    }
+});
+
+observer.observe({
+    type: "largest-contentful-paint",
+    buffered: true
+});
+```
+
+For LCP, INP and CLS measurement in production, Google's `web-vitals` library provides a convenient abstraction over the relevant browser APIs.
+
+### **Resource Timing API**
+
+```
+const resources = performance.getEntriesByType("resource");
+
+resources.forEach(resource => {
+    console.log({
+        name: resource.name,
+        duration: resource.duration,
+        transferSize: resource.transferSize
+    });
+});
+```
+
+This helps investigate resource-loading performance.
+
+Note that cross-origin timing details are restricted unless the server provides appropriate `Timing-Allow-Origin` headers.
+
+### **User Timing API**
+
+Use `performance.mark()` and `performance.measure()` to measure important application operations.
+
+Examples:
+
+- Employee list initialization.
+- Search execution.
+- Report generation.
+- Route loading.
+
+### **Long Animation Frames API**
+
+Modern browsers provide a Long Animation Frames API in supported environments. It can help diagnose slow rendering frames and their contributing scripts.
+
+Check browser compatibility before using it in production monitoring.
+
+## **Interview questions and answers**
+
+Q1. What is browser performance profiling?
+
+Answer:
+
+It is the process of measuring JavaScript execution, rendering, network activity and memory usage to identify performance bottlenecks.
+
+Q2. What is a flame chart?
+
+Answer:
+
+A flame chart visualizes function execution and call relationships over time. Its blocks help identify expensive functions and their execution hierarchy.
+
+Q3. What is the difference between self time and total time?
+
+Answer:
+
+Self time measures time spent directly in a function. Total time includes the function and its child calls.
+
+Q4. What is a long task?
+
+Answer:
+
+A task occupying the main thread for more than 50 milliseconds. It can delay user input and rendering.
+
+Q5. What is layout thrashing?
+
+Answer:
+
+It occurs when JavaScript repeatedly alternates DOM writes and layout-dependent reads, forcing repeated layout calculations.
+
+Q6. What is the difference between shallow size and retained size?
+
+Answer:
+
+Shallow size measures an object's direct memory usage. Retained size estimates the memory that becomes reclaimable when the object and objects retained only through it are no longer reachable.
+
+Q7. What is LCP?
+
+Answer:
+
+Largest Contentful Paint measures when the largest relevant content element becomes visible.
+
+Q8. What is INP?
+
+Answer:
+
+Interaction to Next Paint measures interaction responsiveness across a page's lifetime.
+
+Q9. What is CLS?
+
+Answer:
+
+Cumulative Layout Shift measures unexpected visual movement of page content.
+
+Q10. What is the difference between lab and field performance data?
+
+Answer:
+
+Lab data comes from controlled testing environments. Field data comes from real user experiences across actual devices, networks and conditions.
+
+Q11. How would you investigate a slow API?
+
+Answer:
+
+Inspect the Network panel, examine request timing, compare waiting time with download time, inspect response size and investigate the server or network path when necessary.
+
+Q12. How would you investigate a memory leak?
+
+Answer:
+
+Take heap snapshots, reproduce the operation repeatedly, compare snapshots, inspect growing objects and follow retaining paths to identify references preventing garbage collection.
+
+Q13. Why use `performance.now()` instead of `Date.now()`?
+
+Answer:
+
+`performance.now()` provides a high-resolution timestamp relative to the performance time origin. It is suitable for measuring short durations.
+
+Q14. How do you improve LCP?
+
+Answer:
+
+Improve server response time, optimize critical images, reduce render-blocking resources and prioritize above-the-fold content.
+
+Q15. How do you improve INP?
+
+Answer:
+
+Reduce long tasks, optimize event handlers, break up expensive computations and minimize unnecessary DOM updates.
+
+## **Practical coding problems**
+
+### **Problem 1: Measure a function's execution time**
+
+```
+function measureExecution(callback) {
+    const start = performance.now();
+
+    const result = callback();
+
+    const end = performance.now();
+
+    return {
+        result,
+        duration: end - start
+    };
+}
+
+const measurement = measureExecution(() => {
+    return Array.from({ length: 100000 }, (_, i) => i * 2);
+});
+
+console.log(measurement.duration);
+console.log(measurement.result.length);
+```
+
+Explanation:
+
+1. Record the starting timestamp.
+2. Execute the function.
+3. Record the ending timestamp.
+4. Calculate the elapsed time.
+5. Return the result and duration.
+
+This helper measures synchronous execution only. If the callback returns a Promise, it measures only the time needed to return that Promise, not the asynchronous operation.
+
+### **Problem 2: Measure an asynchronous operation**
+
+```
+async function measureAsync(callback) {
+    const start = performance.now();
+
+    try {
+        const result = await callback();
+
+        return {
+            result,
+            duration: performance.now() - start
+        };
+    } catch (error) {
+        console.error("Operation failed:", error);
+        throw error;
+    }
+}
+
+const measurement = await measureAsync(async () => {
+    const response = await fetch("/api/employees");
+
+    if (!response.ok) {
+        throw new Error(`HTTP ${response.status}`);
+    }
+
+    return response.json();
+});
+
+console.log(measurement.duration);
+```
+
+This measures the entire asynchronous operation, including the response and JSON parsing.
+
+### **Problem 3: Observe resource loading**
+
+```
+function logResourcePerformance() {
+    const resources = performance.getEntriesByType("resource");
+
+    return resources.map(resource => ({
+        name: resource.name,
+        duration: Number(resource.duration.toFixed(2)),
+        size: resource.transferSize
+    }));
+}
+
+console.table(logResourcePerformance());
+```
+
+This provides a basic resource timing report. Cross-origin restrictions and caching affect the size information available.
+
+## **JavaScript Engine Internals**
+
+You write JavaScript code, but the browser or Node.js runtime needs an engine to execute it.
+
+Understanding how the engine works helps you write efficient code, diagnose performance problems and answer advanced JavaScript interview questions.
+
+We'll use Google's V8 engine as our main example. Chrome and Node.js use V8, although their surrounding runtime environments differ.
+
+## **What is a JavaScript engine?**
+
+A JavaScript engine is software that processes and executes JavaScript code.
+
+Popular engines include:
+
+| Engine         | Used in               |
+| -------------- | --------------------- |
+| V8             | Chrome, Node.js, Edge |
+| SpiderMonkey   | Firefox               |
+| JavaScriptCore | Safari                |
+| Hermes         | React Native          |
+
+The engine handles tasks such as:
+
+- Parsing JavaScript.
+- Checking syntax.
+- Creating executable representations.
+- Running code.
+- Optimizing frequently executed code.
+- Managing memory.
+- Collecting unreachable objects.
+
+A JavaScript engine is different from a JavaScript runtime.
+
+An engine executes JavaScript. A runtime provides the surrounding environment and APIs.
+
+For example:
+
+**Browser JavaScript environment**
+
+**Browser APIs**
+
+DOM, Fetch, timers, Web APIs
+
+**JavaScript Engine: V8**
+
+Parsing, execution, optimization, memory management
+
+Simplified relationship. Browser APIs and the engine work together through the browser runtime.
+
+For example:
+
+```
+console.log("Hello");
+
+setTimeout(() => {
+    console.log("Done");
+}, 1000);
+```
+
+- V8 executes the JavaScript.
+- The browser provides the timer API.
+- The event loop coordinates when the callback runs.
+
+Node.js provides its own runtime APIs, including timers and filesystem access.
+
+## **How JavaScript code gets executed**
+
+Consider:
+
+```
+function add(a, b) {
+    return a + b;
+}
+
+console.log(add(10, 20));
+```
+
+The engine processes the code through several stages.
+
+1. **Source code**
+
+   JavaScript written by the developer.
+2. **Parsing**
+
+   The engine analyzes syntax and creates an internal representation.
+3. **Bytecode generation**
+
+   V8's interpreter, Ignition, executes bytecode.
+4. **Execution and profiling**
+
+   The engine collects information about how code behaves.
+5. **Optimization**
+
+   Frequently executed code is optimized by TurboFan and other V8 optimization components.
+6. **Deoptimization when needed**
+
+   If assumptions become invalid, optimized code can fall back to a less specialized execution path.
+
+Simplified V8 execution model. Modern V8 also uses additional components and optimization strategies.
+
+Let's understand each stage.
+
+## **Parsing and Abstract Syntax Trees**
+
+Parsing means analyzing source code to understand its structure.
+
+Example:
+
+```
+const salary = 50000;
+
+const bonus = 10000;
+
+const total = salary + bonus;
+```
+
+The parser identifies:
+
+- Variable declarations.
+- Identifiers.
+- Numeric literals.
+- Addition operation.
+- Assignment operations.
+
+It creates an internal structure called an Abstract Syntax Tree, or AST.
+
+A simplified representation:
+
+```
+VariableDeclaration
+    salary
+    50000
+
+VariableDeclaration
+    bonus
+    10000
+
+VariableDeclaration
+    total
+    BinaryExpression
+        salary
+        +
+        bonus
+```
+
+The AST represents the logical structure of the program, not the original source formatting.
+
+The engine uses this structure in subsequent compilation stages.
+
+### **Syntax error example**
+
+```
+function add(a, b) {
+    return a + b
+```
+
+The closing brace is missing.
+
+The parser detects the syntax problem before the function executes.
+
+This is different from a runtime error.
+
+## **Ignition: V8's interpreter**
+
+V8 uses an interpreter called Ignition.
+
+Ignition executes bytecode generated from JavaScript.
+
+Bytecode is a lower-level instruction representation designed for execution by the engine.
+
+For example:
+
+```
+const result = 10 + 20;
+console.log(result);
+```
+
+The engine internally represents operations in executable instructions rather than repeatedly interpreting the original source text.
+
+You do not normally see or write this bytecode.
+
+### **Why use an interpreter?**
+
+An interpreter allows code to begin executing without waiting for every function to be fully optimized.
+
+This supports faster startup for many workloads.
+
+However, frequently executed code might benefit from additional optimization.
+
+## **JIT compilation**
+
+JIT stands for Just-In-Time compilation.
+
+It means compiling code during program execution.
+
+JavaScript engines use runtime information to optimize code that executes frequently.
+
+Consider:
+
+```
+function calculateTotal(a, b) {
+    return a + b;
+}
+
+for (let i = 0; i < 100000; i++) {
+    calculateTotal(10, 20);
+}
+```
+
+The engine observes repeated calls.
+
+It might learn that:
+
+- `a` is usually a number.
+- `b` is usually a number.
+- The operation is usually numeric addition.
+
+It can then optimize the frequently executed function using those observations.
+
+### **Why is this useful?**
+
+A JavaScript engine needs to support dynamic behavior.
+
+The same function might receive different data types:
+
+```
+function add(a, b) {
+    return a + b;
+}
+
+console.log(add(10, 20));
+// 30
+
+console.log(add("10", "20"));
+// 1020
+```
+
+The `+` operator behaves differently depending on the operands.
+
+An engine cannot always assume numeric addition.
+
+Runtime observations help it specialize code for common cases while preserving JavaScript semantics.
+
+## **Hot code and optimization**
+
+Hot code is code that executes frequently or is otherwise identified as a good optimization candidate.
+
+For example:
+
+```
+function square(number) {
+    return number * number;
+}
+
+for (let i = 0; i < 100000; i++) {
+    square(i);
+}
+```
+
+The function receives many numeric inputs.
+
+The engine might optimize it based on the observed types and behavior.
+
+Important:
+
+There is no universal rule saying a function gets optimized after exactly 10,000 calls.
+
+Optimization decisions depend on the engine version, execution feedback, function complexity and runtime conditions.
+
+## **TurboFan and optimizing compilation**
+
+TurboFan is V8's optimizing compiler.
+
+It uses information gathered during execution to produce optimized machine code.
+
+Consider:
+
+```
+function multiply(a, b) {
+    return a * b;
+}
+
+multiply(5, 10);
+multiply(8, 12);
+multiply(3, 4);
+```
+
+If the engine repeatedly observes numeric arguments, it might specialize the multiplication operation.
+
+Potential benefits include:
+
+- Fewer unnecessary type checks.
+- More efficient machine instructions.
+- Reduced function-call overhead through inlining.
+- Better use of CPU registers.
+- Removal of unnecessary operations.
+
+V8's compiler architecture changes over time. Modern versions also use components such as Sparkplug and Maglev. Ignition and TurboFan remain important concepts, but the execution pipeline is more sophisticated than a simple interpreter-then-compiler sequence.
+
+## **Deoptimization**
+
+Optimization relies on assumptions.
+
+If those assumptions become invalid, optimized code might no longer be safe to execute.
+
+The engine then deoptimizes it.
+
+Consider:
+
+```
+function calculate(value) {
+    return value * 2;
+}
+
+for (let i = 0; i < 10000; i++) {
+    calculate(i);
+}
+
+calculate("hello");
+```
+
+Initially, the engine repeatedly receives numbers.
+
+Later, it receives a string.
+
+The optimized numeric path might no longer apply. The engine needs to handle the new input correctly.
+
+Deoptimization means returning to a more general execution path when an optimization assumption is invalidated.
+
+Important:
+
+JavaScript engines must preserve correct JavaScript behavior. Optimization never changes the language's required result.
+
+## **Hidden Classes in V8**
+
+This is one of the most important engine-interview topics.
+
+JavaScript objects are dynamic. You can add, remove or modify properties.
+
+```
+const employee = {};
+
+employee.name = "Ravi";
+employee.salary = 50000;
+employee.department = "Frontend";
+```
+
+How does V8 efficiently access these properties?
+
+One technique involves internal structures called Maps, commonly discussed as hidden classes.
+
+These Maps describe an object's structure, including its property layout.
+
+They are not the same as JavaScript's `Map` collection.
+
+### **Objects with the same property structure**
+
+```
+const employee1 = {
+    name: "Ravi",
+    salary: 50000
+};
+
+const employee2 = {
+    name: "Ananya",
+    salary: 60000
+};
+```
+
+Both objects have the same property names added in the same order.
+
+V8 can often give them compatible internal Maps.
+
+That helps the engine access their properties efficiently.
+
+### **Objects with different property orders**
+
+```
+const employee1 = {
+    name: "Ravi",
+    salary: 50000
+};
+
+const employee2 = {
+    salary: 60000,
+    name: "Ananya"
+};
+```
+
+Their property initialization order differs.
+
+They might have different internal Maps, even though their final property names are identical.
+
+### **Practical recommendation**
+
+Create objects with a consistent property structure.
+
+```
+function createEmployee(name, salary, department) {
+    return {
+        name,
+        salary,
+        department
+    };
+}
+
+const employee1 = createEmployee(
+    "Ravi",
+    50000,
+    "Frontend"
+);
+
+const employee2 = createEmployee(
+    "Ananya",
+    60000,
+    "Backend"
+);
+```
+
+This encourages consistent object shapes.
+
+However, do not redesign an application solely to force hidden-class reuse without measuring a real performance problem.
+
+## **Why adding properties later can affect optimization**
+
+Consider:
+
+```
+const employee = {
+    name: "Ravi"
+};
+
+employee.salary = 50000;
+employee.department = "Frontend";
+```
+
+The object changes shape as properties are added.
+
+Now compare:
+
+```
+const employee = {
+    name: "Ravi",
+    salary: 50000,
+    department: "Frontend"
+};
+```
+
+The second object begins with its full structure.
+
+Consistent initialization often makes object layouts more predictable.
+
+### **A common workplace example**
+
+Suppose your application stores thousands of employee records.
+
+Better structure:
+
+```
+const employees = [
+    {
+        name: "Ravi",
+        salary: 50000,
+        department: "Frontend"
+    },
+    {
+        name: "Ananya",
+        salary: 60000,
+        department: "Backend"
+    }
+];
+```
+
+Avoid giving different objects different shapes without a reason.
+
+```
+const employees = [
+    {
+        name: "Ravi",
+        salary: 50000
+    },
+    {
+        name: "Ananya",
+        department: "Backend",
+        salary: 60000,
+        location: "Hyderabad"
+    }
+];
+```
+
+Different shapes are not inherently wrong. They simply offer fewer opportunities for some shape-based optimizations.
+
+## **Inline Caching**
+
+Inline caching, or IC, helps the engine speed up repeated property access.
+
+Consider:
+
+```
+function getSalary(employee) {
+    return employee.salary;
+}
+```
+
+The function repeatedly accesses `salary`.
+
+The engine can collect information about the object shapes it encounters at this access site.
+
+If it repeatedly sees compatible shapes, it can optimize property lookup.
+
+### **Three common inline-cache states**
+
+Monomorphic:
+
+The access site sees one object shape.
+
+```
+getSalary({
+    name: "Ravi",
+    salary: 50000
+});
+```
+
+Polymorphic:
+
+The access site sees a small number of different shapes.
+
+```
+getSalary({
+    name: "Ravi",
+    salary: 50000
+});
+
+getSalary({
+    name: "Ananya",
+    salary: 60000
+});
+```
+
+These objects might still have the same shape if their property structures match.
+
+Megamorphic:
+
+The access site sees many different shapes, making specialization less straightforward.
+
+Important: These labels describe optimization behavior at an access site. They are not labels you assign to JavaScript objects.
+
+### **Why does this matter?**
+
+Consider:
+
+```
+function getSalary(employee) {
+    return employee.salary;
+}
+```
+
+This function is easier to optimize when it consistently receives objects with compatible shapes.
+
+If it receives many unrelated object structures, property access optimization becomes more complicated.
+
+## **Arrays and element kinds**
+
+V8 also tracks array representations.
+
+Consider:
+
+```
+const numbers = [10, 20, 30];
+```
+
+This array contains small integer values.
+
+Now:
+
+```
+numbers.push("hello");
+```
+
+The array now contains mixed types.
+
+V8 might need to use a more general element representation.
+
+Consider a holey array:
+
+```
+const values = [10, 20, 30];
+
+values[10] = 100;
+```
+
+Indices 3 through 9 are empty slots.
+
+This creates a holey array.
+
+### **Why does this matter?**
+
+Dense arrays with predictable element types are often easier for engines to optimize.
+
+Practical guidelines:
+
+- Keep arrays consistent in their element types when possible.
+- Avoid creating unnecessary holes.
+- Avoid mixing unrelated data types in performance-sensitive numeric arrays.
+- Do not assume every array operation becomes slow after a type change.
+
+These are optimization opportunities, not strict coding rules.
+
+## **Garbage collection inside the engine**
+
+JavaScript manages memory automatically.
+
+V8 uses garbage collection to reclaim memory occupied by objects that are no longer reachable.
+
+You do not normally free objects manually.
+
+### **Generational garbage collection**
+
+A useful concept is the generational hypothesis.
+
+It says many objects have short lifetimes, while some survive for much longer.
+
+Engines use this observation to organize collection strategies.
+
+A simplified V8 model:
+
+**Young generation**
+
+Newly allocated objects. Frequently collected because many objects become unreachable quickly.
+
+Objects that survive collections can be promoted
+
+**Old generation**
+
+Longer-lived objects. Managed with different collection strategies.
+
+V8 uses several garbage collection mechanisms, including:
+
+- Scavenging for young-generation objects.
+- Major mark-and-sweep and compaction work for older objects.
+- Incremental and concurrent techniques to reduce pauses.
+
+The exact strategy depends on the V8 version and runtime conditions.
+
+### **Example**
+
+```
+function createEmployee() {
+    const employee = {
+        name: "Ravi",
+        salary: 50000
+    };
+
+    return employee;
+}
+
+let data = createEmployee();
+
+data = null;
+```
+
+If there are no other references to the employee object, it becomes eligible for garbage collection.
+
+It is not necessarily collected immediately.
+
+## **Stack and heap in engine execution**
+
+You already learned about execution contexts and memory management.
+
+Let's connect them to engine internals.
+
+```
+function calculate() {
+    const salary = 50000;
+
+    const employee = {
+        name: "Ravi"
+    };
+
+    return employee.name + salary;
+}
+
+calculate();
+```
+
+Conceptually:
+
+- Function calls create execution contexts.
+- Local bindings are managed as part of execution.
+- Objects are dynamically allocated and managed by the engine.
+- References connect variables and objects.
+
+A warning for interviews:
+
+Do not claim every local variable always physically lives on a machine stack or every object always lives in one particular heap location.
+
+Modern engines optimize storage. They might use registers, eliminate values, inline functions or represent values in other ways.
+
+Stack and heap are useful conceptual models, not a guarantee of physical placement.
+
+## **Escape analysis and scalar replacement**
+
+Consider:
+
+```
+function calculateTotal() {
+    const employee = {
+        salary: 50000,
+        bonus: 10000
+    };
+
+    return employee.salary + employee.bonus;
+}
+```
+
+The object is created inside the function and does not escape.
+
+An optimizing engine might determine that it does not need to allocate the object in its ordinary form.
+
+It might replace the object's properties with individual values.
+
+This is related to escape analysis and scalar replacement.
+
+Potential benefits:
+
+- Fewer allocations.
+- Less garbage collection work.
+- Faster execution.
+
+But optimization is not guaranteed. It depends on the engine, code and runtime behavior.
+
+## **JavaScript engine debugging**
+
+You can inspect V8 behavior using Node.js.
+
+First, check your Node version:
+
+```
+node -v
+```
+
+Node.js provides V8-related debugging flags, although available flags change across versions.
+
+For example:
+
+```
+node --v8-options
+```
+
+This lists supported V8 flags.
+
+Some V8 diagnostic flags expose optimization information. They are implementation-specific and should not be used as application dependencies.
+
+### **Chrome DevTools**
+
+For ordinary frontend development, prefer:
+
+- Performance panel for execution and rendering bottlenecks.
+- Memory panel for allocations and leaks.
+- Coverage panel for unused JavaScript and CSS.
+- Sources panel for breakpoints and call stacks.
+
+Do not use internal V8 flags as a substitute for measuring real user experience.
+
+## **Practical performance comparison**
+
+Consider two ways to create employee objects.
+
+Version A:
+
+```
+function createEmployeeA(name, salary) {
+    const employee = {};
+
+    employee.name = name;
+    employee.salary = salary;
+
+    return employee;
+}
+```
+
+Version B:
+
+```
+function createEmployeeB(name, salary) {
+    return {
+        name,
+        salary
+    };
+}
+```
+
+Both are valid JavaScript.
+
+Version B communicates the intended object shape immediately.
+
+For performance-sensitive code, consistent object structures are generally a good practice.
+
+But do not claim Version B is always faster. Modern engines optimize both patterns in many situations.
+
+Measure before changing production code.
+
+## **Advanced interview questions with answers**
+
+Q1. What is a JavaScript engine?
+
+Answer:
+
+A JavaScript engine parses, executes and optimizes JavaScript code. V8, SpiderMonkey and JavaScriptCore are examples.
+
+Q2. What is the difference between a JavaScript engine and a runtime?
+
+Answer:
+
+The engine executes JavaScript. The runtime provides additional APIs and services such as timers, networking, filesystem access or DOM APIs.
+
+Q3. What is JIT compilation?
+
+Answer:
+
+Just-In-Time compilation compiles code during execution. Engines use runtime information to optimize frequently executed code.
+
+Q4. What is Ignition?
+
+Answer:
+
+Ignition is V8's interpreter. It executes bytecode generated from JavaScript source code.
+
+Q5. What is TurboFan?
+
+Answer:
+
+TurboFan is V8's optimizing compiler. It uses runtime feedback to generate optimized machine code.
+
+Q6. What is deoptimization?
+
+Answer:
+
+Deoptimization happens when optimized code's assumptions become invalid. The engine returns to a more general execution path while preserving correct behavior.
+
+Q7. What are hidden classes?
+
+Answer:
+
+Hidden classes, commonly discussed as V8 Maps, describe object structures and help the engine optimize property access.
+
+Q8. What is inline caching?
+
+Answer:
+
+Inline caching records information about property access behavior. It helps optimize repeated operations when object shapes are predictable.
+
+Q9. What are monomorphic and polymorphic access sites?
+
+Answer:
+
+A monomorphic access site commonly sees one object shape. A polymorphic site sees a small number of shapes. A megamorphic site sees many shapes.
+
+Q10. Why can inconsistent object structures affect performance?
+
+Answer:
+
+They can make property access specialization less effective because the engine encounters different object shapes.
+
+Q11. What is generational garbage collection?
+
+Answer:
+
+It organizes objects according to their expected lifetime. Young objects are collected frequently, while longer-lived objects are managed in older generations.
+
+Q12. What is escape analysis?
+
+Answer:
+
+It analyzes whether an object or value escapes its creation scope. The engine might optimize allocations when an object does not need to exist as a separate object.
+
+Q13. Why should you avoid making assumptions about exact optimization thresholds?
+
+Answer:
+
+Optimization depends on engine version, runtime feedback, code structure and execution conditions. There is no universal fixed call count.
+
+Q14. Does JavaScript compile to machine code?
+
+Answer:
+
+Modern JavaScript engines can compile frequently executed code to machine code. They also use interpreters and other execution components.
+
+Q15. Is V8 used only in Chrome?
+
+Answer:
+
+No. Node.js and several other environments use V8.
+
+## **Practical coding and reasoning problems**
+
+### **Problem 1: Identify the object-shape difference**
+
+Code:
+
+```
+const employee1 = {
+    name: "Ravi",
+    salary: 50000
+};
+
+const employee2 = {
+    salary: 60000,
+    name: "Ananya"
+};
+```
+
+Question: Do these objects have the same property structure?
+
+Answer:
+
+They have the same final property names, but their properties were initialized in different orders.
+
+V8 might assign them different internal Maps.
+
+A consistent structure:
+
+```
+function createEmployee(name, salary) {
+    return {
+        name,
+        salary
+    };
+}
+
+const employee1 = createEmployee("Ravi", 50000);
+const employee2 = createEmployee("Ananya", 60000);
+```
+
+### **Problem 2: Identify a possible deoptimization trigger**
+
+```
+function calculate(value) {
+    return value * 2;
+}
+
+for (let i = 0; i < 10000; i++) {
+    calculate(i);
+}
+
+calculate("hello");
+```
+
+Answer:
+
+The function first receives numeric values, then receives a string.
+
+The engine's numeric specialization might no longer apply.
+
+It must preserve the correct JavaScript behavior for the string input.
+
+### **Problem 3: Identify an array optimization concern**
+
+```
+const values = [10, 20, 30];
+
+values[100] = 500;
+values.push("hello");
+```
+
+Answer:
+
+Two changes occur:
+
+1. Assigning index 100 creates holes between existing elements and index 100.
+2. Adding a string introduces mixed element types.
+
+These changes might require a more general internal array representation.
+
+### **Problem 4: Explain why this function might be optimized**
+
+```
+function calculateSquare(number) {
+    return number * number;
+}
+
+for (let i = 0; i < 100000; i++) {
+    calculateSquare(i);
+}
+```
+
+Answer:
+
+The function executes repeatedly with numeric inputs.
+
+The engine might identify it as a hot function and specialize the multiplication operation.
+
+The exact optimization decision is engine-dependent.
