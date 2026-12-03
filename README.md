@@ -55969,6 +55969,1719 @@ Validate the actual data before treating it as an employee.
 - Keep components focused on rendering and user interaction.
 - Use typed props and emits for component communication.
 
+## **Advanced TypeScript**
+
+You already know JavaScript and have worked with TypeScript in frontend development.
+
+Now we'll study TypeScript features that help you build reusable, maintainable and type-safe applications.
+
+We'll use practical examples from an Employee Management System.
+
+## **TypeScript generics**
+
+A generic allows you to write reusable code that works with different types while preserving type information.
+
+Consider this function:
+
+```
+function getValue(value: number): number {
+    return value;
+}
+```
+
+It accepts only numbers.
+
+You could write another function for strings:
+
+```
+function getString(value: string): string {
+    return value;
+}
+```
+
+But this creates duplication.
+
+### **Using generics**
+
+```
+function getValue<T>(value: T): T {
+    return value;
+}
+
+const numberValue = getValue<number>(100);
+const stringValue = getValue<string>("Hello");
+
+console.log(numberValue);
+console.log(stringValue);
+```
+
+Output:
+
+```
+100
+Hello
+```
+
+Here:
+
+- `T` is a type parameter.
+- The function accepts a value of type `T`.
+- It returns the same type `T`.
+- The caller determines which type to use.
+
+You can choose another name, but `T` is a common convention.
+
+### **Type inference with generics**
+
+You do not always need to specify the type explicitly.
+
+```
+function getValue<T>(value: T): T {
+    return value;
+}
+
+const result1 = getValue(100);
+const result2 = getValue("Ravi");
+```
+
+TypeScript infers:
+
+```
+// result1: number
+// result2: string
+```
+
+This is useful because you get reusable functions without losing type safety.
+
+## **Generic arrays**
+
+Suppose you want a function that returns the first item in an array.
+
+Without generics:
+
+```
+function getFirst(items: any[]): any {
+    return items[0];
+}
+```
+
+Problem: `any` removes much of TypeScript's type checking.
+
+Using generics:
+
+```
+function getFirst<T>(items: T[]): T | undefined {
+    return items[0];
+}
+
+const employeeIds = [101, 102, 103];
+
+const firstId = getFirst(employeeIds);
+// number | undefined
+
+const names = ["Ravi", "Ananya"];
+
+const firstName = getFirst(names);
+// string | undefined
+```
+
+Why include `undefined`?
+
+Because an array might be empty.
+
+TypeScript correctly represents this possibility.
+
+## **Multiple generic parameters**
+
+A generic function can accept multiple type parameters.
+
+```
+function pair<T, U>(first: T, second: U): [T, U] {
+    return [first, second];
+}
+
+const employee = pair("Ravi", 50000);
+```
+
+Inferred type:
+
+```
+[string, number]
+```
+
+Another example:
+
+```
+const result = pair<boolean, string>(true, "Active");
+```
+
+Result type:
+
+```
+[boolean, string]
+```
+
+This is useful when the input and output contain different types.
+
+## **Generic constraints**
+
+Sometimes you want to accept only certain types.
+
+The `extends` keyword creates a constraint on a generic type.
+
+Consider:
+
+```
+function getLength<T>(value: T): number {
+    return value.length;
+}
+```
+
+This causes an error.
+
+Why?
+
+TypeScript does not know whether every possible `T` has a `length` property.
+
+### **Add a constraint**
+
+```
+function getLength<T extends { length: number }>(
+    value: T
+): number {
+    return value.length;
+}
+
+console.log(getLength("Hello"));
+// 5
+
+console.log(getLength([10, 20, 30]));
+// 3
+```
+
+Now TypeScript knows that `T` must have a numeric `length` property.
+
+This accepts:
+
+- Strings.
+- Arrays.
+- Other objects with a numeric `length`.
+
+It rejects ordinary numbers because they do not satisfy the constraint.
+
+### **Generic constraint with Employee**
+
+```
+interface Employee {
+    id: number;
+    name: string;
+}
+
+function printEmployee<T extends Employee>(employee: T): void {
+    console.log(employee.id, employee.name);
+}
+
+printEmployee({
+    id: 101,
+    name: "Ravi",
+    department: "Frontend"
+});
+```
+
+The object satisfies the Employee structure. It also has an additional property.
+
+This is a useful feature of TypeScript's structural type system.
+
+## **The&#x20;**`keyof`**&#x20;operator**
+
+`keyof` extracts the property names of a type as a union of string, number or symbol literal types.
+
+Example:
+
+```
+interface Employee {
+    id: number;
+    name: string;
+    salary: number;
+}
+
+type EmployeeKeys = keyof Employee;
+```
+
+The resulting type is:
+
+```
+"id" | "name" | "salary"
+```
+
+This is called a union of literal types.
+
+### **Practical example**
+
+```
+interface Employee {
+    id: number;
+    name: string;
+    salary: number;
+}
+
+function getProperty<T, K extends keyof T>(
+    object: T,
+    key: K
+): T[K] {
+    return object[key];
+}
+
+const employee: Employee = {
+    id: 101,
+    name: "Ravi",
+    salary: 50000
+};
+
+const name = getProperty(employee, "name");
+// string
+
+const salary = getProperty(employee, "salary");
+// number
+```
+
+What is happening?
+
+- `T` represents the object type.
+- `K` represents one of its valid keys.
+- `K extends keyof T` restricts the key to existing properties.
+- `T[K]` retrieves the type of the selected property.
+
+This is called indexed access typing.
+
+The following would be rejected:
+
+```
+getProperty(employee, "department");
+```
+
+Because `department` is not a key of `Employee`.
+
+## **The&#x20;**`typeof`**&#x20;operator in TypeScript**
+
+JavaScript has a runtime `typeof` operator.
+
+TypeScript also uses `typeof` in type positions to obtain the inferred type of an existing value.
+
+```
+const employee = {
+    id: 101,
+    name: "Ravi",
+    active: true
+};
+
+type Employee = typeof employee;
+```
+
+The resulting type is approximately:
+
+```
+{
+    id: number;
+    name: string;
+    active: boolean;
+}
+```
+
+This is useful when you already have an object and want to reuse its inferred structure.
+
+### **Combining&#x20;**`typeof`**&#x20;and&#x20;**`keyof`
+
+```
+const employee = {
+    id: 101,
+    name: "Ravi",
+    salary: 50000
+};
+
+type Employee = typeof employee;
+
+type EmployeeKeys = keyof Employee;
+```
+
+`EmployeeKeys` becomes:
+
+```
+"id" | "name" | "salary"
+```
+
+This technique is common when deriving types from configuration objects and constants.
+
+## **Indexed access types**
+
+Indexed access types retrieve a property type from another type.
+
+Syntax:
+
+```
+Type["property"]
+```
+
+Example:
+
+```
+interface Employee {
+    id: number;
+    name: string;
+    salary: number;
+}
+
+type EmployeeName = Employee["name"];
+type EmployeeSalary = Employee["salary"];
+```
+
+Result:
+
+```
+// EmployeeName: string
+// EmployeeSalary: number
+```
+
+You can also retrieve multiple properties:
+
+```
+type EmployeeDetails = Employee["name" | "salary"];
+```
+
+Result:
+
+```
+string | number
+```
+
+You can retrieve all property value types:
+
+```
+type EmployeeValues = Employee[keyof Employee];
+```
+
+Result:
+
+```
+number | string
+```
+
+This is useful when building reusable functions that work with object properties.
+
+## **Conditional types**
+
+Conditional types select one type or another based on a type relationship.
+
+Syntax:
+
+```
+T extends U ? X : Y
+```
+
+Meaning:
+
+- If `T` is assignable to `U`, choose `X`.
+- Otherwise, choose `Y`.
+
+Example:
+
+```
+type IsString<T> =
+    T extends string ? true : false;
+
+type Result1 = IsString<string>;
+type Result2 = IsString<number>;
+```
+
+Result:
+
+```
+// Result1: true
+// Result2: false
+```
+
+### **Practical example**
+
+```
+type ApiResult<T> =
+    T extends string
+        ? { message: T }
+        : { data: T };
+
+type StringResult = ApiResult<string>;
+
+type EmployeeResult = ApiResult<Employee>;
+```
+
+The resulting types are:
+
+```
+type StringResult = {
+    message: string;
+};
+
+type EmployeeResult = {
+    data: Employee;
+};
+```
+
+Conditional types help create flexible type definitions.
+
+### **Important: Distributive conditional types**
+
+When a conditional type operates on a naked generic type parameter, it distributes over union members.
+
+Example:
+
+```
+type ToArray<T> =
+    T extends any ? T[] : never;
+
+type Result = ToArray<string | number>;
+```
+
+Result:
+
+```
+string[] | number[]
+```
+
+It does not produce:
+
+```
+(string | number)[]
+```
+
+Why?
+
+The conditional type is applied separately to each union member:
+
+```
+ToArray<string> | ToArray<number>
+```
+
+If you want to prevent distribution, wrap the type parameter in a tuple.
+
+```
+type ToArrayNonDistributive<T> =
+    [T] extends [any] ? T[] : never;
+
+type Result = ToArrayNonDistributive<string | number>;
+```
+
+Now the result is:
+
+```
+(string | number)[]
+```
+
+This distinction is important in advanced TypeScript interviews.
+
+## **The&#x20;**`infer`**&#x20;keyword**
+
+`infer` allows TypeScript to infer a type inside a conditional type.
+
+Example:
+
+```
+type ReturnTypeOf<T> =
+    T extends (...args: any[]) => infer R
+        ? R
+        : never;
+```
+
+Here:
+
+- `T` must be a function type.
+- `infer R` asks TypeScript to infer the return type.
+- If `T` is a function, the result is `R`.
+- Otherwise, the result is `never`.
+
+Usage:
+
+```
+function getSalary() {
+    return 50000;
+}
+
+type SalaryType = ReturnTypeOf<typeof getSalary>;
+```
+
+Result:
+
+```
+number
+```
+
+TypeScript also provides a built-in utility called `ReturnType`.
+
+```
+type SalaryType = ReturnType<typeof getSalary>;
+```
+
+### **Extract the array element type**
+
+```
+type ElementType<T> =
+    T extends (infer U)[] ? U : never;
+
+type Result = ElementType<string[]>;
+```
+
+Result:
+
+```
+string
+```
+
+This is useful when creating generic utility types.
+
+## **Mapped types**
+
+Mapped types create new types by transforming the properties of an existing type.
+
+Example:
+
+```
+interface Employee {
+    id: number;
+    name: string;
+    salary: number;
+}
+```
+
+Suppose you want to make every property optional.
+
+```
+type OptionalEmployee = {
+    [K in keyof Employee]?: Employee[K];
+};
+```
+
+Result:
+
+```
+{
+    id?: number;
+    name?: string;
+    salary?: number;
+}
+```
+
+Let's understand the syntax:
+
+- `keyof Employee` gets all property names.
+- `K in` iterates through those keys.
+- `Employee[K]` retrieves each property's original type.
+- `?` makes each property optional.
+
+### **Make every property readonly**
+
+```
+type ReadonlyEmployee = {
+    readonly [K in keyof Employee]: Employee[K];
+};
+```
+
+### **Remove optionality**
+
+```
+type RequiredEmployee = {
+    [K in keyof OptionalEmployee]-?: OptionalEmployee[K];
+};
+```
+
+The `-?` removes optional modifiers.
+
+### **Remove readonly**
+
+```
+type MutableEmployee = {
+    -readonly [K in keyof ReadonlyEmployee]:
+        ReadonlyEmployee[K];
+};
+```
+
+Mapped types are the foundation of several built-in utility types.
+
+## **TypeScript utility types**
+
+TypeScript provides built-in utility types that transform existing types.
+
+Consider:
+
+```
+interface Employee {
+    id: number;
+    name: string;
+    salary: number;
+    department: string;
+}
+```
+
+### **Partial**
+
+Makes every property optional.
+
+```
+type EmployeeUpdate = Partial<Employee>;
+```
+
+Useful for update forms.
+
+```
+const update: EmployeeUpdate = {
+    salary: 60000
+};
+```
+
+### **Required**
+
+Makes every property required.
+
+```
+type RequiredEmployee = Required<Partial<Employee>>;
+```
+
+### **Readonly**
+
+Makes properties readonly.
+
+```
+type EmployeeView = Readonly<Employee>;
+```
+
+### **Pick**
+
+Selects specific properties.
+
+```
+type EmployeeSummary = Pick<Employee, "id" | "name">;
+```
+
+Result:
+
+```
+{
+    id: number;
+    name: string;
+}
+```
+
+### **Omit**
+
+Removes specific properties.
+
+```
+type PublicEmployee = Omit<Employee, "salary">;
+```
+
+### **Record**
+
+Creates an object type using specified keys and values.
+
+```
+type EmployeeStatus = Record<
+    number,
+    "Active" | "Inactive"
+>;
+
+const statuses: EmployeeStatus = {
+    101: "Active",
+    102: "Inactive"
+};
+```
+
+### **Exclude**
+
+Removes union members.
+
+```
+type Status = "Active" | "Inactive" | "Pending";
+
+type FinalStatus = Exclude<Status, "Pending">;
+```
+
+Result:
+
+```
+"Active" | "Inactive"
+```
+
+### **Extract**
+
+Keeps only matching union members.
+
+```
+type FinalStatus = Extract<
+    "Active" | "Inactive" | "Pending",
+    "Active" | "Pending"
+>;
+```
+
+Result:
+
+```
+"Active" | "Pending"
+```
+
+### **NonNullable**
+
+Removes `null` and `undefined`.
+
+```
+type EmployeeId = number | null | undefined;
+
+type ValidEmployeeId = NonNullable<EmployeeId>;
+```
+
+Result:
+
+```
+number
+```
+
+### **ReturnType**
+
+Extracts a function's return type.
+
+```
+function getEmployee() {
+    return {
+        id: 101,
+        name: "Ravi"
+    };
+}
+
+type EmployeeResult = ReturnType<typeof getEmployee>;
+```
+
+### **Parameters**
+
+Extracts a function's parameter types as a tuple.
+
+```
+function createEmployee(
+    name: string,
+    salary: number
+) {
+    return { name, salary };
+}
+
+type CreateEmployeeParams =
+    Parameters<typeof createEmployee>;
+```
+
+Result:
+
+```
+[string, number]
+```
+
+### **Awaited**
+
+Unwraps the resolved type of a Promise-like type.
+
+```
+type Result = Awaited<Promise<string>>;
+```
+
+Result:
+
+```
+string
+```
+
+It also unwraps nested promises:
+
+```
+type Result = Awaited<Promise<Promise<number>>>;
+```
+
+Result:
+
+```
+number
+```
+
+### **Utility type reference**
+
+| Utility          | Purpose                       |
+| ---------------- | ----------------------------- |
+| `Partial<T>`     | All properties optional       |
+| `Required<T>`    | All properties required       |
+| `Readonly<T>`    | All properties readonly       |
+| `Pick<T, K>`     | Select properties             |
+| `Omit<T, K>`     | Remove properties             |
+| `Record<K, T>`   | Create key-value object type  |
+| `Exclude<T, U>`  | Remove matching union members |
+| `Extract<T, U>`  | Keep matching union members   |
+| `NonNullable<T>` | Remove null and undefined     |
+| `ReturnType<T>`  | Get function return type      |
+| `Parameters<T>`  | Get function parameters       |
+| `Awaited<T>`     | Unwrap Promise-like types     |
+
+## **Template literal types**
+
+Template literal types allow you to construct string types using type parameters.
+
+Example:
+
+```
+type Direction = "top" | "bottom";
+
+type Alignment = `align-${Direction}`;
+```
+
+Result:
+
+```
+"align-top" | "align-bottom"
+```
+
+### **Practical example: Event names**
+
+```
+type EmployeeEvent =
+    `employee:${"created" | "updated" | "deleted"}`;
+```
+
+Result:
+
+```
+"employee:created"
+| "employee:updated"
+| "employee:deleted"
+```
+
+You can also combine template literal types with unions.
+
+```
+type Department = "HR" | "IT";
+
+type Permission = "read" | "write";
+
+type DepartmentPermission =
+    `${Department}:${Permission}`;
+```
+
+Result:
+
+```
+"HR:read"
+| "HR:write"
+| "IT:read"
+| "IT:write"
+```
+
+This is useful for strongly typed event names, CSS-like keys and configuration identifiers.
+
+## **Generic interfaces**
+
+Generics also work with interfaces.
+
+```
+interface ApiResponse<T> {
+    data: T;
+    success: boolean;
+    message: string;
+}
+```
+
+Now you can use the same response structure for different data types.
+
+```
+interface Employee {
+    id: number;
+    name: string;
+}
+
+const response: ApiResponse<Employee[]> = {
+    data: [
+        { id: 101, name: "Ravi" },
+        { id: 102, name: "Ananya" }
+    ],
+    success: true,
+    message: "Employees loaded"
+};
+```
+
+For another API:
+
+```
+const salaryResponse: ApiResponse<number> = {
+    data: 75000,
+    success: true,
+    message: "Salary loaded"
+};
+```
+
+The wrapper structure stays the same. The data type changes.
+
+## **Generic classes**
+
+Classes also support generic parameters.
+
+```
+class Storage<T> {
+    private items: T[] = [];
+
+    add(item: T): void {
+        this.items.push(item);
+    }
+
+    getAll(): T[] {
+        return this.items;
+    }
+}
+
+const employeeStorage = new Storage<Employee>();
+
+employeeStorage.add({
+    id: 101,
+    name: "Ravi"
+});
+
+console.log(employeeStorage.getAll());
+```
+
+The class works with different types:
+
+```
+const nameStorage = new Storage<string>();
+
+nameStorage.add("Ravi");
+nameStorage.add("Ananya");
+```
+
+This is useful for reusable repositories, data containers and state-management utilities.
+
+## **Discriminated unions**
+
+Discriminated unions help TypeScript identify which object variant is being used.
+
+Consider an API response.
+
+```
+type ApiState<T> =
+    | { status: "loading" }
+    | { status: "success"; data: T }
+    | { status: "error"; message: string };
+```
+
+There are three possible states:
+
+1. Loading.
+2. Success.
+3. Error.
+
+Each state has a literal `status` property.
+
+### **Using the union safely**
+
+```
+function displayState(
+    state: ApiState<Employee[]>
+): void {
+    switch (state.status) {
+        case "loading":
+            console.log("Loading employees...");
+            break;
+
+        case "success":
+            console.log(state.data);
+            break;
+
+        case "error":
+            console.log(state.message);
+            break;
+    }
+}
+```
+
+TypeScript narrows the type based on the `status` value.
+
+Inside the success branch, `data` is available.
+
+Inside the error branch, `message` is available.
+
+This is called discriminated union narrowing.
+
+It is especially useful for:
+
+- API states.
+- Form states.
+- Authentication states.
+- UI components.
+- Reducer actions.
+
+## **Type narrowing and custom type guards**
+
+Type narrowing means reducing a broad type to a more specific type based on runtime checks.
+
+Example:
+
+```
+function printValue(value: string | number): void {
+    if (typeof value === "string") {
+        console.log(value.toUpperCase());
+    } else {
+        console.log(value.toFixed(2));
+    }
+}
+```
+
+TypeScript understands the type inside each branch.
+
+### **Custom type guard**
+
+Suppose you have:
+
+```
+type Employee = {
+    id: number;
+    name: string;
+};
+
+type Manager = {
+    id: number;
+    name: string;
+    teamSize: number;
+};
+```
+
+Create a type guard:
+
+```
+function isManager(
+    person: Employee | Manager
+): person is Manager {
+    return "teamSize" in person;
+}
+```
+
+Usage:
+
+```
+function displayPerson(person: Employee | Manager) {
+    if (isManager(person)) {
+        console.log(person.teamSize);
+    } else {
+        console.log(person.name);
+    }
+}
+```
+
+The `person is Manager` return annotation tells TypeScript how to narrow the type when the function returns true.
+
+Remember: TypeScript types disappear at runtime. A type guard performs a real JavaScript check.
+
+## **&#x20;**`unknown`**&#x20;vs&#x20;**`any`**&#x20;vs&#x20;**`never`
+
+These three types are important.
+
+### **any**
+
+Disables most type checking.
+
+```
+let value: any = 10;
+
+value = "Hello";
+
+value.toUpperCase();
+```
+
+TypeScript allows this without verifying that the value has the expected runtime behavior.
+
+### **unknown**
+
+Accepts any value but requires type checking before use.
+
+```
+let value: unknown = "Hello";
+
+if (typeof value === "string") {
+    console.log(value.toUpperCase());
+}
+```
+
+This is safer than `any` when receiving data whose type is not yet known.
+
+### **never**
+
+Represents a value that cannot occur.
+
+Example:
+
+```
+function throwError(message: string): never {
+    throw new Error(message);
+}
+```
+
+The function never returns normally.
+
+### **Exhaustiveness checking with never**
+
+```
+type Status = "active" | "inactive";
+
+function getStatusMessage(status: Status): string {
+    switch (status) {
+        case "active":
+            return "Employee is active";
+
+        case "inactive":
+            return "Employee is inactive";
+
+        default: {
+            const impossible: never = status;
+            return impossible;
+        }
+    }
+}
+```
+
+If you add another status to the union and forget to handle it, TypeScript reports an error at the `never` assignment.
+
+This helps catch missing cases.
+
+## **Variance and function types**
+
+Variance describes how type compatibility behaves when generic types or function parameter types are related.
+
+The main terms are:
+
+- Covariance.
+- Contravariance.
+- Invariance.
+
+### **Covariance**
+
+A type relationship is covariant when a more specific type is assignable where a broader type is expected.
+
+Example:
+
+```
+interface Animal {
+    name: string;
+}
+
+interface Dog extends Animal {
+    bark(): void;
+}
+
+const dogs: Dog[] = [];
+
+const animals: Animal[] = dogs;
+```
+
+This assignment is allowed in TypeScript.
+
+However, mutable arrays make this relationship potentially unsafe:
+
+```
+animals.push({ name: "Cat" });
+
+const dog = dogs[0];
+
+dog.bark();
+```
+
+At runtime, `dog.bark()` might fail because a plain Animal was inserted.
+
+This is one reason to be careful when assigning mutable collections across related types.
+
+### **Contravariance**
+
+Function parameter types are checked in the opposite direction in important strict-function-type cases.
+
+```
+interface Animal {
+    name: string;
+}
+
+interface Dog extends Animal {
+    bark(): void;
+}
+
+type AnimalHandler = (animal: Animal) => void;
+type DogHandler = (dog: Dog) => void;
+
+const handleAnimal: AnimalHandler = animal => {
+    console.log(animal.name);
+};
+
+const handleDog: DogHandler = handleAnimal;
+```
+
+This assignment is safe.
+
+A function that accepts any Animal can also accept a Dog.
+
+But a function that accepts only Dog should not be used where a function capable of handling any Animal is required.
+
+Important TypeScript nuance:
+
+- With `strictFunctionTypes`, function parameter positions are checked contravariantly for ordinary function types.
+- Method declarations have some compatibility exceptions.
+- Variance behavior also depends on how a generic type uses its type parameter.
+
+You do not need to memorize every compiler rule immediately. Understand the safety principle.
+
+## **Type inference and&#x20;**`as const`
+
+TypeScript can infer types from values.
+
+```
+const employee = {
+    name: "Ravi",
+    salary: 50000
+};
+```
+
+The inferred type is approximately:
+
+```
+{
+    name: string;
+    salary: number;
+}
+```
+
+Now consider:
+
+```
+const status = "active";
+```
+
+A `const` variable holding a primitive literal often gets a literal type:
+
+```
+"active"
+```
+
+But object properties are normally widened:
+
+```
+const employee = {
+    status: "active"
+};
+```
+
+The property type is `string`, not necessarily the literal `"active"`.
+
+### **Use&#x20;**`as const`
+
+```
+const employee = {
+    status: "active",
+    role: "developer"
+} as const;
+```
+
+Now the inferred type is:
+
+```
+{
+    readonly status: "active";
+    readonly role: "developer";
+}
+```
+
+This is useful for fixed configuration objects and action definitions.
+
+`as const` affects TypeScript's type inference. It does not freeze the JavaScript object at runtime.
+
+## **The&#x20;**`satisfies`**&#x20;operator**
+
+The `satisfies` operator checks whether a value conforms to a type while preserving more specific inferred information.
+
+Example:
+
+```
+type EmployeeStatus = "active" | "inactive";
+
+const employee = {
+    name: "Ravi",
+    status: "active"
+} satisfies {
+    name: string;
+    status: EmployeeStatus;
+};
+```
+
+The object is checked against the required structure.
+
+Unlike a broad type annotation, `satisfies` generally preserves the expression's more specific inferred type.
+
+Practical example:
+
+```
+type PageConfig = {
+    title: string;
+    path: string;
+};
+
+const pages = {
+    employees: {
+        title: "Employees",
+        path: "/employees"
+    },
+    reports: {
+        title: "Reports",
+        path: "/reports"
+    }
+} satisfies Record<string, PageConfig>;
+```
+
+This verifies the configuration structure while keeping the specific keys `employees` and `reports`.
+
+## **Advanced TypeScript with Vue 3**
+
+Let's apply these concepts to your Employee Management System.
+
+### **Typed employee model**
+
+```
+interface Employee {
+    id: number;
+    name: string;
+    salary: number;
+    department: string;
+}
+```
+
+### **Generic API response**
+
+```
+interface ApiResponse<T> {
+    data: T;
+    success: boolean;
+}
+```
+
+### **API function**
+
+```
+async function fetchEmployees(): Promise<ApiResponse<Employee[]>> {
+    const response = await fetch("/api/employees");
+
+    if (!response.ok) {
+        throw new Error("Failed to fetch employees");
+    }
+
+    return response.json() as Promise<ApiResponse<Employee[]>>;
+}
+```
+
+This example uses a type assertion for the JSON response. It does not validate the server's actual data at runtime. For untrusted API data, validate the payload with a runtime schema or explicit checks.
+
+### **Typed Vue component**
+
+```
+<script setup lang="ts">
+import { ref, computed } from "vue";
+
+interface Employee {
+    id: number;
+    name: string;
+    salary: number;
+    department: string;
+}
+
+const employees = ref<Employee[]>([]);
+
+const search = ref("");
+
+const filteredEmployees = computed(() => {
+    return employees.value.filter(employee =>
+        employee.name
+            .toLowerCase()
+            .includes(search.value.toLowerCase())
+    );
+});
+
+function addEmployee(employee: Employee): void {
+    employees.value.push(employee);
+}
+
+function deleteEmployee(id: number): void {
+    employees.value = employees.value.filter(
+        employee => employee.id !== id
+    );
+}
+</script>
+
+<template>
+    <input
+        v-model="search"
+        placeholder="Search employees"
+    />
+
+    <ul>
+        <li
+            v-for="employee in filteredEmployees"
+            :key="employee.id"
+        >
+            {{ employee.name }}
+            {{ employee.salary }}
+
+            <button @click="deleteEmployee(employee.id)">
+                Delete
+            </button>
+        </li>
+    </ul>
+</template>
+```
+
+This combines:
+
+- TypeScript interfaces.
+- Typed refs.
+- Generic Vue APIs.
+- Computed properties.
+- Type-safe function parameters.
+- Type inference.
+
+## **Advanced interview questions and answers**
+
+Q1. What are generics in TypeScript?
+
+Answer:
+
+Generics allow reusable functions, interfaces and classes to work with different types while preserving type information.
+
+Q2. What is the difference between `any` and `unknown`?
+
+Answer:
+
+`any` disables most type checking. `unknown` accepts any value but requires type narrowing before unsafe operations.
+
+Q3. What does `keyof` do?
+
+Answer:
+
+It creates a union of the property keys of a type.
+
+Q4. What is `T[K]`?
+
+Answer:
+
+It is an indexed access type. It retrieves the type of property K from type T.
+
+Q5. What is a conditional type?
+
+Answer:
+
+A type that selects one of two types depending on whether a type relationship is satisfied.
+
+Q6. What does `infer` do?
+
+Answer:
+
+It allows TypeScript to infer a type variable inside a conditional type.
+
+Q7. What is a mapped type?
+
+Answer:
+
+It creates a new type by iterating over the properties of an existing type and transforming them.
+
+Q8. What is the difference between `Partial` and `Required`?
+
+Answer:
+
+`Partial<T>` makes all properties optional. `Required<T>` makes all properties required.
+
+Q9. What is the difference between `Pick` and `Omit`?
+
+Answer:
+
+`Pick` selects specified properties. `Omit` removes specified properties.
+
+Q10. What is a discriminated union?
+
+Answer:
+
+It is a union of object types sharing a common property with distinct literal values. TypeScript uses that property to narrow the type.
+
+Q11. What is the difference between `never` and `void`?
+
+Answer:
+
+`void` generally represents a function that does not return a useful value. `never` represents a function that cannot complete normally or a value that cannot exist.
+
+Q12. What is `as const`?
+
+Answer:
+
+It tells TypeScript to preserve literal types and apply readonly modifiers to the resulting expression's properties and tuple elements.
+
+Q13. What does `satisfies` do?
+
+Answer:
+
+It checks whether an expression conforms to a type without broadly replacing the expression's inferred type with the target type.
+
+Q14. What is variance?
+
+Answer:
+
+Variance describes how assignability changes when a generic type or function uses related types. The main forms are covariance, contravariance and invariance.
+
+Q15. Does TypeScript provide runtime type checking?
+
+Answer:
+
+No. TypeScript types are erased during compilation. Runtime validation requires JavaScript checks or a validation library.
+
+## **Coding problems with solutions**
+
+### **Problem 1: Create a reusable API response type**
+
+Requirement: Support any response data type.
+
+```
+interface ApiResponse<T> {
+    data: T;
+    success: boolean;
+    message: string;
+}
+
+const employeeResponse: ApiResponse<Employee[]> = {
+    data: [
+        {
+            id: 101,
+            name: "Ravi",
+            salary: 50000,
+            department: "Frontend"
+        }
+    ],
+    success: true,
+    message: "Employees loaded"
+};
+```
+
+Explanation:
+
+`T` represents the response's data type. Here it is `Employee[]`.
+
+### **Problem 2: Create a type-safe property getter**
+
+```
+function getProperty<T, K extends keyof T>(
+    object: T,
+    key: K
+): T[K] {
+    return object[key];
+}
+
+const employee: Employee = {
+    id: 101,
+    name: "Ravi",
+    salary: 50000,
+    department: "Frontend"
+};
+
+const name = getProperty(employee, "name");
+// string
+
+const salary = getProperty(employee, "salary");
+// number
+```
+
+Explanation:
+
+The generic constraint prevents invalid property names. The indexed access type preserves the selected property's actual type.
+
+### **Problem 3: Make selected employee fields optional**
+
+```
+type EmployeeUpdate =
+    Partial<Pick<Employee, "name" | "salary" | "department">>;
+
+const update: EmployeeUpdate = {
+    salary: 60000
+};
+```
+
+Explanation:
+
+1. `Pick` selects the three properties.
+2. `Partial` makes them optional.
+3. The `id` property is excluded.
+
+This is useful for PATCH-style update requests.
+
+### **Problem 4: Extract a Promise's resolved type**
+
+```
+async function getEmployee() {
+    return {
+        id: 101,
+        name: "Ravi",
+        salary: 50000,
+        department: "Frontend"
+    };
+}
+
+type EmployeeResult =
+    Awaited<ReturnType<typeof getEmployee>>;
+```
+
+The result is the resolved employee object type, rather than `Promise<Employee>`.
+
+### **Problem 5: Create a type-safe employee status handler**
+
+```
+type EmployeeStatus =
+    | { status: "active"; employee: Employee }
+    | { status: "inactive"; employeeId: number }
+    | { status: "loading" };
+
+function handleStatus(state: EmployeeStatus): string {
+    switch (state.status) {
+        case "active":
+            return state.employee.name;
+
+        case "inactive":
+            return `Employee ${state.employeeId} is inactive`;
+
+        case "loading":
+            return "Loading";
+    }
+}
+```
+
+Explanation:
+
+The `status` property identifies each variant. TypeScript narrows the available properties in each branch.
+
+## **Important TypeScript concepts to remember**
+
+| Concept                | Main purpose                                  |
+| ---------------------- | --------------------------------------------- |
+| Generics               | Reusable type-safe code                       |
+| Constraints            | Restrict generic types                        |
+| `keyof`                | Extract property keys                         |
+| `typeof`               | Derive a type from a value                    |
+| `T[K]`                 | Retrieve a property type                      |
+| Conditional types      | Select types based on conditions              |
+| `infer`                | Infer a type inside a conditional             |
+| Mapped types           | Transform object properties                   |
+| Utility types          | Reuse common type transformations             |
+| Template literal types | Construct string types                        |
+| Discriminated unions   | Model multiple object variants                |
+| Type guards            | Narrow types                                  |
+| `unknown`              | Safe representation of unknown data           |
+| `never`                | Impossible values and exhaustive checks       |
+| Variance               | Understand generic and function assignability |
+| `as const`             | Preserve literal types                        |
+| `satisfies`            | Validate structure while preserving inference |
+
+
 # **TypeScript Final Interview Assessment**
 
 ## **Code-reading and output questions**
