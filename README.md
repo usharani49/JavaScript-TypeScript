@@ -31639,3 +31639,26327 @@ The function executes repeatedly with numeric inputs.
 The engine might identify it as a hot function and specialize the multiplication operation.
 
 The exact optimization decision is engine-dependent.
+
+
+# **TypeScript Lesson: Introduction**
+
+## **What is TypeScript?**
+
+TypeScript is a programming language developed by Microsoft.
+
+It is built on top of JavaScript. It adds a feature called static type checking.
+
+In simple words:
+
+- JavaScript lets you create variables and assign values.
+- TypeScript lets you specify what kind of values those variables should hold.
+- TypeScript checks many type-related mistakes before your code runs.
+
+For example, look at this JavaScript code:
+
+```
+let age = 25;
+
+age = "Hello";
+
+console.log(age);
+```
+
+JavaScript allows this.
+
+Output:
+
+```
+Hello
+```
+
+Now look at TypeScript:
+
+```
+let age: number = 25;
+
+age = "Hello";
+```
+
+TypeScript reports an error:
+
+```
+Type 'string' is not assignable to type 'number'.
+```
+
+Why?
+
+Because we declared `age` as a number. We then tried to assign a string.
+
+TypeScript catches this mistake during development.
+
+## **JavaScript vs TypeScript**
+
+Let's compare them.
+
+| JavaScript                                        | TypeScript                                   |
+| ------------------------------------------------- | -------------------------------------------- |
+| Dynamically typed                                 | Adds static type checking                    |
+| No type annotations in standard JavaScript        | Supports type annotations                    |
+| Runs directly in browsers and JavaScript runtimes | Usually compiled to JavaScript               |
+| Many type mistakes appear at runtime              | Many type mistakes are caught before runtime |
+| Uses `.js` files                                  | Commonly uses `.ts` files                    |
+
+Important: TypeScript does not replace JavaScript's runtime.
+
+Browsers do not normally execute TypeScript directly. TypeScript is transformed into JavaScript first.
+
+## **Why do developers use TypeScript?**
+
+Imagine you're developing an Employee Management System.
+
+You create an employee:
+
+```
+const employee = {
+    id: 101,
+    name: "Ravi",
+    salary: 50000
+};
+```
+
+Later, another developer accidentally writes:
+
+```
+employee.salary = "Fifty Thousand";
+```
+
+JavaScript allows this assignment.
+
+But salary should be a number.
+
+With TypeScript, you define the expected structure:
+
+```
+type Employee = {
+    id: number;
+    name: string;
+    salary: number;
+};
+
+const employee: Employee = {
+    id: 101,
+    name: "Ravi",
+    salary: 50000
+};
+```
+
+Now try:
+
+```
+employee.salary = "Fifty Thousand";
+```
+
+TypeScript reports an error.
+
+This helps prevent mistakes in larger applications.
+
+TypeScript is useful for:
+
+- Catching type-related mistakes early.
+- Understanding what data a function expects.
+- Making code easier to maintain.
+- Improving editor suggestions and autocomplete.
+- Working safely across large teams.
+
+## **What does compilation mean?**
+
+Compilation means transforming code from one form into another.
+
+TypeScript code:
+
+```
+let salary: number = 50000;
+
+console.log(salary);
+```
+
+The TypeScript compiler transforms it into JavaScript:
+
+```
+let salary = 50000;
+
+console.log(salary);
+```
+
+Notice something important.
+
+The `: number` annotation disappears.
+
+TypeScript removes type information during compilation.
+
+The resulting JavaScript runs in the browser or Node.js.
+
+**TypeScript source**
+
+employee.ts
+
+TypeScript compiler
+
+**JavaScript output**
+
+employee.js
+
+**JavaScript runtime**
+
+Browser or Node.js
+
+One important detail: TypeScript checks types during development, but it does not automatically validate incoming API data at runtime.
+
+## **What is a TypeScript compiler?**
+
+A compiler is a tool that checks and transforms your TypeScript code.
+
+The official TypeScript compiler is called `tsc`.
+
+For example:
+
+```
+tsc employee.ts
+```
+
+This command compiles `employee.ts` and normally generates `employee.js`.
+
+We'll install and use it in a later lesson. First, understand the basic concepts.
+
+## **Does TypeScript make JavaScript different?**
+
+TypeScript includes JavaScript.
+
+Valid JavaScript code is generally valid TypeScript code, although TypeScript projects can have additional checking rules.
+
+For example:
+
+JavaScript:
+
+```
+function greet(name) {
+    return "Hello " + name;
+}
+```
+
+TypeScript:
+
+```
+function greet(name: string): string {
+    return "Hello " + name;
+}
+```
+
+Let's understand the additional syntax:
+
+- `name: string` means the parameter should be a string.
+- `: string` after the parentheses means the function returns a string.
+
+We'll study functions and type annotations properly in later lessons.
+
+## **Important limitation of TypeScript**
+
+Consider:
+
+```
+let age: number = 25;
+```
+
+TypeScript checks the type during development.
+
+But after compilation, JavaScript does not retain this type annotation.
+
+TypeScript does not create a special runtime number variable.
+
+Also, developers can bypass some checks using `any` or type assertions. We'll learn why this matters later.
+
+## **Interview questions with answers**
+
+Q1. What is TypeScript?
+
+Answer: TypeScript is a programming language built on JavaScript. It adds static type checking and features that help developers build maintainable applications.
+
+Q2. Who developed TypeScript?
+
+Answer: Microsoft developed TypeScript.
+
+Q3. Can browsers execute TypeScript directly?
+
+Answer: Browsers normally execute JavaScript. TypeScript is usually compiled into JavaScript first.
+
+Q4. What is static type checking?
+
+Answer: It means checking types during development or compilation rather than waiting for the code to execute.
+
+Q5. Does TypeScript replace JavaScript?
+
+Answer: No. TypeScript builds on JavaScript and transforms into JavaScript for execution.
+
+Q6. What is the TypeScript compiler?
+
+Answer: The TypeScript compiler, called `tsc`, checks TypeScript code and transforms it into JavaScript.
+
+Q7. Does TypeScript prevent every runtime error?
+
+Answer: No. It catches many type-related errors, but runtime errors can still occur. It also does not automatically validate external data.
+
+# **TypeScript Lesson: Installation and Your First Program**
+
+In Lesson 1, you learned what TypeScript is and why developers use it.
+
+Now let's install TypeScript and run your first program.
+
+Since you already installed Node.js and npm for your Vue project, we'll use those.
+
+## **Check Node.js and npm**
+
+Open your VS Code terminal.
+
+Run these commands separately:
+
+```
+node -v
+npm -v
+```
+
+They display your installed versions.
+
+What are these tools?
+
+- Node.js: Runs JavaScript outside the browser.
+- npm: Installs and manages JavaScript packages.
+- TypeScript: A package we install using npm.
+- `tsc`: The TypeScript compiler installed with the TypeScript package.
+
+## **Create a TypeScript practice folder**
+
+Open your terminal and run:
+
+```
+mkdir typescript-learning
+cd typescript-learning
+```
+
+Open this folder in VS Code.
+
+You can also create the folder manually and open it using File → Open Folder.
+
+## **Initialize an npm project**
+
+Run:
+
+```
+npm init -y
+```
+
+This creates a file named:
+
+```
+package.json
+```
+
+What is `package.json`?
+
+It stores project information and configuration, including:
+
+- Project name.
+- Project version.
+- Installed dependencies.
+- Development dependencies.
+- Available scripts.
+
+The `-y` option accepts the default answers automatically.
+
+## **Install TypeScript**
+
+Run:
+
+```
+npm install --save-dev typescript
+```
+
+Let's understand the command.
+
+- `npm install`: Installs a package.
+- `--save-dev`: Adds it as a development dependency.
+- `typescript`: The package name.
+
+Why is TypeScript a development dependency?
+
+Because we use the compiler during development and build processes. The compiled JavaScript runs in production.
+
+After installation, your project contains:
+
+```
+typescript-learning/
+│
+├── node_modules/
+├── package.json
+└── package-lock.json
+```
+
+`node_modules` contains installed packages.
+
+`package-lock.json` records the exact dependency versions resolved during installation.
+
+## **Check the TypeScript compiler**
+
+Run:
+
+```
+npx tsc -v
+```
+
+You should see a TypeScript version.
+
+What is `npx`?
+
+It runs an installed package executable without requiring you to install it globally.
+
+Here, `npx tsc` runs the TypeScript compiler installed in your project.
+
+## **Create your first TypeScript file**
+
+In VS Code:
+
+1. Right-click the project folder.
+2. Select New File.
+3. Name it `hello.ts`.
+
+Write this code:
+
+```
+let message: string = "Hello TypeScript";
+
+console.log(message);
+```
+
+Let's understand every part.
+
+`let`
+
+Declares a variable.
+
+`message`
+
+Is the variable name.
+
+`: string`
+
+Tells TypeScript the variable must contain a string.
+
+`=`
+
+Assigns a value.
+
+`"Hello TypeScript"`
+
+Is the string value.
+
+`console.log(message)`
+
+Prints the variable's value.
+
+## **Compile your TypeScript file**
+
+Open the terminal and run:
+
+```
+npx tsc hello.ts
+```
+
+You should now see a new file:
+
+```
+hello.js
+```
+
+Your folder looks like this:
+
+```
+typescript-learning/
+│
+├── node_modules/
+├── hello.ts
+├── hello.js
+├── package.json
+└── package-lock.json
+```
+
+Open `hello.js`.
+
+You should see:
+
+```
+var message = "Hello TypeScript";
+console.log(message);
+```
+
+Notice that `: string` disappeared.
+
+The compiler removed the TypeScript type annotation.
+
+## **Run the JavaScript output**
+
+Run:
+
+```
+node hello.js
+```
+
+Output:
+
+```
+Hello TypeScript
+```
+
+Important distinction:
+
+- `tsc hello.ts` compiles TypeScript into JavaScript.
+- `node hello.js` executes the generated JavaScript.
+
+You have now created, compiled and executed your first TypeScript program.
+
+## **Understand how TypeScript catches errors**
+
+Open `hello.ts` and change it:
+
+```
+let age: number = 25;
+
+age = "Twenty Five";
+
+console.log(age);
+```
+
+Now compile:
+
+```
+npx tsc hello.ts
+```
+
+TypeScript reports an error similar to:
+
+```
+Type 'string' is not assignable to type 'number'.
+```
+
+Why?
+
+You declared `age` as a number, but assigned a string.
+
+This is exactly the type checking we discussed in Lesson 1.
+
+One important detail: TypeScript can report an error and still emit JavaScript, depending on compiler settings. A failed type check does not always prevent output generation. We'll configure this properly later.
+
+## **Understand&#x20;**`.ts`**&#x20;and&#x20;**`.js`
+
+| Extension | Meaning                               |
+| --------- | ------------------------------------- |
+| `.js`     | JavaScript source file                |
+| `.ts`     | TypeScript source file                |
+| `.tsx`    | TypeScript file containing JSX syntax |
+| `.d.ts`   | Type declaration file                 |
+
+For now, focus on `.ts`.
+
+You'll encounter `.tsx` when working with React and `.d.ts` when working with libraries and type definitions.
+
+## **Configure TypeScript using tsconfig.json**
+
+So far, we compiled an individual file.
+
+Real projects usually have a configuration file named:
+
+```
+tsconfig.json
+```
+
+Create it by running:
+
+```
+npx tsc --init
+```
+
+This generates a TypeScript configuration file.
+
+It controls compiler behavior, including:
+
+- JavaScript target version.
+- Module system.
+- Strict type checking.
+- Input and output folders.
+- Whether to generate declaration files.
+
+We'll study these options properly when we work with project configuration.
+
+For now, understand that `tsconfig.json` controls how TypeScript compiles your project.
+
+## **Useful commands**
+
+| Command                             | Purpose                                  |
+| ----------------------------------- | ---------------------------------------- |
+| `npm init -y`                       | Initialize npm project                   |
+| `npm install --save-dev typescript` | Install TypeScript                       |
+| `npx tsc -v`                        | Check compiler version                   |
+| `npx tsc hello.ts`                  | Compile one file                         |
+| `node hello.js`                     | Run JavaScript output                    |
+| `npx tsc --init`                    | Create TypeScript configuration          |
+| `npx tsc`                           | Compile the configured project           |
+| `npx tsc --noEmit`                  | Type-check without generating JavaScript |
+
+## **Interview questions with answers**
+
+Q1. What is `tsc`?
+
+Answer: It is the TypeScript compiler. It checks TypeScript code and generates JavaScript.
+
+Q2. Why do we install TypeScript using npm?
+
+Answer: npm manages packages. We install TypeScript as a development dependency so the project can use its compiler.
+
+Q3. What is `npx`?
+
+Answer: It runs package executables, such as the locally installed TypeScript compiler.
+
+Q4. What is `package.json`?
+
+Answer: It stores project metadata, dependencies and scripts.
+
+Q5. What is `package-lock.json`?
+
+Answer: It records the resolved dependency tree and exact package versions for consistent installations.
+
+Q6. What is `tsconfig.json`?
+
+Answer: It contains compiler settings for a TypeScript project.
+
+Q7. What is the difference between `tsc hello.ts` and `node hello.js`?
+
+Answer: The first compiles TypeScript into JavaScript. The second executes JavaScript using Node.js.
+
+## **Practical setup**
+
+Let's make sure your environment works before moving ahead.
+
+Run these commands in your VS Code terminal:
+
+```
+node -v
+npm -v
+mkdir typescript-learning
+cd typescript-learning
+npm init -y
+npm install --save-dev typescript
+npx tsc -v
+```
+
+Then create `hello.ts`, compile it and run `hello.js`.
+
+Tell me once you get the output:
+
+```
+Hello TypeScript
+```
+
+# **TypeScript Lesson: Variables, Type Annotations and Type Inference**
+
+Before learning complex types, you need to understand how TypeScript handles variables.
+
+We'll compare JavaScript and TypeScript throughout this lesson.
+
+## **Declaring variables**
+
+In JavaScript, you declare variables using `let`, `const` and `var`.
+
+```
+let employeeName = "Ravi";
+let salary = 50000;
+
+const department = "Frontend";
+```
+
+TypeScript supports the same declarations.
+
+The difference is that TypeScript lets you specify the expected data type.
+
+## **What is a type annotation?**
+
+A type annotation tells TypeScript what kind of value a variable should hold.
+
+Syntax:
+
+```
+let variableName: dataType = value;
+```
+
+Example:
+
+```
+let employeeName: string = "Ravi";
+
+let salary: number = 50000;
+
+let isActive: boolean = true;
+```
+
+Understand the syntax:
+
+- `employeeName` is the variable name.
+- `string` is its declared type.
+- `"Ravi"` is its value.
+
+The colon `:` separates the variable name from its type annotation.
+
+## **String type**
+
+The `string` type stores text.
+
+```
+let name: string = "Ravi";
+
+name = "Ananya";
+
+console.log(name);
+```
+
+Output:
+
+```
+Ananya
+```
+
+You can use single quotes, double quotes or template literals.
+
+```
+let firstName: string = "Ravi";
+
+let lastName: string = 'Kumar';
+
+let fullName: string = `${firstName} ${lastName}`;
+```
+
+This is invalid:
+
+```
+let name: string = "Ravi";
+
+name = 100;
+```
+
+TypeScript reports an error because `100` is a number, not a string.
+
+## **Number type**
+
+The `number` type represents numeric values.
+
+```
+let age: number = 25;
+
+let salary: number = 50000;
+
+let rating: number = 4.5;
+
+let temperature: number = -10;
+```
+
+JavaScript and TypeScript use the same basic `number` type.
+
+You do not have separate `int`, `float` and `double` types as in some other languages.
+
+This is invalid:
+
+```
+let salary: number = 50000;
+
+salary = "50000";
+```
+
+Even though the string contains digits, it is still a string.
+
+## **Boolean type**
+
+The `boolean` type stores either `true` or `false`.
+
+```
+let isLoggedIn: boolean = true;
+
+let isDeleted: boolean = false;
+
+let hasPermission: boolean = true;
+```
+
+Invalid:
+
+```
+let isActive: boolean = true;
+
+isActive = "yes";
+```
+
+A string such as `"yes"` is not a boolean.
+
+## **Type inference**
+
+You do not always need to write type annotations.
+
+TypeScript often identifies the type automatically from the assigned value.
+
+This is called type inference.
+
+Example:
+
+```
+let employeeName = "Ravi";
+
+let salary = 50000;
+
+let isActive = true;
+```
+
+TypeScript infers:
+
+```
+// employeeName: string
+// salary: number
+// isActive: boolean
+```
+
+These assignments are therefore rejected:
+
+```
+employeeName = 100;
+salary = "Fifty Thousand";
+isActive = "yes";
+```
+
+The compiler already knows the types.
+
+### **Annotation vs inference**
+
+| Type annotation        | Type inference                 |
+| ---------------------- | ------------------------------ |
+| You specify the type   | TypeScript identifies the type |
+| `let age: number = 25` | `let age = 25`                 |
+| Explicit               | Automatically inferred         |
+
+Both approaches are useful.
+
+Use annotations when they improve clarity or when TypeScript cannot infer the intended type.
+
+## **Understanding&#x20;**`let`**&#x20;and&#x20;**`const`**&#x20;with types**
+
+Consider:
+
+```
+let age = 25;
+
+age = 30;
+```
+
+This works because `age` is inferred as `number`.
+
+Now:
+
+```
+const age = 25;
+```
+
+Because `age` is a constant initialized with a primitive value, TypeScript infers the literal type `25` in this context.
+
+You cannot assign another value to it anyway because it is declared with `const`.
+
+For object properties, inference behaves differently. We'll study literal types and `as const` later.
+
+## **The&#x20;**`var`**&#x20;keyword**
+
+TypeScript supports `var` because it is part of JavaScript.
+
+```
+var employeeName: string = "Ravi";
+
+employeeName = "Ananya";
+```
+
+However, modern TypeScript code generally prefers `let` and `const` because of their more predictable scope rules.
+
+## **Type inference with calculations**
+
+TypeScript also infers types from expressions.
+
+```
+let firstNumber = 10;
+
+let secondNumber = 20;
+
+let total = firstNumber + secondNumber;
+```
+
+The inferred types are:
+
+```
+// firstNumber: number
+// secondNumber: number
+// total: number
+```
+
+Another example:
+
+```
+let firstName = "Ravi";
+
+let lastName = "Kumar";
+
+let fullName = firstName + " " + lastName;
+```
+
+`fullName` is inferred as `string`.
+
+## **What happens when you don't initialize a variable?**
+
+Consider:
+
+```
+let salary: number;
+
+salary = 50000;
+
+console.log(salary);
+```
+
+This is valid.
+
+You declared the expected type first and assigned the value later.
+
+But this is invalid when strict checking applies:
+
+```
+let salary: number;
+
+console.log(salary);
+```
+
+TypeScript reports that the variable is used before being assigned.
+
+This is called definite assignment checking.
+
+It helps prevent accidental use of uninitialized variables.
+
+## **Special case:&#x20;**`null`**&#x20;and&#x20;**`undefined`
+
+JavaScript has two special values:
+
+- `null` represents an intentional absence of a value.
+- `undefined` often represents a value that has not been assigned.
+
+In TypeScript, their behavior depends on compiler configuration.
+
+With `strictNullChecks` enabled, a `number` variable does not automatically accept `null` or `undefined`.
+
+For example:
+
+```
+let salary: number = 50000;
+
+salary = null;
+```
+
+This produces a type error when strict null checking is enabled.
+
+To allow both values:
+
+```
+let salary: number | null = 50000;
+
+salary = null;
+```
+
+The `|` symbol here means the variable accepts either a number or null.
+
+We'll study union types in a separate lesson.
+
+## **Practical Employee Management example**
+
+Let's combine what you learned.
+
+```
+let employeeName: string = "Ravi";
+
+let employeeId: number = 101;
+
+let salary: number = 50000;
+
+let isActive: boolean = true;
+
+console.log("Employee:", employeeName);
+console.log("ID:", employeeId);
+console.log("Salary:", salary);
+console.log("Active:", isActive);
+```
+
+Output:
+
+```
+Employee: Ravi
+ID: 101
+Salary: 50000
+Active: true
+```
+
+Now use type inference:
+
+```
+let employeeName = "Ravi";
+
+let employeeId = 101;
+
+let salary = 50000;
+
+let isActive = true;
+```
+
+The result is effectively the same for these variables. TypeScript infers their types.
+
+## **Interview questions with answers**
+
+Q: What is a type annotation?
+
+Answer: It explicitly specifies the expected type of a variable, parameter or return value.
+
+Q: What is type inference?
+
+Answer: TypeScript automatically identifies a type from the assigned value or surrounding context.
+
+Q: Is `let age = 25` valid TypeScript?
+
+Answer: Yes. TypeScript infers `age` as a number.
+
+Q: What happens if you assign a string to a number variable?
+
+Answer: TypeScript reports a type error.
+
+Q: Does TypeScript have separate integer and decimal types?
+
+Answer: No. Both use the `number` type.
+
+Q: What is the difference between `null` and `undefined`?
+
+Answer: `null` represents intentional absence. `undefined` usually represents an unassigned or missing value. TypeScript can distinguish them when strict null checking is enabled.
+
+Q: Should you always write type annotations?
+
+Answer: No. Type inference often provides the correct type. Use annotations when they clarify your intention or define an expected interface.
+
+## **Coding examples with solutions**
+
+### **Create employee variables**
+
+```
+let name: string = "Ananya";
+let age: number = 26;
+let salary: number = 65000;
+let isActive: boolean = true;
+
+console.log(name, age, salary, isActive);
+```
+
+### **Calculate annual salary**
+
+```
+let monthlySalary: number = 50000;
+
+let annualSalary = monthlySalary * 12;
+
+console.log(annualSalary);
+```
+
+Output:
+
+```
+600000
+```
+
+Notice that TypeScript infers `annualSalary` as a number.
+
+### **Correct the type errors**
+
+Incorrect code:
+
+```
+let employeeName: string = "Ravi";
+let salary: number = 50000;
+let isActive: boolean = true;
+
+employeeName = 101;
+salary = "60000";
+isActive = "true";
+```
+
+Correct code:
+
+```
+let employeeName: string = "Ravi";
+let salary: number = 50000;
+let isActive: boolean = true;
+
+employeeName = "Ananya";
+salary = 60000;
+isActive = false;
+```
+
+## **TypeScript Arrays**
+
+You already know how to store one value in a variable.
+
+```
+let employeeName: string = "Ravi";
+let employeeAge: number = 25;
+```
+
+But what if you need to store the names of 100 employees?
+
+Creating 100 separate variables would be difficult. Arrays solve this problem.
+
+### **What is an array?**
+
+An array stores multiple values in a single variable.
+
+JavaScript example:
+
+```
+let employeeNames = ["Ravi", "Ananya", "Kiran"];
+
+console.log(employeeNames[0]); // Ravi
+console.log(employeeNames[1]); // Ananya
+console.log(employeeNames[2]); // Kiran
+```
+
+Array positions are called indexes.
+
+- The first element has index `0`.
+- The second element has index `1`.
+- The third element has index `2`.
+
+TypeScript uses the same array behavior as JavaScript. The difference is that TypeScript lets you define what type of values the array should contain.
+
+### **Declaring an array in TypeScript**
+
+The most common syntax is:
+
+```
+let arrayName: dataType[] = [values];
+```
+
+For example:
+
+```
+let employeeNames: string[] = ["Ravi", "Ananya", "Kiran"];
+
+let employeeAges: number[] = [25, 28, 30];
+
+let employeeStatus: boolean[] = [true, false, true];
+```
+
+Here:
+
+- `string[]` means an array of strings.
+- `number[]` means an array of numbers.
+- `boolean[]` means an array of boolean values.
+
+### **TypeScript checks array values**
+
+Look at this example:
+
+```
+let salaries: number[] = [50000, 60000, 70000];
+
+salaries.push(80000);
+
+salaries.push("90000"); // TypeScript error
+```
+
+The array accepts numbers only.
+
+The last statement produces an error because `"90000"` is a string, even though it looks like a number.
+
+You can convert it when needed:
+
+```
+salaries.push(Number("90000"));
+```
+
+Now TypeScript accepts it because `Number()` returns a number.
+
+### **Another way to declare arrays**
+
+TypeScript also supports this syntax:
+
+```
+let employeeNames: Array<string> = ["Ravi", "Ananya"];
+
+let employeeAges: Array<number> = [25, 28];
+```
+
+Both forms mean the same thing:
+
+```
+string[]
+Array<string>
+```
+
+```
+number[]
+Array<number>
+```
+
+For now, use `string[]` and `number[]`. You will see the generic syntax more often when we study generics.
+
+### **Accessing and modifying array elements**
+
+```
+let salaries: number[] = [40000, 50000, 60000];
+
+// Access
+console.log(salaries[0]);
+
+// Update
+salaries[1] = 55000;
+
+// Add an element
+salaries.push(70000);
+
+// Remove the last element
+salaries.pop();
+
+// Find the number of elements
+console.log(salaries.length);
+
+console.log(salaries);
+```
+
+Output:
+
+```
+40000
+3
+[40000, 55000, 60000]
+```
+
+Explanation:
+
+- `salaries[0]` accesses the first value.
+- `salaries[1] = 55000` changes the second value.
+- `push()` adds an element to the end.
+- `pop()` removes the last element.
+- `length` returns the number of elements.
+
+### **Looping through an array**
+
+You often need to process every element in an array.
+
+Using a regular `for` loop:
+
+```
+let employeeNames: string[] = ["Ravi", "Ananya", "Kiran"];
+
+for (let i = 0; i < employeeNames.length; i++) {
+    console.log(employeeNames[i]);
+}
+```
+
+Output:
+
+```
+Ravi
+Ananya
+Kiran
+```
+
+Using `for...of`:
+
+```
+let employeeNames: string[] = ["Ravi", "Ananya", "Kiran"];
+
+for (let name of employeeNames) {
+    console.log(name);
+}
+```
+
+Here, `name` receives each array element directly.
+
+### **Using map() and filter()**
+
+These methods are common in real projects.
+
+`map()` creates a new array by transforming each element.
+
+```
+let salaries: number[] = [30000, 40000, 50000];
+
+let increasedSalaries = salaries.map((salary) => {
+    return salary + 5000;
+});
+
+console.log(increasedSalaries);
+```
+
+Output:
+
+```
+[35000, 45000, 55000]
+```
+
+TypeScript infers `increasedSalaries` as `number[]`.
+
+`filter()` creates a new array containing only elements that satisfy a condition.
+
+```
+let salaries: number[] = [30000, 45000, 60000, 25000];
+
+let highSalaries = salaries.filter((salary) => {
+    return salary > 40000;
+});
+
+console.log(highSalaries);
+```
+
+Output:
+
+```
+[45000, 60000]
+```
+
+TypeScript infers `highSalaries` as `number[]`.
+
+### **Empty arrays**
+
+Consider this:
+
+```
+let employeeNames = [];
+```
+
+The compiler has no initial values to inspect. Its inferred type depends on the context and TypeScript configuration.
+
+A safer approach is to specify the intended type:
+
+```
+let employeeNames: string[] = [];
+
+employeeNames.push("Ravi");
+employeeNames.push("Ananya");
+```
+
+This tells TypeScript to expect strings.
+
+### **Readonly arrays**
+
+Normally, arrays allow you to add, remove and update elements.
+
+But sometimes you want an array that your code must not modify.
+
+Use `readonly`:
+
+```
+let employeeNames: readonly string[] = ["Ravi", "Ananya"];
+
+console.log(employeeNames[0]);
+
+employeeNames.push("Kiran"); // Error
+
+employeeNames[0] = "Rahul"; // Error
+```
+
+You can read the values, but TypeScript prevents you from changing the array through this reference.
+
+Another syntax is:
+
+```
+let employeeNames: ReadonlyArray<string> = ["Ravi", "Ananya"];
+```
+
+Both forms provide the same readonly restriction.
+
+Important: `readonly` is a TypeScript compile-time restriction. It does not automatically freeze the array at runtime.
+
+### **Multidimensional arrays**
+
+An array can contain other arrays.
+
+For example, a company might store employee salaries department-wise.
+
+```
+let departmentSalaries: number[][] = [
+    [30000, 40000],
+    [50000, 60000],
+    [70000, 80000]
+];
+
+console.log(departmentSalaries[0]);
+console.log(departmentSalaries[0][1]);
+```
+
+Output:
+
+```
+[30000, 40000]
+40000
+```
+
+`number[][]` means an array containing arrays of numbers.
+
+## **TypeScript Tuples**
+
+Arrays usually store multiple values of the same type.
+
+But what if you need to store different types in specific positions?
+
+For example, an employee record might contain:
+
+- Employee ID: number
+- Employee name: string
+- Salary: number
+
+A tuple handles this situation.
+
+### **What is a tuple?**
+
+A tuple is an array with a defined type for each position.
+
+```
+let employee: [number, string, number] = [101, "Ravi", 50000];
+```
+
+The tuple defines:
+
+| Position | Type   | Value |
+| -------- | ------ | ----- |
+| Index 0  | number | 101   |
+| Index 1  | string | Ravi  |
+| Index 2  | number | 50000 |
+
+TypeScript checks each position.
+
+```
+let employee: [number, string, number] = [101, "Ravi", 50000];
+
+employee[0] = 102;       // Valid
+employee[1] = "Ananya";  // Valid
+employee[2] = 60000;     // Valid
+
+employee[1] = 25000;     // Error
+```
+
+The second position expects a string, not a number.
+
+### **Tuple length and order**
+
+```
+let employee: [number, string] = [101, "Ravi"];
+
+let anotherEmployee: [number, string] = [102, "Ananya", 50000];
+```
+
+The second assignment produces an error because the tuple expects two elements, but receives three.
+
+Order also matters:
+
+```
+let employee: [number, string] = ["Ravi", 101];
+```
+
+This produces an error because the first position expects a number.
+
+### **Accessing tuple values**
+
+You access tuple elements just like array elements.
+
+```
+let employee: [number, string, number] = [101, "Ravi", 50000];
+
+console.log(employee[0]);
+console.log(employee[1]);
+console.log(employee[2]);
+```
+
+Output:
+
+```
+101
+Ravi
+50000
+```
+
+### **Tuple destructuring**
+
+Destructuring lets you extract values into separate variables.
+
+```
+let employee: [number, string, number] = [101, "Ravi", 50000];
+
+let [employeeId, employeeName, salary] = employee;
+
+console.log(employeeId);
+console.log(employeeName);
+console.log(salary);
+```
+
+Output:
+
+```
+101
+Ravi
+50000
+```
+
+TypeScript understands the types:
+
+- `employeeId` is a number.
+- `employeeName` is a string.
+- `salary` is a number.
+
+### **Optional tuple elements**
+
+Sometimes a tuple element is optional.
+
+Use `?` after its type:
+
+```
+let employee: [number, string, number?];
+
+employee = [101, "Ravi"];
+
+employee = [102, "Ananya", 60000];
+```
+
+Both assignments are valid.
+
+The third element is optional. If present, it must be a number.
+
+### **Rest elements in tuples**
+
+A rest element allows a tuple to contain additional values of a specified type.
+
+```
+let employee: [number, string, ...number[]];
+
+employee = [101, "Ravi"];
+
+employee = [102, "Ananya", 50000, 60000];
+```
+
+Here:
+
+- First position must be a number.
+- Second position must be a string.
+- Remaining positions must be numbers.
+
+### **Readonly tuples**
+
+You can also prevent tuple modifications.
+
+```
+let employee: readonly [number, string] = [101, "Ravi"];
+
+employee[0] = 102; // Error
+employee.push("Ananya"); // Error
+```
+
+## **Array vs Tuple**
+
+| Feature | Array                        | Tuple                                                          |
+| ------- | ---------------------------- | -------------------------------------------------------------- |
+| Purpose | Store a collection of values | Store values with specific positions and types                 |
+| Types   | Usually one element type     | Each position can have a different type                        |
+| Length  | Usually flexible             | Defined by its type, with optional and rest elements available |
+| Example | `string[]`                   | `[number, string]`                                             |
+
+Use an array when you have a collection of similar values.
+
+Use a tuple when each position has a specific meaning and type.
+
+## **Practical Employee Management Examples**
+
+### **Store employee names**
+
+```
+let employees: string[] = [];
+
+employees.push("Ravi");
+employees.push("Ananya");
+employees.push("Kiran");
+
+console.log(employees);
+```
+
+Output:
+
+```
+["Ravi", "Ananya", "Kiran"]
+```
+
+### **Find employees earning above ₹40,000**
+
+```
+let salaries: number[] = [30000, 45000, 60000, 35000];
+
+let eligibleSalaries = salaries.filter((salary) => {
+    return salary > 40000;
+});
+
+console.log(eligibleSalaries);
+```
+
+Output:
+
+```
+[45000, 60000]
+```
+
+### **Store a basic employee record using a tuple**
+
+```
+let employee: [number, string, number] = [
+    101,
+    "Ravi",
+    50000
+];
+
+console.log(`ID: ${employee[0]}`);
+console.log(`Name: ${employee[1]}`);
+console.log(`Salary: ${employee[2]}`);
+```
+
+Output:
+
+```
+ID: 101
+Name: Ravi
+Salary: 50000
+```
+
+## **Interview Questions with Answers**
+
+**What is an array in TypeScript?**
+
+An array stores multiple values. TypeScript lets us specify the type of its elements.
+
+```
+let ages: number[] = [25, 28, 30];
+```
+
+**What is the difference between&#x20;**`number[]`**&#x20;and&#x20;**`Array<number>`**?**
+
+There is no functional difference. Both represent an array of numbers.
+
+**What happens if you push a string into a number array?**
+
+TypeScript reports a type error.
+
+```
+let values: number[] = [10, 20];
+
+values.push("Thirty"); // Error
+```
+
+**What is a tuple?**
+
+A tuple defines the type expected at each position.
+
+```
+let person: [string, number] = ["Ravi", 25];
+```
+
+**What is the difference between an array and a tuple?**
+
+An array represents a collection of elements. A tuple represents a structured sequence where each position has a defined type.
+
+**What does&#x20;**`readonly`**&#x20;do?**
+
+It prevents modifications through that TypeScript reference.
+
+**Does&#x20;**`map()`**&#x20;modify the original array?**
+
+No. It returns a new array.
+
+**Does&#x20;**`filter()`**&#x20;modify the original array?**
+
+No. It returns a new array containing the elements that pass the condition.
+
+## **Coding Questions with Solutions**
+
+### **Get the total salary**
+
+```
+let salaries: number[] = [30000, 40000, 50000];
+
+let totalSalary = salaries.reduce((total, salary) => {
+    return total + salary;
+}, 0);
+
+console.log(totalSalary);
+```
+
+Output:
+
+```
+120000
+```
+
+Explanation:
+
+- `total` starts at `0`.
+- Each salary gets added to `total`.
+- `reduce()` returns the final accumulated value.
+
+### **Find the highest salary**
+
+```
+let salaries: number[] = [30000, 65000, 45000, 80000];
+
+let highestSalary = Math.max(...salaries);
+
+console.log(highestSalary);
+```
+
+Output:
+
+```
+80000
+```
+
+The spread operator `...` passes the array elements as separate arguments to `Math.max()`.
+
+### **Count employees earning above ₹40,000**
+
+```
+let salaries: number[] = [30000, 45000, 60000, 35000, 70000];
+
+let count = salaries.filter((salary) => {
+    return salary > 40000;
+}).length;
+
+console.log(count);
+```
+
+Output:
+
+```
+3
+```
+
+`filter()` returns the matching salaries. `length` counts them.
+
+## **Important points to remember**
+
+- `string[]` represents an array of strings.
+- `number[]` represents an array of numbers.
+- `Array<number>` is another way to declare a number array.
+- `readonly` prevents modifications through that reference.
+- `number[][]` represents a two-dimensional number array.
+- A tuple defines the type of each position.
+- `?` makes a tuple element optional.
+- `...` allows rest elements in a tuple.
+
+## **TypeScript Special Types**
+
+So far, you have learned these basic types:
+
+```
+let employeeName: string = "Ravi";
+let employeeAge: number = 25;
+let isActive: boolean = true;
+```
+
+TypeScript also provides special types for situations where a value is unknown, absent, or has no meaningful return value.
+
+We will cover:
+
+- `any`
+- `unknown`
+- `void`
+- `never`
+- `null`
+- `undefined`
+
+## **The&#x20;**`any`**&#x20;type**
+
+Sometimes you don't know what type of value a variable will contain.
+
+The `any` type tells TypeScript to stop checking that variable's type.
+
+```
+let employeeData: any = "Ravi";
+
+employeeData = 25;
+employeeData = true;
+employeeData = ["Ravi", "Ananya"];
+
+console.log(employeeData);
+```
+
+All these assignments are accepted.
+
+You can also call methods without TypeScript checking whether they exist:
+
+```
+let employeeData: any = "Ravi";
+
+employeeData.toUpperCase(); // Accepted
+employeeData.toFixed(2);    // Also accepted by TypeScript
+```
+
+But `toFixed()` does not exist on a string. This produces a runtime error.
+
+This is the main risk of `any`. It removes much of TypeScript's type safety.
+
+### **When should you use&#x20;**`any`**?**
+
+Use it only when you have a specific reason and understand the risk.
+
+For example, when temporarily migrating an old JavaScript project to TypeScript.
+
+Avoid using `any` as your default choice.
+
+## **The&#x20;**`unknown`**&#x20;type**
+
+`unknown` also allows a variable to hold values of different types.
+
+But unlike `any`, TypeScript does not let you use the value until you check its type.
+
+```
+let employeeData: unknown = "Ravi";
+
+employeeData = 25;
+employeeData = true;
+```
+
+These assignments are valid.
+
+But this is not:
+
+```
+let employeeData: unknown = "Ravi";
+
+console.log(employeeData.toUpperCase()); // Error
+```
+
+Why?
+
+TypeScript does not know whether `employeeData` is a string, number, or another type.
+
+You must check the type first.
+
+### **Using&#x20;**`typeof`**&#x20;with&#x20;**`unknown`
+
+```
+let employeeData: unknown = "Ravi";
+
+if (typeof employeeData === "string") {
+    console.log(employeeData.toUpperCase());
+}
+```
+
+Output:
+
+```
+RAVI
+```
+
+Inside the `if` block, TypeScript knows the value is a string.
+
+You can also handle numbers:
+
+```
+let employeeData: unknown = 50000;
+
+if (typeof employeeData === "number") {
+    console.log(employeeData.toFixed(2));
+}
+```
+
+Output:
+
+```
+50000.00
+```
+
+This process is called type narrowing. We will study it in more detail later.
+
+### `any`**&#x20;vs&#x20;**`unknown`
+
+| Feature                            | any | unknown |
+| ---------------------------------- | --- | ------- |
+| Accepts different types            | Yes | Yes     |
+| Allows operations without checking | Yes | No      |
+| Requires type checking before use  | No  | Yes     |
+| Type safety                        | Low | Higher  |
+
+Remember this:
+
+- `any` tells TypeScript not to check.
+- `unknown` tells TypeScript to wait until you check.
+
+### **Practical example: API response**
+
+Imagine an API returns employee information.
+
+You don't know whether the response contains a string, number, or object.
+
+```
+let apiResponse: unknown = "Employee details loaded";
+
+if (typeof apiResponse === "string") {
+    console.log(apiResponse.toUpperCase());
+}
+```
+
+Using `unknown` encourages you to verify the value before working with it.
+
+## **The&#x20;**`void`**&#x20;type**
+
+`void` is commonly used as a function's return type when the function does not return a useful value.
+
+Example:
+
+```
+function displayMessage(): void {
+    console.log("Employee added successfully");
+}
+
+displayMessage();
+```
+
+Output:
+
+```
+Employee added successfully
+```
+
+Look at the function declaration:
+
+```
+function displayMessage(): void
+```
+
+The `void` after the parentheses describes the function's return type.
+
+The function performs an action, but it does not return a result.
+
+Compare it with:
+
+```
+function getEmployeeAge(): number {
+    return 25;
+}
+```
+
+This function returns a number.
+
+### **Can a void function use return?**
+
+Yes. It can use `return` without returning a value.
+
+```
+function checkEmployee(): void {
+    console.log("Checking employee");
+
+    return;
+}
+```
+
+But this is invalid:
+
+```
+function checkEmployee(): void {
+    return 25; // Error
+}
+```
+
+A `void` function must not return a value.
+
+## **The&#x20;**`never`**&#x20;type**
+
+`never` represents a value that never occurs.
+
+It commonly appears in functions that never finish normally.
+
+For example, a function that always throws an error:
+
+```
+function throwError(): never {
+    throw new Error("Something went wrong");
+}
+```
+
+The function throws an error and stops execution. It never returns a normal value.
+
+Another example is an infinite loop:
+
+```
+function runForever(): never {
+    while (true) {
+        console.log("Running");
+    }
+}
+```
+
+This function never reaches its end.
+
+### `void`**&#x20;vs&#x20;**`never`
+
+| void                                                | never                                     |
+| --------------------------------------------------- | ----------------------------------------- |
+| Function completes without returning a useful value | Function never completes normally         |
+| Example: logging a message                          | Example: always throwing an error         |
+| Function execution reaches its end                  | Function execution does not reach its end |
+
+This distinction matters in TypeScript because `void` means no useful return value, while `never` means no normal return is possible.
+
+## **The&#x20;**`null`**&#x20;type**
+
+`null` represents an intentional absence of a value.
+
+For example:
+
+```
+let selectedEmployee: string | null = null;
+```
+
+This means `selectedEmployee` can contain either a string or `null`.
+
+Initially:
+
+```
+console.log(selectedEmployee);
+```
+
+Output:
+
+```
+null
+```
+
+Later:
+
+```
+selectedEmployee = "Ravi";
+```
+
+Now it contains a string.
+
+### **Why use&#x20;**`null`**?**
+
+Imagine a user opens an employee management page but has not selected an employee yet.
+
+```
+let selectedEmployeeId: number | null = null;
+```
+
+Once the user selects an employee:
+
+```
+selectedEmployeeId = 101;
+```
+
+`null` clearly represents the absence of a selection.
+
+## **The&#x20;**`undefined`**&#x20;type**
+
+`undefined` usually means a value has not been assigned.
+
+```
+let employeeName: string | undefined;
+
+console.log(employeeName);
+```
+
+Output:
+
+```
+undefined
+```
+
+You can assign a value later:
+
+```
+employeeName = "Ravi";
+```
+
+### **Difference between null and undefined**
+
+```
+let selectedEmployee = null;
+
+let employeeName: undefined;
+```
+
+- `null` often represents an intentional empty value.
+- `undefined` often represents a value that has not been assigned or is missing.
+
+Both represent the absence of a usable value, but their meanings differ.
+
+## **Understanding strictNullChecks**
+
+TypeScript has a compiler option called `strictNullChecks`.
+
+When enabled, TypeScript prevents you from assigning `null` or `undefined` to ordinary types unless you explicitly allow them.
+
+For example:
+
+```
+let employeeName: string = "Ravi";
+
+employeeName = null; // Error
+```
+
+To allow `null`:
+
+```
+let employeeName: string | null = "Ravi";
+
+employeeName = null; // Valid
+```
+
+To allow `undefined`:
+
+```
+let employeeName: string | undefined = "Ravi";
+
+employeeName = undefined; // Valid
+```
+
+The `|` symbol means the variable accepts either of the listed types. This is called a union type. We will study it properly in a later lesson.
+
+## **Practical Employee Management Example**
+
+Consider a function that searches for an employee.
+
+```
+function findEmployee(employeeId: number): string | null {
+    if (employeeId === 101) {
+        return "Ravi";
+    }
+
+    return null;
+}
+
+let result = findEmployee(101);
+
+console.log(result);
+```
+
+Output:
+
+```
+Ravi
+```
+
+If the employee does not exist:
+
+```
+let result = findEmployee(999);
+
+console.log(result);
+```
+
+Output:
+
+```
+null
+```
+
+The return type `string | null` tells us the function returns either an employee name or `null` when no employee is found.
+
+## **Interview Questions with Answers**
+
+**What is the difference between&#x20;**`any`**&#x20;and&#x20;**`unknown`**?**
+
+Both accept values of different types. `any` disables type checking. `unknown` requires you to check the type before using the value.
+
+**What is the purpose of&#x20;**`void`**?**
+
+It describes a function that does not return a useful value.
+
+**What is the purpose of&#x20;**`never`**?**
+
+It represents a value that never occurs. It commonly appears in functions that always throw errors or never finish.
+
+**What is the difference between&#x20;**`null`**&#x20;and&#x20;**`undefined`**?**
+
+`null` usually represents an intentional absence of a value. `undefined` usually represents a missing or unassigned value.
+
+**Can a function with a&#x20;**`void`**&#x20;return type return a value?**
+
+No. It can use `return;` without a value, but it cannot return a number or string.
+
+**Why is&#x20;**`unknown`**&#x20;safer than&#x20;**`any`**?**
+
+Because TypeScript forces you to verify the type before performing operations on an unknown value.
+
+## **Coding Examples with Solutions**
+
+### **Check whether an API response is a string or number**
+
+```
+function displayResponse(response: unknown): void {
+    if (typeof response === "string") {
+        console.log(response.toUpperCase());
+    } else if (typeof response === "number") {
+        console.log(response.toFixed(2));
+    } else {
+        console.log("Unsupported response");
+    }
+}
+
+displayResponse("Ravi");
+displayResponse(50000);
+displayResponse(true);
+```
+
+Output:
+
+```
+RAVI
+50000.00
+Unsupported response
+```
+
+### **Search for an employee**
+
+```
+function searchEmployee(id: number): string | null {
+    const employees: string[] = ["Ravi", "Ananya", "Kiran"];
+
+    if (id >= 0 && id < employees.length) {
+        return employees[id];
+    }
+
+    return null;
+}
+
+console.log(searchEmployee(1));
+console.log(searchEmployee(5));
+```
+
+Output:
+
+```
+Ananya
+null
+```
+
+### **Create a function that always throws an error**
+
+```
+function handleError(message: string): never {
+    throw new Error(message);
+}
+
+handleError("Employee not found");
+```
+
+This function never returns normally. It throws an error instead.
+
+## **Quick reference**
+
+| Type        | Meaning                         | Example                                        |
+| ----------- | ------------------------------- | ---------------------------------------------- |
+| `any`       | Disables type checking          | `let value: any = 10`                          |
+| `unknown`   | Value needs checking before use | `let value: unknown = 10`                      |
+| `void`      | No useful function return value | `function log(): void {}`                      |
+| `never`     | No normal return is possible    | `function fail(): never { throw new Error() }` |
+| `null`      | Intentional absence             | `let value: null = null`                       |
+| `undefined` | Missing or unassigned value     | `let value: undefined = undefined`             |
+
+## **TypeScript Functions**
+
+You have already seen JavaScript functions. TypeScript uses the same function syntax, with additional type information.
+
+A function is a reusable block of code that performs a task.
+
+For example, an employee management application might need functions to:
+
+- Calculate an employee's salary.
+- Display employee details.
+- Search for an employee.
+- Add a new employee.
+- Calculate the average salary.
+
+Let's learn how TypeScript handles these functions.
+
+## **Declaring a function**
+
+JavaScript:
+
+```
+function addNumbers(a, b) {
+    return a + b;
+}
+
+console.log(addNumbers(10, 20));
+```
+
+Output:
+
+```
+30
+```
+
+In JavaScript, you don't declare the parameter types.
+
+In TypeScript, you specify them:
+
+```
+function addNumbers(a: number, b: number): number {
+    return a + b;
+}
+
+console.log(addNumbers(10, 20));
+```
+
+Output:
+
+```
+30
+```
+
+Understand the syntax:
+
+```
+function addNumbers(a: number, b: number): number
+```
+
+- `function` declares a function.
+- `addNumbers` is the function name.
+- `a: number` means parameter `a` accepts a number.
+- `b: number` means parameter `b` accepts a number.
+- The final `number` specifies the return type.
+
+The return type describes what the function sends back to the code that called it.
+
+### **What happens when you pass the wrong type?**
+
+```
+function addNumbers(a: number, b: number): number {
+    return a + b;
+}
+
+addNumbers(10, 20);       // Valid
+addNumbers("10", "20");   // Error
+```
+
+TypeScript reports an error because the function expects numbers.
+
+## **Function return types**
+
+Let's understand return types more carefully.
+
+Consider this function:
+
+```
+function getEmployeeName(): string {
+    return "Ravi";
+}
+```
+
+The function returns a string.
+
+```
+function getEmployeeAge(): number {
+    return 25;
+}
+```
+
+The function returns a number.
+
+```
+function isEmployeeActive(): boolean {
+    return true;
+}
+```
+
+The function returns a boolean.
+
+The return type must match the value returned.
+
+For example:
+
+```
+function getEmployeeAge(): number {
+    return "Twenty Five"; // Error
+}
+```
+
+This is invalid because the function promises to return a number but returns a string.
+
+### **Functions without a return value**
+
+Use `void` when a function performs an action but does not return a useful value.
+
+```
+function displayEmployee(): void {
+    console.log("Ravi");
+}
+
+displayEmployee();
+```
+
+Output:
+
+```
+Ravi
+```
+
+Compare these functions:
+
+```
+function getEmployeeName(): string {
+    return "Ravi";
+}
+
+function displayEmployeeName(): void {
+    console.log("Ravi");
+}
+```
+
+The first function gives a value back.
+
+The second function displays a value but does not give one back.
+
+## **Type inference in functions**
+
+TypeScript sometimes determines the return type automatically.
+
+```
+function addNumbers(a: number, b: number) {
+    return a + b;
+}
+```
+
+TypeScript infers the return type as `number`.
+
+You don't always need to write the return type explicitly.
+
+However, writing return types helps communicate what a function is expected to return.
+
+For now, practise writing explicit return types so you understand them clearly.
+
+## **Optional parameters**
+
+Sometimes a function needs a parameter only in certain situations.
+
+Consider an employee's name and department.
+
+```
+function displayEmployee(name: string, department?: string): void {
+    console.log(name);
+
+    if (department) {
+        console.log(department);
+    }
+}
+
+displayEmployee("Ravi", "Engineering");
+displayEmployee("Ananya");
+```
+
+Output:
+
+```
+Ravi
+Engineering
+Ananya
+```
+
+Look at:
+
+```
+department?: string
+```
+
+The `?` makes the parameter optional.
+
+You can call the function with or without that argument.
+
+Important: Required parameters must come before optional parameters.
+
+```
+function displayEmployee(name: string, department?: string): void {
+    console.log(name, department);
+}
+```
+
+This is valid.
+
+But putting a required parameter after an optional one is not allowed:
+
+```
+function displayEmployee(name?: string, age: number): void {
+    console.log(name, age);
+}
+```
+
+TypeScript reports an error.
+
+## **Default parameters**
+
+A default parameter provides a value when the caller does not pass an argument.
+
+```
+function displayEmployee(name: string, department: string = "General"): void {
+    console.log(name);
+    console.log(department);
+}
+
+displayEmployee("Ravi", "Engineering");
+displayEmployee("Ananya");
+```
+
+Output:
+
+```
+Ravi
+Engineering
+Ananya
+```
+
+In the second call, TypeScript uses `"General"` as the department.
+
+You don't need to add `?` when a parameter has a default value.
+
+## **Rest parameters**
+
+Sometimes you don't know how many arguments a function will receive.
+
+For example, a company might calculate the total salaries of several employees.
+
+Use a rest parameter:
+
+```
+function calculateTotalSalary(...salaries: number[]): number {
+    let total = 0;
+
+    for (let salary of salaries) {
+        total = total + salary;
+    }
+
+    return total;
+}
+
+console.log(calculateTotalSalary(30000, 40000));
+console.log(calculateTotalSalary(30000, 40000, 50000));
+```
+
+Output:
+
+```
+70000
+120000
+```
+
+Understand this syntax:
+
+```
+...salaries: number[]
+```
+
+- `...` collects multiple arguments.
+- `salaries` is the parameter name.
+- `number[]` means the collected values form an array of numbers.
+
+Inside the function, `salaries` behaves like a normal array.
+
+A function can have only one rest parameter, and it must be the last parameter.
+
+## **Arrow functions**
+
+JavaScript supports another way to write functions using arrow syntax.
+
+Traditional function:
+
+```
+function multiply(a: number, b: number): number {
+    return a * b;
+}
+```
+
+Arrow function:
+
+```
+const multiply = (a: number, b: number): number => {
+    return a * b;
+};
+
+console.log(multiply(5, 4));
+```
+
+Output:
+
+```
+20
+```
+
+Understand the arrow function:
+
+```
+const multiply = (a: number, b: number): number => {
+    return a * b;
+};
+```
+
+- `const multiply` creates a variable that stores the function.
+- `(a: number, b: number)` defines the parameters.
+- `: number` defines the return type.
+- `=>` introduces the function body.
+- `return a * b` returns the result.
+
+### **Short arrow function syntax**
+
+When the function contains only one expression, you can remove the curly braces and `return`.
+
+```
+const multiply = (a: number, b: number): number => a * b;
+```
+
+Both versions behave the same way.
+
+But remember the difference:
+
+```
+const multiply = (a: number, b: number): number => a * b;
+```
+
+This returns the multiplication result.
+
+```
+const multiply = (a: number, b: number): void => {
+    console.log(a * b);
+};
+```
+
+This displays the result but returns no useful value.
+
+## **Function types**
+
+You can define the type of a function separately.
+
+```
+let calculate: (a: number, b: number) => number;
+
+calculate = (x, y) => {
+    return x + y;
+};
+
+console.log(calculate(10, 20));
+```
+
+Output:
+
+```
+30
+```
+
+The declaration:
+
+```
+(a: number, b: number) => number
+```
+
+means:
+
+- The function accepts two numbers.
+- The function returns a number.
+
+TypeScript checks whether the assigned function follows this structure.
+
+For example:
+
+```
+let calculate: (a: number, b: number) => number;
+
+calculate = (x, y) => {
+    return "Hello"; // Error
+};
+```
+
+The function must return a number.
+
+## **Passing a function as a parameter**
+
+A function can receive another function as an argument.
+
+This is useful in JavaScript and TypeScript applications.
+
+```
+function processSalary(
+    salary: number,
+    callback: (amount: number) => void
+): void {
+    callback(salary);
+}
+
+function displaySalary(amount: number): void {
+    console.log(`Salary: ${amount}`);
+}
+
+processSalary(50000, displaySalary);
+```
+
+Output:
+
+```
+Salary: 50000
+```
+
+Here:
+
+- `processSalary` accepts a salary and a callback function.
+- The callback must accept a number.
+- The callback must not return a useful value.
+- `displaySalary` satisfies this function type.
+
+This pattern appears frequently in event handling and asynchronous programming.
+
+## **Function overloading**
+
+Sometimes a function needs to accept different parameter combinations and return different types.
+
+TypeScript supports this through function overloads.
+
+```
+function getValue(value: string): string;
+function getValue(value: number): number;
+
+function getValue(value: string | number): string | number {
+    return value;
+}
+
+console.log(getValue("Ravi"));
+console.log(getValue(101));
+```
+
+Output:
+
+```
+Ravi
+101
+```
+
+The first two declarations are overload signatures. They describe the supported ways to call the function.
+
+The final declaration contains the implementation.
+
+For now, understand the purpose of overloads. We will revisit them when you study union types and advanced TypeScript.
+
+## **Practical Employee Management Examples**
+
+### **Calculate annual salary**
+
+```
+function calculateAnnualSalary(monthlySalary: number): number {
+    return monthlySalary * 12;
+}
+
+console.log(calculateAnnualSalary(50000));
+```
+
+Output:
+
+```
+600000
+```
+
+### **Calculate salary after a bonus**
+
+```
+function calculateFinalSalary(
+    monthlySalary: number,
+    bonus: number = 0
+): number {
+    return monthlySalary + bonus;
+}
+
+console.log(calculateFinalSalary(50000, 10000));
+console.log(calculateFinalSalary(50000));
+```
+
+Output:
+
+```
+60000
+50000
+```
+
+### **Search for an employee**
+
+```
+function findEmployee(
+    employeeId: number,
+    employeeName: string,
+    department?: string
+): void {
+    console.log(`ID: ${employeeId}`);
+    console.log(`Name: ${employeeName}`);
+
+    if (department) {
+        console.log(`Department: ${department}`);
+    }
+}
+
+findEmployee(101, "Ravi", "Engineering");
+findEmployee(102, "Ananya");
+```
+
+Output:
+
+```
+ID: 101
+Name: Ravi
+Department: Engineering
+ID: 102
+Name: Ananya
+```
+
+## **Interview Questions with Answers**
+
+**What is a parameter?**
+
+A parameter is a variable declared in a function definition. It receives a value when the function is called.
+
+```
+function greet(name: string): void {
+    console.log(name);
+}
+```
+
+Here, `name` is a parameter.
+
+**What is an argument?**
+
+An argument is the actual value passed when calling a function.
+
+```
+greet("Ravi");
+```
+
+Here, `"Ravi"` is an argument.
+
+**What is a return type?**
+
+It specifies the type of value a function returns.
+
+```
+function getAge(): number {
+    return 25;
+}
+```
+
+**What is the difference between optional and default parameters?**
+
+An optional parameter does not require an argument.
+
+A default parameter uses a specified value when the caller omits the argument.
+
+```
+function greet(name: string, department?: string): void {}
+
+function greetEmployee(name: string, department: string = "General"): void {}
+```
+
+**What is a rest parameter?**
+
+It collects multiple arguments into an array.
+
+```
+function add(...values: number[]): number {
+    return values.reduce((total, value) => total + value, 0);
+}
+```
+
+**What is an arrow function?**
+
+It is a shorter function syntax using `=>`.
+
+```
+const add = (a: number, b: number): number => a + b;
+```
+
+**What is a function type?**
+
+It describes the parameter types and return type a function must follow.
+
+```
+let add: (a: number, b: number) => number;
+```
+
+**What is function overloading?**
+
+It allows you to define multiple supported call signatures for a function with different parameter types or combinations.
+
+## **Coding Questions with Solutions**
+
+### **Find the largest of two numbers**
+
+```
+function findLargest(a: number, b: number): number {
+    if (a > b) {
+        return a;
+    }
+
+    return b;
+}
+
+console.log(findLargest(25, 40));
+```
+
+Output:
+
+```
+40
+```
+
+### **Check whether an employee is eligible for a bonus**
+
+```
+function isEligibleForBonus(salary: number): boolean {
+    return salary < 60000;
+}
+
+console.log(isEligibleForBonus(50000));
+console.log(isEligibleForBonus(70000));
+```
+
+Output:
+
+```
+true
+false
+```
+
+### **Calculate the average salary**
+
+```
+function calculateAverage(...salaries: number[]): number {
+    if (salaries.length === 0) {
+        return 0;
+    }
+
+    const total = salaries.reduce((sum, salary) => {
+        return sum + salary;
+    }, 0);
+
+    return total / salaries.length;
+}
+
+console.log(calculateAverage(30000, 40000, 50000));
+```
+
+Output:
+
+```
+40000
+```
+
+The function handles an empty list to avoid division by zero.
+
+## **Important points to remember**
+
+- Parameters receive values from function calls.
+- Arguments are the actual values passed to functions.
+- Return types describe the values returned.
+- `void` describes a function with no useful return value.
+- `?` makes a parameter optional.
+- Default parameters provide fallback values.
+- Rest parameters collect multiple arguments into an array.
+- Arrow functions use `=>`.
+- Function types describe the required function structure.
+- Function overloads support multiple call signatures.
+
+## **TypeScript Objects**
+
+In JavaScript, objects store related information using key-value pairs.
+
+For example, an employee has an ID, name, age and salary.
+
+```
+let employee = {
+    id: 101,
+    name: "Ravi",
+    age: 25,
+    salary: 50000
+};
+```
+
+You can access individual properties:
+
+```
+console.log(employee.name);
+console.log(employee.salary);
+```
+
+Output:
+
+```
+Ravi
+50000
+```
+
+TypeScript supports the same objects. The difference is that you can define the types of their properties.
+
+## **Defining object types**
+
+Consider this TypeScript example:
+
+```
+let employee: {
+    id: number;
+    name: string;
+    age: number;
+    salary: number;
+} = {
+    id: 101,
+    name: "Ravi",
+    age: 25,
+    salary: 50000
+};
+```
+
+The part after `employee:` defines the object's structure.
+
+It tells TypeScript:
+
+- `id` must be a number.
+- `name` must be a string.
+- `age` must be a number.
+- `salary` must be a number.
+
+This is called an object type.
+
+### **What happens when the structure is incorrect?**
+
+Wrong property type:
+
+```
+let employee: {
+    id: number;
+    name: string;
+} = {
+    id: 101,
+    name: 50000
+};
+```
+
+TypeScript reports an error because `name` expects a string.
+
+Missing property:
+
+```
+let employee: {
+    id: number;
+    name: string;
+} = {
+    id: 101
+};
+```
+
+TypeScript reports an error because `name` is missing.
+
+Extra property:
+
+```
+let employee: {
+    id: number;
+    name: string;
+} = {
+    id: 101,
+    name: "Ravi",
+    age: 25
+};
+```
+
+When assigning a fresh object literal directly, TypeScript reports an error for the unexpected `age` property.
+
+This check helps catch mistakes in object structures.
+
+## **Accessing and updating object properties**
+
+You access object properties using dot notation.
+
+```
+let employee: {
+    id: number;
+    name: string;
+    salary: number;
+} = {
+    id: 101,
+    name: "Ravi",
+    salary: 50000
+};
+
+console.log(employee.name);
+
+employee.salary = 55000;
+
+console.log(employee.salary);
+```
+
+Output:
+
+```
+Ravi
+55000
+```
+
+You can also use bracket notation:
+
+```
+console.log(employee["name"]);
+```
+
+Both forms access the same property.
+
+## **Optional object properties**
+
+Sometimes a property is not required.
+
+For example, an employee might not have a department assigned yet.
+
+Use `?` after the property name.
+
+```
+let employee: {
+    id: number;
+    name: string;
+    department?: string;
+} = {
+    id: 101,
+    name: "Ravi"
+};
+```
+
+This is valid because `department` is optional.
+
+You can also provide it:
+
+```
+let anotherEmployee: {
+    id: number;
+    name: string;
+    department?: string;
+} = {
+    id: 102,
+    name: "Ananya",
+    department: "Engineering"
+};
+```
+
+Both objects are valid.
+
+## **Readonly object properties**
+
+Use `readonly` when a property should not be reassigned after initialization.
+
+```
+let employee: {
+    readonly id: number;
+    name: string;
+} = {
+    id: 101,
+    name: "Ravi"
+};
+
+employee.name = "Ananya"; // Valid
+
+employee.id = 102; // Error
+```
+
+Here, the employee ID cannot be reassigned through this reference.
+
+Remember, `readonly` is a TypeScript restriction. It does not automatically freeze the object at runtime.
+
+## **Type Aliases**
+
+Writing the same object structure repeatedly creates unnecessary code.
+
+Imagine your application has 100 employees. Each employee follows the same structure.
+
+You don't want to repeat the complete object type every time.
+
+A type alias solves this problem.
+
+### **What is a type alias?**
+
+A type alias gives a name to a type.
+
+Use the `type` keyword.
+
+```
+type Employee = {
+    id: number;
+    name: string;
+    age: number;
+    salary: number;
+};
+```
+
+Now you can use `Employee` wherever you need this structure.
+
+```
+let employee1: Employee = {
+    id: 101,
+    name: "Ravi",
+    age: 25,
+    salary: 50000
+};
+
+let employee2: Employee = {
+    id: 102,
+    name: "Ananya",
+    age: 28,
+    salary: 60000
+};
+```
+
+Both variables follow the same structure.
+
+The important difference is readability.
+
+Instead of repeatedly writing the object structure, you write:
+
+```
+let employee: Employee;
+```
+
+### **Type aliases for arrays of objects**
+
+This is especially useful in employee management applications.
+
+```
+type Employee = {
+    id: number;
+    name: string;
+    salary: number;
+};
+
+let employees: Employee[] = [
+    {
+        id: 101,
+        name: "Ravi",
+        salary: 50000
+    },
+    {
+        id: 102,
+        name: "Ananya",
+        salary: 60000
+    },
+    {
+        id: 103,
+        name: "Kiran",
+        salary: 45000
+    }
+];
+
+console.log(employees);
+```
+
+Here:
+
+- `Employee` defines one employee's structure.
+- `Employee[]` means an array of employee objects.
+- Every employee must follow the defined structure.
+
+### **Using type aliases for primitive types**
+
+Type aliases are not limited to objects.
+
+```
+type EmployeeId = number;
+
+type EmployeeName = string;
+
+let id: EmployeeId = 101;
+let name: EmployeeName = "Ravi";
+```
+
+These aliases make code easier to understand.
+
+They do not create completely new primitive types. `EmployeeId` is still a number.
+
+### **Type aliases for union types**
+
+You can also create a type that accepts multiple possible values.
+
+```
+type EmployeeStatus = "Active" | "Inactive" | "OnLeave";
+
+let status: EmployeeStatus = "Active";
+```
+
+This is called a union of string literal types. We will study union types in detail later.
+
+## **Interfaces**
+
+An interface is another way to define the structure of an object.
+
+You will see interfaces frequently in TypeScript projects.
+
+### **Creating an interface**
+
+Use the `interface` keyword.
+
+```
+interface Employee {
+    id: number;
+    name: string;
+    salary: number;
+}
+```
+
+Create an object using this interface:
+
+```
+let employee: Employee = {
+    id: 101,
+    name: "Ravi",
+    salary: 50000
+};
+```
+
+The interface defines what properties the object must contain.
+
+### **Optional properties in interfaces**
+
+Use `?` just like you did with object types.
+
+```
+interface Employee {
+    id: number;
+    name: string;
+    department?: string;
+}
+
+let employee: Employee = {
+    id: 101,
+    name: "Ravi"
+};
+```
+
+The department property is optional.
+
+### **Readonly properties in interfaces**
+
+```
+interface Employee {
+    readonly id: number;
+    name: string;
+}
+
+let employee: Employee = {
+    id: 101,
+    name: "Ravi"
+};
+
+employee.name = "Ananya"; // Valid
+
+employee.id = 102; // Error
+```
+
+The ID cannot be reassigned.
+
+### **Adding methods to interfaces**
+
+An object can contain functions as properties. These are often called methods.
+
+```
+interface Employee {
+    id: number;
+    name: string;
+
+    displayDetails(): void;
+}
+```
+
+Now create an object that follows this interface:
+
+```
+let employee: Employee = {
+    id: 101,
+    name: "Ravi",
+
+    displayDetails() {
+        console.log(this.id);
+        console.log(this.name);
+    }
+};
+
+employee.displayDetails();
+```
+
+Output:
+
+```
+101
+Ravi
+```
+
+The interface requires a method named `displayDetails` that accepts no parameters and returns no useful value.
+
+`this` refers to the object on which the method is called.
+
+## **Extending Interfaces**
+
+Sometimes one interface needs all the properties of another interface, plus some additional properties.
+
+For example, every employee has basic employee details. A manager has those details plus a team size.
+
+You can use `extends`.
+
+```
+interface Employee {
+    id: number;
+    name: string;
+}
+
+interface Manager extends Employee {
+    teamSize: number;
+}
+```
+
+Now create a manager:
+
+```
+let manager: Manager = {
+    id: 101,
+    name: "Ravi",
+    teamSize: 8
+};
+```
+
+The `Manager` interface inherits `id` and `name` from `Employee`.
+
+It also adds `teamSize`.
+
+This avoids repeating properties.
+
+An interface can also extend multiple interfaces:
+
+```
+interface Employee {
+    id: number;
+    name: string;
+}
+
+interface Department {
+    departmentName: string;
+}
+
+interface Manager extends Employee, Department {
+    teamSize: number;
+}
+```
+
+Now a `Manager` must contain properties from all three interfaces.
+
+## **Extending Type Aliases**
+
+Type aliases do not use the `extends` keyword in the same way as interfaces.
+
+You can combine object types using intersection types with `&`.
+
+```
+type Employee = {
+    id: number;
+    name: string;
+};
+
+type Department = {
+    departmentName: string;
+};
+
+type Manager = Employee & Department & {
+    teamSize: number;
+};
+```
+
+Now:
+
+```
+let manager: Manager = {
+    id: 101,
+    name: "Ravi",
+    departmentName: "Engineering",
+    teamSize: 8
+};
+```
+
+The `&` combines the requirements of the types.
+
+We will revisit intersection types when we study union types.
+
+## **Type Alias vs Interface**
+
+Both can describe object structures.
+
+| Feature                  | Type Alias | Interface                       |
+| ------------------------ | ---------- | ------------------------------- |
+| Keyword                  | `type`     | `interface`                     |
+| Object structure         | Yes        | Yes                             |
+| Optional properties      | Yes        | Yes                             |
+| Readonly properties      | Yes        | Yes                             |
+| Extend object structures | Using `&`  | Using `extends`                 |
+| Unions                   | Yes        | Cannot directly declare a union |
+| Primitive aliases        | Yes        | No                              |
+| Declaration merging      | No         | Yes                             |
+
+### **What is declaration merging?**
+
+TypeScript allows multiple declarations of the same interface name to combine into one interface.
+
+```
+interface Employee {
+    id: number;
+}
+
+interface Employee {
+    name: string;
+}
+```
+
+Both declarations combine.
+
+The resulting interface has both properties:
+
+```
+let employee: Employee = {
+    id: 101,
+    name: "Ravi"
+};
+```
+
+Trying to declare the same type alias twice produces an error.
+
+### **When should you use each?**
+
+Use interfaces when defining object structures that describe entities or contracts, especially when you expect them to be extended.
+
+Use type aliases when defining unions, intersections, tuples, primitive aliases, or other named types.
+
+Both are valid for many object structures. The choice often depends on project conventions.
+
+## **Practical Employee Management Example**
+
+Let's combine what you learned.
+
+```
+interface Employee {
+    readonly id: number;
+    name: string;
+    age: number;
+    salary: number;
+    department?: string;
+}
+
+const employees: Employee[] = [
+    {
+        id: 101,
+        name: "Ravi",
+        age: 25,
+        salary: 50000,
+        department: "Engineering"
+    },
+    {
+        id: 102,
+        name: "Ananya",
+        age: 28,
+        salary: 60000
+    },
+    {
+        id: 103,
+        name: "Kiran",
+        age: 30,
+        salary: 45000,
+        department: "Testing"
+    }
+];
+
+function displayEmployees(employees: Employee[]): void {
+    employees.forEach((employee) => {
+        console.log(employee.id);
+        console.log(employee.name);
+        console.log(employee.salary);
+    });
+}
+
+displayEmployees(employees);
+```
+
+This example uses:
+
+- An interface to define employee structure.
+- A readonly property for the employee ID.
+- An optional property for the department.
+- An array of employee objects.
+- A function that accepts an employee array.
+
+This is the kind of structure you will use in a real TypeScript application.
+
+## **Interview Questions with Answers**
+
+**What is an object in TypeScript?**
+
+An object stores related information as key-value pairs. TypeScript lets you define the expected types of its properties.
+
+**What is a type alias?**
+
+A type alias gives a name to an existing type or a combination of types.
+
+**What is an interface?**
+
+An interface defines the structure that an object must follow.
+
+**What is the difference between&#x20;**`type`**&#x20;and&#x20;**`interface`**?**
+
+Both describe object structures. Type aliases also support unions, intersections, tuples and primitive aliases. Interfaces support declaration merging and can extend other interfaces.
+
+**What does&#x20;**`extends`**&#x20;do in an interface?**
+
+It allows an interface to inherit properties from another interface.
+
+**What does&#x20;**`readonly`**&#x20;do?**
+
+It prevents a property from being reassigned through that reference.
+
+**What does&#x20;**`?`**&#x20;mean in an object property?**
+
+It makes the property optional.
+
+**Can an interface contain methods?**
+
+Yes. An interface can define method names, parameters and return types.
+
+**What is declaration merging?**
+
+TypeScript combines multiple interface declarations with the same name into a single interface.
+
+## **Coding Questions with Solutions**
+
+### **Create an employee interface**
+
+```
+interface Employee {
+    id: number;
+    name: string;
+    salary: number;
+}
+
+const employee: Employee = {
+    id: 101,
+    name: "Ravi",
+    salary: 50000
+};
+
+console.log(employee);
+```
+
+### **Create an array of employees and find one employee**
+
+```
+interface Employee {
+    id: number;
+    name: string;
+    salary: number;
+}
+
+const employees: Employee[] = [
+    { id: 101, name: "Ravi", salary: 50000 },
+    { id: 102, name: "Ananya", salary: 60000 },
+    { id: 103, name: "Kiran", salary: 45000 }
+];
+
+function findEmployee(id: number): Employee | undefined {
+    return employees.find((employee) => employee.id === id);
+}
+
+console.log(findEmployee(102));
+```
+
+Output:
+
+```
+{ id: 102, name: 'Ananya', salary: 60000 }
+```
+
+Why does the function return `Employee | undefined`?
+
+- If the employee exists, `find()` returns the matching employee object.
+- If no employee matches, `find()` returns `undefined`.
+
+The return type describes both possibilities.
+
+### **Calculate the total salary of employees**
+
+```
+interface Employee {
+    id: number;
+    name: string;
+    salary: number;
+}
+
+const employees: Employee[] = [
+    { id: 101, name: "Ravi", salary: 50000 },
+    { id: 102, name: "Ananya", salary: 60000 },
+    { id: 103, name: "Kiran", salary: 45000 }
+];
+
+function calculateTotalSalary(employees: Employee[]): number {
+    return employees.reduce((total, employee) => {
+        return total + employee.salary;
+    }, 0);
+}
+
+console.log(calculateTotalSalary(employees));
+```
+
+Output:
+
+```
+155000
+```
+
+## **Important points to remember**
+
+- Objects store related information using key-value pairs.
+- Object types define the expected property names and types.
+- `type` creates a reusable type alias.
+- `interface` defines an object structure.
+- `?` makes a property optional.
+- `readonly` prevents property reassignment.
+- `extends` allows interfaces to inherit other interfaces.
+- `&` combines types.
+- Interfaces support declaration merging.
+- Both type aliases and interfaces are widely used in real projects.
+
+## **Union Types in TypeScript**
+
+So far, you have learned how to assign one specific type to a variable.
+
+For example:
+
+```
+let employeeName: string = "Ravi";
+let employeeAge: number = 25;
+```
+
+Here:
+
+- `employeeName` accepts strings.
+- `employeeAge` accepts numbers.
+
+But what if a variable needs to accept more than one type?
+
+For example, an employee ID might come from an API as either a number or a string.
+
+Union types solve this problem.
+
+### **What is a union type?**
+
+A union type allows a variable to accept one of several specified types.
+
+TypeScript uses the `|` symbol.
+
+```
+let employeeId: number | string;
+
+employeeId = 101;
+employeeId = "EMP101";
+```
+
+Both assignments are valid.
+
+But this is invalid:
+
+```
+employeeId = true; // Error
+```
+
+Why?
+
+Because the variable accepts only `number` or `string`.
+
+### **Union types with functions**
+
+You can use union types in function parameters.
+
+```
+function displayEmployeeId(id: number | string): void {
+    console.log(id);
+}
+
+displayEmployeeId(101);
+displayEmployeeId("EMP101");
+```
+
+Both calls are valid.
+
+But consider this:
+
+```
+function displayEmployeeId(id: number | string): void {
+    console.log(id.toUpperCase());
+}
+```
+
+TypeScript reports an error.
+
+Why?
+
+Because `toUpperCase()` exists on strings, but not numbers.
+
+TypeScript doesn't know which type the function received.
+
+You need to check the type first.
+
+## **Type Narrowing**
+
+### **What is type narrowing?**
+
+Type narrowing means reducing a variable's possible types after checking its current value.
+
+Suppose a variable accepts either a string or a number.
+
+```
+let employeeId: string | number = 101;
+```
+
+TypeScript knows two types are possible.
+
+After checking the value, it can understand which type is being used.
+
+### **Using typeof**
+
+The `typeof` operator checks the type of a value at runtime.
+
+```
+function displayEmployeeId(id: string | number): void {
+    if (typeof id === "string") {
+        console.log(id.toUpperCase());
+    } else {
+        console.log(id.toFixed(0));
+    }
+}
+
+displayEmployeeId("emp101");
+displayEmployeeId(101);
+```
+
+Output:
+
+```
+EMP101
+101
+```
+
+Understand what happens:
+
+- If `id` is a string, TypeScript allows string methods.
+- Otherwise, TypeScript knows it is a number.
+- It then allows number methods.
+
+The `if` condition narrows the possible type.
+
+### **Using typeof with different types**
+
+JavaScript's `typeof` operator returns strings such as:
+
+| Value       | `typeof` result |
+| ----------- | --------------- |
+| `"Ravi"`    | `"string"`      |
+| `25`        | `"number"`      |
+| `true`      | `"boolean"`     |
+| `undefined` | `"undefined"`   |
+| `123n`      | `"bigint"`      |
+| `Symbol()`  | `"symbol"`      |
+| `{}`        | `"object"`      |
+| `null`      | `"object"`      |
+
+Important: JavaScript returns `"object"` for `null`. This is a long-standing JavaScript behavior.
+
+You can check for `null` directly:
+
+```
+function displayName(name: string | null): void {
+    if (name !== null) {
+        console.log(name.toUpperCase());
+    } else {
+        console.log("No employee selected");
+    }
+}
+
+displayName("Ravi");
+displayName(null);
+```
+
+Output:
+
+```
+RAVI
+No employee selected
+```
+
+## **Literal Types**
+
+Sometimes you want to restrict a variable to a specific set of values.
+
+For example, an employee's status should only be:
+
+- Active
+- Inactive
+- On leave
+
+You don't want to accept arbitrary strings.
+
+### **String literal types**
+
+```
+let employeeStatus: "Active" | "Inactive" | "OnLeave";
+
+employeeStatus = "Active";
+employeeStatus = "Inactive";
+
+employeeStatus = "Resigned"; // Error
+```
+
+Here, the variable accepts only the three specified strings.
+
+Each allowed string is called a string literal type.
+
+### **Number literal types**
+
+You can restrict a variable to specific numbers too.
+
+```
+let rating: 1 | 2 | 3 | 4 | 5;
+
+rating = 5;
+rating = 3;
+
+rating = 6; // Error
+```
+
+This is useful when a value must come from a known set.
+
+### **Combining literal types with type aliases**
+
+Instead of repeating the union, define a reusable type.
+
+```
+type EmployeeStatus = "Active" | "Inactive" | "OnLeave";
+
+let status1: EmployeeStatus = "Active";
+let status2: EmployeeStatus = "OnLeave";
+```
+
+Now you can reuse `EmployeeStatus` throughout your application.
+
+## **Discriminated Unions**
+
+This is an important TypeScript pattern used in real applications.
+
+Suppose an employee record has different states.
+
+- An active employee has a joining date.
+- An inactive employee has a leaving date.
+
+You can represent these as different object structures.
+
+```
+type ActiveEmployee = {
+    status: "Active";
+    name: string;
+    joiningDate: string;
+};
+
+type InactiveEmployee = {
+    status: "Inactive";
+    name: string;
+    leavingDate: string;
+};
+
+type Employee = ActiveEmployee | InactiveEmployee;
+```
+
+Now create employee records:
+
+```
+const employee1: Employee = {
+    status: "Active",
+    name: "Ravi",
+    joiningDate: "2024-11-01"
+};
+
+const employee2: Employee = {
+    status: "Inactive",
+    name: "Ananya",
+    leavingDate: "2025-10-31"
+};
+```
+
+Notice the `status` property.
+
+It identifies which type of employee object you have.
+
+### **Narrowing a discriminated union**
+
+```
+function displayEmployee(employee: Employee): void {
+    console.log(employee.name);
+
+    if (employee.status === "Active") {
+        console.log(employee.joiningDate);
+    } else {
+        console.log(employee.leavingDate);
+    }
+}
+```
+
+When TypeScript sees:
+
+```
+employee.status === "Active"
+```
+
+It understands that `employee` is an `ActiveEmployee` inside that block.
+
+Therefore, `joiningDate` is available.
+
+In the `else` block, TypeScript understands that the employee is an `InactiveEmployee`.
+
+This pattern is called a discriminated union because the shared `status` property distinguishes the possible object types.
+
+## **The&#x20;**`in`**&#x20;Operator for Type Narrowing**
+
+The `in` operator checks whether an object contains a property.
+
+Consider these employee records:
+
+```
+type Employee = {
+    name: string;
+    salary: number;
+};
+
+type Manager = {
+    name: string;
+    teamSize: number;
+};
+```
+
+Both types have `name`, but their other properties differ.
+
+Create a union:
+
+```
+type Person = Employee | Manager;
+```
+
+Now check which property exists:
+
+```
+function displayDetails(person: Person): void {
+    console.log(person.name);
+
+    if ("salary" in person) {
+        console.log(person.salary);
+    } else {
+        console.log(person.teamSize);
+    }
+}
+```
+
+TypeScript narrows the type based on the property check.
+
+- If `salary` exists, the object is an `Employee`.
+- Otherwise, it is a `Manager`.
+
+## **The&#x20;**`instanceof`**&#x20;Operator for Type Narrowing**
+
+`instanceof` checks whether an object was created from a particular class or constructor.
+
+We will study classes in detail later. For now, understand how this operator helps narrow types.
+
+```
+class Developer {
+    writeCode(): void {
+        console.log("Writing code");
+    }
+}
+
+class Tester {
+    testApplication(): void {
+        console.log("Testing application");
+    }
+}
+```
+
+Create a union:
+
+```
+function performTask(person: Developer | Tester): void {
+    if (person instanceof Developer) {
+        person.writeCode();
+    } else {
+        person.testApplication();
+    }
+}
+```
+
+TypeScript knows which class instance is being used inside each block.
+
+## **Type Predicates and Custom Type Guards**
+
+Sometimes built-in checks like `typeof` and `instanceof` are not enough.
+
+You can write your own function to check a type.
+
+Consider:
+
+```
+type Employee = {
+    id: number;
+    name: string;
+};
+
+type Manager = {
+    id: number;
+    name: string;
+    teamSize: number;
+};
+```
+
+You want to determine whether an object is a manager.
+
+```
+function isManager(person: Employee | Manager): person is Manager {
+    return "teamSize" in person;
+}
+```
+
+Look at the return type:
+
+```
+person is Manager
+```
+
+This is called a type predicate.
+
+It tells TypeScript:
+
+"If this function returns true, treat `person` as a Manager."
+
+Use it:
+
+```
+function displayPerson(person: Employee | Manager): void {
+    if (isManager(person)) {
+        console.log(person.teamSize);
+    } else {
+        console.log(person.name);
+    }
+}
+```
+
+The custom function checks the object, and TypeScript narrows its type based on the result.
+
+## **Exhaustiveness Checking with&#x20;**`never`
+
+You learned about `never` in the previous lesson.
+
+It also helps TypeScript detect missing cases in discriminated unions.
+
+Consider an application with three employee statuses.
+
+```
+type EmployeeStatus = "Active" | "Inactive" | "OnLeave";
+```
+
+Create a function:
+
+```
+function displayStatus(status: EmployeeStatus): string {
+    switch (status) {
+        case "Active":
+            return "Employee is active";
+
+        case "Inactive":
+            return "Employee is inactive";
+
+        case "OnLeave":
+            return "Employee is on leave";
+
+        default: {
+            const impossible: never = status;
+            return impossible;
+        }
+    }
+}
+```
+
+The variable `impossible` must have type `never`.
+
+If you later add another status:
+
+```
+type EmployeeStatus = "Active" | "Inactive" | "OnLeave" | "Resigned";
+```
+
+But forget to add a `Resigned` case to the switch, TypeScript reports an error at the `never` assignment.
+
+This helps catch missing cases during development.
+
+## **Practical Employee Management Example**
+
+Let's combine these concepts.
+
+```
+type EmployeeStatus = "Active" | "Inactive" | "OnLeave";
+
+interface Employee {
+    id: number | string;
+    name: string;
+    status: EmployeeStatus;
+    salary: number | null;
+}
+
+function displayEmployee(employee: Employee): void {
+    console.log(`ID: ${employee.id}`);
+    console.log(`Name: ${employee.name}`);
+
+    if (employee.status === "Active") {
+        console.log("Currently working");
+    } else if (employee.status === "Inactive") {
+        console.log("Employment ended");
+    } else {
+        console.log("Currently on leave");
+    }
+
+    if (employee.salary !== null) {
+        console.log(`Salary: ${employee.salary}`);
+    } else {
+        console.log("Salary not available");
+    }
+}
+
+const employee: Employee = {
+    id: "EMP101",
+    name: "Ravi",
+    status: "Active",
+    salary: 50000
+};
+
+displayEmployee(employee);
+```
+
+Output:
+
+```
+ID: EMP101
+Name: Ravi
+Currently working
+Salary: 50000
+```
+
+This example uses:
+
+- Union types for employee ID and salary.
+- A literal union for employee status.
+- Type narrowing to handle each status.
+- A null check before displaying salary.
+
+## **Interview Questions with Answers**
+
+**What is a union type?**
+
+A union type allows a variable to accept one of multiple specified types.
+
+```
+let id: number | string;
+```
+
+**What is type narrowing?**
+
+Type narrowing reduces the possible types of a variable after a condition or type check.
+
+**What is a literal type?**
+
+A literal type restricts a value to a specific literal, such as `"Active"` or `5`.
+
+**What is a discriminated union?**
+
+It is a union of object types that share a common property with different literal values. That property helps TypeScript identify the specific type.
+
+**What is the difference between&#x20;**`typeof`**&#x20;and&#x20;**`instanceof`**?**
+
+- `typeof` checks the runtime type category of a value.
+- `instanceof` checks whether an object belongs to a particular class or constructor's prototype chain.
+
+**What does the&#x20;**`in`**&#x20;operator do?**
+
+It checks whether an object contains a particular property. TypeScript also uses it for type narrowing.
+
+**What is a custom type guard?**
+
+A function that checks a value's type and communicates the result to TypeScript through a type predicate.
+
+**What is a discriminated union's common property called?**
+
+It is commonly called the discriminant or tag.
+
+**How does&#x20;**`never`**&#x20;help with exhaustive checks?**
+
+It helps TypeScript detect union cases that a switch statement has not handled.
+
+## **Coding Questions with Solutions**
+
+### **Accept an employee ID as a number or string**
+
+```
+function displayId(id: number | string): void {
+    if (typeof id === "number") {
+        console.log(`Numeric ID: ${id.toFixed(0)}`);
+    } else {
+        console.log(`Text ID: ${id.toUpperCase()}`);
+    }
+}
+
+displayId(101);
+displayId("emp102");
+```
+
+Output:
+
+```
+Numeric ID: 101
+Text ID: EMP102
+```
+
+### **Calculate a discount based on employee category**
+
+```
+type EmployeeCategory = "Permanent" | "Contract";
+
+function calculateDiscount(category: EmployeeCategory): number {
+    if (category === "Permanent") {
+        return 20;
+    }
+
+    return 10;
+}
+
+console.log(calculateDiscount("Permanent"));
+console.log(calculateDiscount("Contract"));
+```
+
+Output:
+
+```
+20
+10
+```
+
+The function accepts only the two permitted categories.
+
+### **Display different employee records**
+
+```
+type Employee = {
+    type: "Employee";
+    name: string;
+    salary: number;
+};
+
+type Manager = {
+    type: "Manager";
+    name: string;
+    teamSize: number;
+};
+
+type Staff = Employee | Manager;
+
+function displayStaff(staff: Staff): void {
+    console.log(staff.name);
+
+    if (staff.type === "Employee") {
+        console.log(`Salary: ${staff.salary}`);
+    } else {
+        console.log(`Team size: ${staff.teamSize}`);
+    }
+}
+
+displayStaff({
+    type: "Employee",
+    name: "Ravi",
+    salary: 50000
+});
+
+displayStaff({
+    type: "Manager",
+    name: "Ananya",
+    teamSize: 8
+});
+```
+
+Output:
+
+```
+Ravi
+Salary: 50000
+Ananya
+Team size: 8
+```
+
+## **Important points to remember**
+
+- `|` creates a union type.
+- Literal types restrict values to specific strings or numbers.
+- Type narrowing helps TypeScript identify the actual type.
+- `typeof`, `in` and `instanceof` support type narrowing.
+- Discriminated unions use a common literal property to distinguish object types.
+- Custom type guards use type predicates.
+- `never` helps detect missing cases in exhaustive checks.
+
+## **Enums in TypeScript**
+
+So far, you have learned how to restrict a variable to specific values using literal types.
+
+For example:
+
+```
+type EmployeeStatus = "Active" | "Inactive" | "OnLeave";
+
+let status: EmployeeStatus = "Active";
+```
+
+This works well.
+
+But imagine using the same status values throughout a large application. Repeating the strings `"Active"`, `"Inactive"` and `"OnLeave"` everywhere becomes difficult to maintain.
+
+Enums provide another way to define a set of named constants.
+
+### **What is an enum?**
+
+An enum, short for enumeration, defines a group of named values.
+
+TypeScript uses the `enum` keyword.
+
+```
+enum EmployeeStatus {
+    Active,
+    Inactive,
+    OnLeave
+}
+```
+
+Now you can use the enum values:
+
+```
+let status: EmployeeStatus = EmployeeStatus.Active;
+
+console.log(status);
+```
+
+Output:
+
+```
+0
+```
+
+Why does it print `0`?
+
+By default, numeric enums start with `0`.
+
+| Enum member | Value |
+| ----------- | ----- |
+| Active      | 0     |
+| Inactive    | 1     |
+| OnLeave     | 2     |
+
+### **Assigning custom numeric values**
+
+You can specify the values yourself.
+
+```
+enum EmployeeStatus {
+    Active = 1,
+    Inactive = 2,
+    OnLeave = 3
+}
+
+let status: EmployeeStatus = EmployeeStatus.Active;
+
+console.log(status);
+```
+
+Output:
+
+```
+1
+```
+
+You can also choose non-consecutive values:
+
+```
+enum EmployeeStatus {
+    Active = 10,
+    Inactive = 20,
+    OnLeave = 30
+}
+```
+
+### **String enums**
+
+Enums can also contain string values.
+
+```
+enum EmployeeStatus {
+    Active = "ACTIVE",
+    Inactive = "INACTIVE",
+    OnLeave = "ON_LEAVE"
+}
+
+let status: EmployeeStatus = EmployeeStatus.Active;
+
+console.log(status);
+```
+
+Output:
+
+```
+ACTIVE
+```
+
+String enums are useful when you want meaningful values in API requests or application data.
+
+For example:
+
+```
+function updateEmployeeStatus(status: EmployeeStatus): void {
+    console.log(`Updating status to ${status}`);
+}
+
+updateEmployeeStatus(EmployeeStatus.Active);
+```
+
+Output:
+
+```
+Updating status to ACTIVE
+```
+
+### **Numeric enums vs string enums**
+
+| Feature        | Numeric enum                   | String enum                    |
+| -------------- | ------------------------------ | ------------------------------ |
+| Default values | Starts at 0                    | Must assign strings            |
+| Example        | `Active = 1`                   | `Active = "ACTIVE"`            |
+| Output         | Number                         | String                         |
+| Readability    | Less descriptive in raw output | More descriptive in raw output |
+
+For application statuses and API values, string enums are often easier to understand.
+
+### **Accessing enum values**
+
+You access members using dot notation.
+
+```
+enum Department {
+    Engineering = "ENGINEERING",
+    Testing = "TESTING",
+    HR = "HR"
+}
+
+console.log(Department.Engineering);
+console.log(Department.Testing);
+```
+
+Output:
+
+```
+ENGINEERING
+TESTING
+```
+
+### **Enum reverse mapping**
+
+Numeric enums support reverse mapping.
+
+```
+enum Department {
+    Engineering,
+    Testing,
+    HR
+}
+
+console.log(Department.Engineering);
+console.log(Department[0]);
+```
+
+Output:
+
+```
+0
+Engineering
+```
+
+You can retrieve the member name using its numeric value.
+
+String enums do not provide this reverse mapping.
+
+### **Const enums**
+
+TypeScript also supports `const enum`.
+
+```
+const enum Direction {
+    Up,
+    Down,
+    Left,
+    Right
+}
+
+let movement: Direction = Direction.Up;
+```
+
+A `const enum` is designed to be inlined by the TypeScript compiler rather than emitted as a normal runtime enum object.
+
+Its behavior depends on compiler settings and build tools. Some configurations and transpilers restrict or handle `const enum` differently.
+
+For now, understand the basic distinction. You do not need to use `const enum` in everyday code.
+
+## **Alternatives to Enums**
+
+You don't always need enums.
+
+TypeScript literal unions provide another way to define fixed values.
+
+```
+type EmployeeStatus = "ACTIVE" | "INACTIVE" | "ON_LEAVE";
+
+let status: EmployeeStatus = "ACTIVE";
+```
+
+You can also use an object with `as const`.
+
+```
+const EmployeeStatus = {
+    Active: "ACTIVE",
+    Inactive: "INACTIVE",
+    OnLeave: "ON_LEAVE"
+} as const;
+
+type EmployeeStatus =
+    typeof EmployeeStatus[keyof typeof EmployeeStatus];
+```
+
+Now:
+
+```
+let status: EmployeeStatus = EmployeeStatus.Active;
+```
+
+This creates an object containing named constants and derives a type from its values.
+
+We will revisit `typeof`, `keyof` and `as const` in the advanced TypeScript lessons.
+
+### **When should you use enums?**
+
+Use enums when:
+
+- You want a named collection of related constants.
+- Your project already follows an enum-based convention.
+- You need numeric enum behavior or enum-specific features.
+
+Consider literal unions when:
+
+- You need a simple fixed set of allowed values.
+- You want lightweight types without generating a runtime enum object.
+- You are working with API status strings.
+
+Both approaches are valid. Follow the conventions of your project.
+
+## **Type Assertions**
+
+Now let's learn another important TypeScript concept.
+
+Sometimes TypeScript cannot determine the exact type of a value, even though you know what it contains.
+
+Type assertions tell TypeScript how you want it to treat a value.
+
+### **What is a type assertion?**
+
+A type assertion tells the compiler to treat a value as a particular type.
+
+It does not convert the value at runtime.
+
+Consider:
+
+```
+let employeeData: unknown = "Ravi";
+```
+
+You know this value is a string.
+
+But TypeScript treats it as `unknown`.
+
+You can use a type assertion:
+
+```
+let employeeName = employeeData as string;
+
+console.log(employeeName.toUpperCase());
+```
+
+Output:
+
+```
+RAVI
+```
+
+Here:
+
+```
+employeeData as string
+```
+
+tells TypeScript to treat the value as a string.
+
+It does not change the original value.
+
+### **Type assertion using angle brackets**
+
+TypeScript also supports this syntax:
+
+```
+let employeeName = <string>employeeData;
+```
+
+This has the same effect as:
+
+```
+let employeeName = employeeData as string;
+```
+
+However, the `as` syntax is generally preferred because angle-bracket assertions conflict with JSX syntax in TSX files.
+
+### **Type assertion does not perform conversion**
+
+This is important.
+
+Consider:
+
+```
+let employeeId: unknown = "101";
+
+let numericId = employeeId as number;
+
+console.log(numericId);
+console.log(typeof numericId);
+```
+
+Output:
+
+```
+101
+string
+```
+
+Why?
+
+The value is still a string.
+
+The assertion only changes how TypeScript treats the value during type checking.
+
+If you want actual conversion, use JavaScript conversion functions:
+
+```
+let employeeId: unknown = "101";
+
+let numericId = Number(employeeId);
+
+console.log(numericId);
+console.log(typeof numericId);
+```
+
+Output:
+
+```
+101
+number
+```
+
+Remember:
+
+- `as number` changes the compiler's understanding.
+- `Number()` converts the value at runtime.
+
+## **Type Assertions with DOM Elements**
+
+This is a common real-world frontend example.
+
+Suppose you have this HTML:
+
+```
+<input id="employeeName" type="text" />
+```
+
+JavaScript can select the element:
+
+```
+const input = document.getElementById("employeeName");
+```
+
+In TypeScript:
+
+```
+const input = document.getElementById("employeeName");
+```
+
+The return type is:
+
+```
+HTMLElement | null
+```
+
+Why?
+
+- The element might exist.
+- The element might not exist.
+
+But you know this element is an input field.
+
+You might write:
+
+```
+const input = document.getElementById("employeeName") as HTMLInputElement;
+
+console.log(input.value);
+```
+
+`HTMLInputElement` provides input-specific properties such as `.value`.
+
+However, there is a problem.
+
+If the element does not exist, the assertion does not prevent a runtime error.
+
+A safer approach is to check first:
+
+```
+const input = document.getElementById("employeeName");
+
+if (input instanceof HTMLInputElement) {
+    console.log(input.value);
+}
+```
+
+This verifies that the element exists and is an input before accessing `.value`.
+
+For frontend development, prefer runtime checks when the element's existence or type is uncertain.
+
+## **Non-null Assertion Operator**
+
+You just saw that DOM methods often return a value or `null`.
+
+Consider:
+
+```
+const input = document.getElementById("employeeName");
+
+console.log(input.value);
+```
+
+TypeScript reports an error because `input` might be `null`.
+
+You can use the non-null assertion operator `!`:
+
+```
+const input = document.getElementById("employeeName")!;
+
+console.log(input.textContent);
+```
+
+The `!` tells TypeScript:
+
+"I know this value is not null or undefined."
+
+But it does not perform a runtime check.
+
+If the element does not exist, your code can still fail.
+
+Use `!` only when you are certain the value exists.
+
+For safer code, check explicitly:
+
+```
+const input = document.getElementById("employeeName");
+
+if (input !== null) {
+    console.log(input.textContent);
+}
+```
+
+## **Type Assertions with Objects**
+
+Suppose you receive employee data:
+
+```
+let employeeData: unknown = {
+    id: 101,
+    name: "Ravi"
+};
+```
+
+Define an interface:
+
+```
+interface Employee {
+    id: number;
+    name: string;
+}
+```
+
+You can assert the type:
+
+```
+let employee = employeeData as Employee;
+
+console.log(employee.name);
+```
+
+Output:
+
+```
+Ravi
+```
+
+But be careful.
+
+What if the data is incorrect?
+
+```
+let employeeData: unknown = {
+    id: "ABC",
+    name: 500
+};
+
+let employee = employeeData as Employee;
+```
+
+TypeScript accepts the assertion, but the data does not follow the interface.
+
+Type assertions do not validate API responses.
+
+For external data, validate the structure before trusting it. We will cover practical validation techniques later.
+
+## **Double Type Assertion**
+
+Sometimes TypeScript does not allow a direct assertion between two unrelated types.
+
+For example:
+
+```
+let employeeId = "101";
+
+// let numericId = employeeId as number; // Error
+```
+
+You might see this syntax:
+
+```
+let numericId = employeeId as unknown as number;
+```
+
+This first treats the value as `unknown`, then asserts it as a number.
+
+But the actual value remains a string.
+
+This technique is called double assertion.
+
+Avoid using it to bypass type errors. It removes useful safety checks and often hides incorrect assumptions.
+
+## **Practical Employee Management Example**
+
+Let's combine enums and type assertions.
+
+```
+enum EmployeeStatus {
+    Active = "ACTIVE",
+    Inactive = "INACTIVE",
+    OnLeave = "ON_LEAVE"
+}
+
+interface Employee {
+    id: number;
+    name: string;
+    status: EmployeeStatus;
+}
+
+const employee: Employee = {
+    id: 101,
+    name: "Ravi",
+    status: EmployeeStatus.Active
+};
+
+function displayEmployee(employee: Employee): void {
+    console.log(`ID: ${employee.id}`);
+    console.log(`Name: ${employee.name}`);
+    console.log(`Status: ${employee.status}`);
+}
+
+displayEmployee(employee);
+```
+
+Output:
+
+```
+ID: 101
+Name: Ravi
+Status: ACTIVE
+```
+
+Now consider a DOM example:
+
+```
+const employeeInput = document.getElementById("employeeName");
+
+if (employeeInput instanceof HTMLInputElement) {
+    const employeeName: string = employeeInput.value;
+
+    console.log(employeeName);
+}
+```
+
+This uses a runtime type check instead of an unsafe assertion.
+
+## **Interview Questions with Answers**
+
+**What is an enum in TypeScript?**
+
+An enum defines a named collection of related constant values.
+
+**What is the difference between numeric and string enums?**
+
+Numeric enums use numbers, while string enums use explicitly assigned string values.
+
+**Do string enums support reverse mapping?**
+
+No. Reverse mapping is supported by numeric enums, not string enums.
+
+**What is a type assertion?**
+
+It tells TypeScript to treat a value as a particular type without performing runtime conversion.
+
+**Does&#x20;**`as number`**&#x20;convert a string into a number?**
+
+No. Use `Number()` for actual conversion.
+
+**What is the difference between type assertion and type conversion?**
+
+- Assertion changes the compiler's understanding of a value.
+- Conversion changes the value's runtime representation.
+
+**What does the non-null assertion operator&#x20;**`!`**&#x20;do?**
+
+It tells TypeScript to treat a value as non-null or non-undefined. It does not check the value at runtime.
+
+**Is type assertion the same as type casting?**
+
+People sometimes use the terms interchangeably, but TypeScript assertions do not perform runtime casting or conversion.
+
+**Why should you avoid unnecessary type assertions?**
+
+They bypass type checking and can hide incorrect assumptions about data.
+
+## **Coding Questions with Solutions**
+
+### **Restrict employee status using an enum**
+
+```
+enum EmployeeStatus {
+    Active = "ACTIVE",
+    Inactive = "INACTIVE",
+    OnLeave = "ON_LEAVE"
+}
+
+function updateStatus(status: EmployeeStatus): void {
+    console.log(`Status updated: ${status}`);
+}
+
+updateStatus(EmployeeStatus.Active);
+updateStatus(EmployeeStatus.OnLeave);
+```
+
+Output:
+
+```
+Status updated: ACTIVE
+Status updated: ON_LEAVE
+```
+
+### **Convert an employee ID string into a number**
+
+```
+function convertEmployeeId(id: string): number {
+    return Number(id);
+}
+
+const result = convertEmployeeId("101");
+
+console.log(result);
+console.log(typeof result);
+```
+
+Output:
+
+```
+101
+number
+```
+
+### **Safely read an input value**
+
+HTML:
+
+```
+<input id="employeeName" type="text" />
+```
+
+TypeScript:
+
+```
+const input = document.getElementById("employeeName");
+
+if (input instanceof HTMLInputElement) {
+    console.log(input.value);
+} else {
+    console.log("Input element not found");
+}
+```
+
+This verifies the element before accessing its value.
+
+## **Important points to remember**
+
+- Enums define named constant values.
+- Numeric enums start at `0` by default.
+- String enums require explicit string values.
+- Literal unions are an alternative to enums.
+- `as` creates a type assertion.
+- Type assertions do not convert values at runtime.
+- `Number()` and `String()` perform actual conversions.
+- `!` is the non-null assertion operator.
+- Runtime checks are safer than unsupported assumptions.
+- Never treat an assertion as API data validation.
+
+## **Classes in TypeScript**
+
+So far, you have learned about variables, functions, arrays, objects, interfaces and types.
+
+Now let's learn classes.
+
+Classes are important in object-oriented programming. You will find them in many TypeScript applications and enterprise codebases.
+
+### **What is a class?**
+
+A class is a blueprint for creating objects.
+
+Consider an employee management application.
+
+Every employee has:
+
+- An employee ID.
+- A name.
+- A salary.
+- Actions such as displaying details or calculating annual salary.
+
+Instead of creating each employee object manually, you can define a class.
+
+JavaScript example:
+
+```
+class Employee {
+    constructor(id, name, salary) {
+        this.id = id;
+        this.name = name;
+        this.salary = salary;
+    }
+
+    displayDetails() {
+        console.log(this.id);
+        console.log(this.name);
+        console.log(this.salary);
+    }
+}
+
+const employee1 = new Employee(101, "Ravi", 50000);
+
+employee1.displayDetails();
+```
+
+TypeScript uses the same class concept, but adds type checking.
+
+### **Creating a class in TypeScript**
+
+```
+class Employee {
+    id: number;
+    name: string;
+    salary: number;
+
+    displayDetails(): void {
+        console.log(this.id);
+        console.log(this.name);
+        console.log(this.salary);
+    }
+}
+```
+
+Let's understand this code.
+
+- `class Employee` declares a class.
+- `id`, `name` and `salary` are class properties.
+- `number` and `string` define their types.
+- `displayDetails()` is a class method.
+- `this` refers to the current object.
+
+But how do you assign values to these properties?
+
+You use a constructor.
+
+## **Constructors**
+
+A constructor is a special method that runs automatically when you create an object from a class.
+
+```
+class Employee {
+    id: number;
+    name: string;
+    salary: number;
+
+    constructor(id: number, name: string, salary: number) {
+        this.id = id;
+        this.name = name;
+        this.salary = salary;
+    }
+
+    displayDetails(): void {
+        console.log(`ID: ${this.id}`);
+        console.log(`Name: ${this.name}`);
+        console.log(`Salary: ${this.salary}`);
+    }
+}
+
+const employee1 = new Employee(101, "Ravi", 50000);
+
+employee1.displayDetails();
+```
+
+Output:
+
+```
+ID: 101
+Name: Ravi
+Salary: 50000
+```
+
+Understand the constructor:
+
+```
+constructor(id: number, name: string, salary: number) {
+    this.id = id;
+    this.name = name;
+    this.salary = salary;
+}
+```
+
+- `constructor` defines the initialization method.
+- `id`, `name` and `salary` are parameters.
+- `this.id` refers to the object's property.
+- `id` refers to the constructor parameter.
+- The assignments copy the received values into the object.
+
+### **Creating multiple objects**
+
+One class can create many objects.
+
+```
+const employee1 = new Employee(101, "Ravi", 50000);
+
+const employee2 = new Employee(102, "Ananya", 60000);
+
+const employee3 = new Employee(103, "Kiran", 45000);
+
+employee1.displayDetails();
+employee2.displayDetails();
+employee3.displayDetails();
+```
+
+Each object has its own property values.
+
+The class defines the structure and behavior. Each object stores its own data.
+
+## **Parameter Properties**
+
+TypeScript provides a shorter way to declare and initialize class properties.
+
+Instead of writing properties separately and assigning them inside the constructor, you can use access modifiers directly in constructor parameters.
+
+```
+class Employee {
+    constructor(
+        public id: number,
+        public name: string,
+        public salary: number
+    ) {}
+
+    displayDetails(): void {
+        console.log(this.id);
+        console.log(this.name);
+        console.log(this.salary);
+    }
+}
+
+const employee = new Employee(101, "Ravi", 50000);
+
+employee.displayDetails();
+```
+
+This is called a parameter property.
+
+The `public` keyword automatically:
+
+- Declares the property.
+- Assigns the parameter value to it.
+- Makes the property accessible outside the class.
+
+You will understand `public`, `private` and `protected` in the next section.
+
+## **Access Modifiers**
+
+Access modifiers control where class properties and methods are accessible.
+
+TypeScript provides three main access modifiers:
+
+- `public`
+- `private`
+- `protected`
+
+### **Public**
+
+A `public` property is accessible from anywhere.
+
+```
+class Employee {
+    public name: string = "Ravi";
+}
+
+const employee = new Employee();
+
+console.log(employee.name);
+
+employee.name = "Ananya";
+```
+
+Both operations are valid.
+
+In TypeScript, class members are public by default.
+
+You don't need to write `public` unless you want to make the access explicit.
+
+### **Private**
+
+A `private` property is accessible only inside its declaring class.
+
+```
+class Employee {
+    private salary: number = 50000;
+
+    displaySalary(): void {
+        console.log(this.salary);
+    }
+}
+
+const employee = new Employee();
+
+employee.displaySalary();
+
+// employee.salary; // Error
+```
+
+Why?
+
+The `salary` property is private.
+
+You cannot access it directly from outside the class.
+
+You can access it through a public method.
+
+This helps protect internal class data from direct modification.
+
+### **Protected**
+
+A `protected` property is accessible:
+
+- Inside the class where it is declared.
+- Inside classes that inherit from it.
+
+It is not accessible directly from outside.
+
+```
+class Employee {
+    protected department: string = "Engineering";
+}
+
+class Manager extends Employee {
+    displayDepartment(): void {
+        console.log(this.department);
+    }
+}
+
+const manager = new Manager();
+
+manager.displayDepartment();
+
+// manager.department; // Error
+```
+
+The `Manager` class inherits from `Employee`, so it can access the protected property.
+
+### **Comparing access modifiers**
+
+| Modifier  | Inside class | Child class | Outside class |
+| --------- | ------------ | ----------- | ------------- |
+| public    | Yes          | Yes         | Yes           |
+| private   | Yes          | No          | No            |
+| protected | Yes          | Yes         | No            |
+
+Important: TypeScript's `private` and `protected` provide compile-time access restrictions. JavaScript's runtime `#private` fields provide stronger runtime privacy. We will distinguish them in the advanced lessons.
+
+## **Getters and Setters**
+
+Sometimes you want to control how a property is read or updated.
+
+Getters and setters help you do this.
+
+### **What is a getter?**
+
+A getter allows you to access a method like a property.
+
+```
+class Employee {
+    private salary: number = 50000;
+
+    get employeeSalary(): number {
+        return this.salary;
+    }
+}
+
+const employee = new Employee();
+
+console.log(employee.employeeSalary);
+```
+
+Output:
+
+```
+50000
+```
+
+Notice:
+
+```
+employee.employeeSalary
+```
+
+You don't use parentheses.
+
+Although `employeeSalary` is implemented as a method, you access it like a property.
+
+### **What is a setter?**
+
+A setter controls how a property is updated.
+
+```
+class Employee {
+    private salary: number = 50000;
+
+    get employeeSalary(): number {
+        return this.salary;
+    }
+
+    set employeeSalary(newSalary: number) {
+        if (newSalary > 0) {
+            this.salary = newSalary;
+        }
+    }
+}
+
+const employee = new Employee();
+
+employee.employeeSalary = 60000;
+
+console.log(employee.employeeSalary);
+```
+
+Output:
+
+```
+60000
+```
+
+The setter checks the new salary before updating it.
+
+If you assign an invalid value:
+
+```
+employee.employeeSalary = -5000;
+```
+
+The condition prevents the update.
+
+### **Why use getters and setters?**
+
+They help you:
+
+- Validate incoming values.
+- Control access to internal properties.
+- Keep the internal implementation separate from external usage.
+
+## **Static Properties and Methods**
+
+Normally, class properties belong to individual objects.
+
+But sometimes you want a property or method shared by the class itself.
+
+Use `static`.
+
+```
+class Employee {
+    static companyName: string = "ABC Technologies";
+
+    name: string;
+
+    constructor(name: string) {
+        this.name = name;
+    }
+
+    static displayCompany(): void {
+        console.log(Employee.companyName);
+    }
+}
+```
+
+Access static members using the class name:
+
+```
+console.log(Employee.companyName);
+
+Employee.displayCompany();
+```
+
+Output:
+
+```
+ABC Technologies
+ABC Technologies
+```
+
+You don't need to create an object.
+
+Compare:
+
+```
+const employee = new Employee("Ravi");
+
+console.log(employee.name);
+```
+
+`name` belongs to the individual employee object.
+
+But:
+
+```
+Employee.companyName
+```
+
+belongs to the class itself.
+
+Static methods cannot directly access ordinary instance properties because they don't operate on a particular object.
+
+## **Inheritance**
+
+Inheritance allows one class to reuse the properties and methods of another class.
+
+Consider:
+
+- Every employee has an ID and name.
+- A manager has an ID, name and team size.
+- A developer has an ID, name and programming language.
+
+Instead of repeating the common properties, create a base class.
+
+### **Creating a parent class**
+
+```
+class Employee {
+    constructor(
+        public id: number,
+        public name: string
+    ) {}
+
+    displayDetails(): void {
+        console.log(this.id);
+        console.log(this.name);
+    }
+}
+```
+
+### **Creating a child class**
+
+Use `extends`.
+
+```
+class Manager extends Employee {
+    teamSize: number;
+
+    constructor(id: number, name: string, teamSize: number) {
+        super(id, name);
+
+        this.teamSize = teamSize;
+    }
+
+    displayTeamSize(): void {
+        console.log(this.teamSize);
+    }
+}
+```
+
+Create an object:
+
+```
+const manager = new Manager(101, "Ravi", 8);
+
+manager.displayDetails();
+manager.displayTeamSize();
+```
+
+Output:
+
+```
+101
+Ravi
+8
+```
+
+### **Understanding&#x20;**`super()`
+
+Look at:
+
+```
+super(id, name);
+```
+
+`super()` calls the constructor of the parent class.
+
+The parent constructor initializes `id` and `name`.
+
+Then the child constructor initializes `teamSize`.
+
+When a child class defines its own constructor, it must call `super()` before accessing `this`.
+
+### **Method overriding**
+
+A child class can provide its own implementation of a parent class method.
+
+```
+class Employee {
+    displayRole(): void {
+        console.log("General Employee");
+    }
+}
+
+class Manager extends Employee {
+    override displayRole(): void {
+        console.log("Manager");
+    }
+}
+
+const employee = new Employee();
+const manager = new Manager();
+
+employee.displayRole();
+manager.displayRole();
+```
+
+Output:
+
+```
+General Employee
+Manager
+```
+
+The `override` keyword tells TypeScript that the child method intentionally replaces a parent method.
+
+It also helps catch mistakes in method names.
+
+## **Abstract Classes**
+
+Sometimes you want to define a common structure but prevent developers from creating objects directly from the base class.
+
+Use an abstract class.
+
+```
+abstract class Employee {
+    constructor(public name: string) {}
+
+    abstract calculateSalary(): number;
+
+    displayName(): void {
+        console.log(this.name);
+    }
+}
+```
+
+Notice:
+
+```
+abstract calculateSalary(): number;
+```
+
+This declares a method without providing its implementation.
+
+Every concrete child class must implement it.
+
+```
+class PermanentEmployee extends Employee {
+    constructor(name: string, public monthlySalary: number) {
+        super(name);
+    }
+
+    calculateSalary(): number {
+        return this.monthlySalary * 12;
+    }
+}
+```
+
+Create an object:
+
+```
+const employee = new PermanentEmployee("Ravi", 50000);
+
+employee.displayName();
+
+console.log(employee.calculateSalary());
+```
+
+Output:
+
+```
+Ravi
+600000
+```
+
+You cannot create an object directly from the abstract class:
+
+```
+// const employee = new Employee("Ravi"); // Error
+```
+
+Abstract classes define a common foundation for child classes.
+
+## **Interfaces with Classes**
+
+You learned that interfaces define object structures.
+
+Classes can also follow interfaces.
+
+Use the `implements` keyword.
+
+```
+interface Employee {
+    id: number;
+    name: string;
+
+    displayDetails(): void;
+}
+```
+
+Create a class:
+
+```
+class PermanentEmployee implements Employee {
+    constructor(
+        public id: number,
+        public name: string
+    ) {}
+
+    displayDetails(): void {
+        console.log(this.id);
+        console.log(this.name);
+    }
+}
+```
+
+Create an object:
+
+```
+const employee = new PermanentEmployee(101, "Ravi");
+
+employee.displayDetails();
+```
+
+Output:
+
+```
+101
+Ravi
+```
+
+The class must provide all required members from the interface.
+
+If you forget `displayDetails()`, TypeScript reports an error.
+
+### **Extends vs implements**
+
+| `extends`                         | `implements`                                   |
+| --------------------------------- | ---------------------------------------------- |
+| Inherits from another class       | Follows an interface contract                  |
+| Reuses implementation             | Requires the class to provide required members |
+| A class can extend only one class | A class can implement multiple interfaces      |
+
+Example:
+
+```
+interface Printable {
+    print(): void;
+}
+
+interface Exportable {
+    export(): void;
+}
+
+class EmployeeReport implements Printable, Exportable {
+    print(): void {
+        console.log("Printing report");
+    }
+
+    export(): void {
+        console.log("Exporting report");
+    }
+}
+```
+
+A class can implement multiple interfaces.
+
+## **Composition vs Inheritance**
+
+Inheritance is useful, but it isn't always the best way to reuse functionality.
+
+Consider an employee management application.
+
+A manager might need notification functionality.
+
+Instead of making notification behavior part of the employee inheritance hierarchy, you can create a separate notification service and use it inside the employee class.
+
+```
+class NotificationService {
+    sendNotification(message: string): void {
+        console.log(message);
+    }
+}
+
+class Employee {
+    private notificationService = new NotificationService();
+
+    constructor(public name: string) {}
+
+    notify(): void {
+        this.notificationService.sendNotification(
+            `Welcome ${this.name}`
+        );
+    }
+}
+
+const employee = new Employee("Ravi");
+
+employee.notify();
+```
+
+Output:
+
+```
+Welcome Ravi
+```
+
+This is composition. One class uses another class to perform a task.
+
+- Inheritance represents an "is-a" relationship.
+- Composition represents a "has-a" relationship.
+
+A manager is an employee, so inheritance makes sense.
+
+An employee has access to a notification service, so composition makes sense.
+
+In larger applications, composition often makes code easier to change and test.
+
+## **Practical Employee Management Example**
+
+Let's combine the concepts into one example.
+
+```
+interface EmployeeContract {
+    id: number;
+    name: string;
+    displayDetails(): void;
+}
+
+class Employee implements EmployeeContract {
+    private salary: number;
+
+    constructor(
+        public id: number,
+        public name: string,
+        salary: number
+    ) {
+        this.salary = salary;
+    }
+
+    get employeeSalary(): number {
+        return this.salary;
+    }
+
+    set employeeSalary(newSalary: number) {
+        if (newSalary > 0) {
+            this.salary = newSalary;
+        }
+    }
+
+    displayDetails(): void {
+        console.log(`ID: ${this.id}`);
+        console.log(`Name: ${this.name}`);
+        console.log(`Salary: ${this.salary}`);
+    }
+}
+
+class Manager extends Employee {
+    constructor(
+        id: number,
+        name: string,
+        salary: number,
+        public teamSize: number
+    ) {
+        super(id, name, salary);
+    }
+
+    displayManagerDetails(): void {
+        this.displayDetails();
+        console.log(`Team size: ${this.teamSize}`);
+    }
+}
+
+const manager = new Manager(101, "Ravi", 80000, 8);
+
+manager.displayManagerDetails();
+
+manager.employeeSalary = 90000;
+
+console.log(manager.employeeSalary);
+```
+
+Output:
+
+```
+ID: 101
+Name: Ravi
+Salary: 80000
+Team size: 8
+90000
+```
+
+This example uses:
+
+- An interface to define a contract.
+- A class to implement the contract.
+- A constructor to initialize properties.
+- A private property to protect salary.
+- A getter and setter to control salary access.
+- Inheritance to create a manager.
+- `super()` to initialize parent properties.
+
+## **Interview Questions with Answers**
+
+**What is a class?**
+
+A class is a blueprint for creating objects. It defines properties and methods.
+
+**What is a constructor?**
+
+A special method that runs when an object is created. It initializes the object's properties.
+
+**What is&#x20;**`this`**?**
+
+`this` refers to the current object instance inside an instance method or constructor.
+
+**What are access modifiers?**
+
+They control where class members are accessible. TypeScript provides `public`, `private` and `protected`.
+
+**What is the difference between private and protected?**
+
+Private members are accessible only inside their declaring class. Protected members are also accessible in child classes.
+
+**What is inheritance?**
+
+Inheritance allows a child class to reuse and extend the properties and methods of a parent class.
+
+**What does&#x20;**`super()`**&#x20;do?**
+
+It calls the parent class constructor.
+
+**What is method overriding?**
+
+A child class provides its own implementation of a method inherited from the parent class.
+
+**What is an abstract class?**
+
+An abstract class provides a common structure for child classes and cannot be instantiated directly.
+
+**What is the difference between abstract classes and interfaces?**
+
+An abstract class can contain implemented methods, properties and constructors. An interface defines a contract that a class must follow.
+
+**What is the difference between&#x20;**`extends`**&#x20;and&#x20;**`implements`**?**
+
+`extends` inherits from a class or interface. `implements` makes a class follow an interface contract.
+
+**What is composition?**
+
+Composition means creating a class that uses objects of other classes to perform its work.
+
+## **Coding Questions with Solutions**
+
+### **Create an employee class**
+
+```
+class Employee {
+    constructor(
+        public id: number,
+        public name: string,
+        public salary: number
+    ) {}
+
+    displayDetails(): void {
+        console.log(`${this.id} - ${this.name} - ${this.salary}`);
+    }
+}
+
+const employee = new Employee(101, "Ravi", 50000);
+
+employee.displayDetails();
+```
+
+Output:
+
+```
+101 - Ravi - 50000
+```
+
+### **Create a manager class using inheritance**
+
+```
+class Employee {
+    constructor(public name: string) {}
+
+    displayName(): void {
+        console.log(this.name);
+    }
+}
+
+class Manager extends Employee {
+    constructor(name: string, public teamSize: number) {
+        super(name);
+    }
+
+    displayTeamSize(): void {
+        console.log(this.teamSize);
+    }
+}
+
+const manager = new Manager("Ananya", 10);
+
+manager.displayName();
+manager.displayTeamSize();
+```
+
+Output:
+
+```
+Ananya
+10
+```
+
+### **Validate salary using a setter**
+
+```
+class Employee {
+    private salary: number = 0;
+
+    set employeeSalary(value: number) {
+        if (value > 0) {
+            this.salary = value;
+        } else {
+            console.log("Invalid salary");
+        }
+    }
+
+    get employeeSalary(): number {
+        return this.salary;
+    }
+}
+
+const employee = new Employee();
+
+employee.employeeSalary = 50000;
+console.log(employee.employeeSalary);
+
+employee.employeeSalary = -1000;
+console.log(employee.employeeSalary);
+```
+
+Output:
+
+```
+50000
+Invalid salary
+50000
+```
+
+## **Important points to remember**
+
+- A class is a blueprint for objects.
+- A constructor initializes object properties.
+- `this` refers to the current object.
+- `public`, `private` and `protected` control member access.
+- Getters and setters control property access and updates.
+- `static` members belong to the class.
+- `extends` supports inheritance.
+- `super()` calls the parent constructor.
+- `override` marks an intentional method override.
+- Abstract classes provide a common foundation.
+- `implements` makes a class follow an interface.
+- Composition allows classes to reuse other objects' functionality.
+
+## **Generics in TypeScript**
+
+Generics are one of the most important TypeScript concepts.
+
+They help you write reusable code while preserving type safety.
+
+Let's start from the beginning.
+
+### **What problem do generics solve?**
+
+Suppose you want a function that returns the value you pass to it.
+
+You might write:
+
+```
+function getNumber(value: number): number {
+    return value;
+}
+
+function getString(value: string): string {
+    return value;
+}
+
+function getBoolean(value: boolean): boolean {
+    return value;
+}
+```
+
+These functions work, but they repeat almost the same logic.
+
+You could use `any`:
+
+```
+function getValue(value: any): any {
+    return value;
+}
+```
+
+This accepts every type.
+
+But it loses type safety.
+
+```
+const result = getValue(100);
+
+result.toUpperCase();
+```
+
+TypeScript does not report an error because `result` has type `any`.
+
+At runtime, this fails because numbers do not have a `toUpperCase()` method.
+
+Generics solve this problem.
+
+### **What is a generic?**
+
+A generic allows you to write reusable code that works with different data types while keeping track of the actual type.
+
+Look at this:
+
+```
+function getValue<T>(value: T): T {
+    return value;
+}
+```
+
+The letter `T` represents a type.
+
+It is a type parameter. It acts as a placeholder until TypeScript determines which type the function uses.
+
+Let's call the function:
+
+```
+const numberResult = getValue<number>(100);
+
+const stringResult = getValue<string>("Hello");
+
+const booleanResult = getValue<boolean>(true);
+```
+
+TypeScript understands:
+
+| Variable        | Inferred type |
+| --------------- | ------------- |
+| `numberResult`  | `number`      |
+| `stringResult`  | `string`      |
+| `booleanResult` | `boolean`     |
+
+The same function works with different types.
+
+It does not lose type safety.
+
+### **Understanding the syntax**
+
+```
+function getValue<T>(value: T): T {
+    return value;
+}
+```
+
+- `getValue` is the function name.
+- `<T>` declares a generic type parameter.
+- `value: T` means the parameter uses that type.
+- `: T` means the function returns the same type.
+
+If you call:
+
+```
+getValue<number>(100);
+```
+
+TypeScript replaces `T` with `number` for this call.
+
+Conceptually, the function behaves like:
+
+```
+function getValue(value: number): number {
+    return value;
+}
+```
+
+You do not need to write the type explicitly every time.
+
+TypeScript often infers it:
+
+```
+const result1 = getValue(100);
+const result2 = getValue("Hello");
+```
+
+Here, TypeScript infers `number` and `string`.
+
+## **Generic Functions**
+
+Let's use generics with an array.
+
+Suppose you want a function that returns the first element of an array.
+
+Without generics:
+
+```
+function getFirstNumber(numbers: number[]): number {
+    return numbers[0];
+}
+
+function getFirstString(names: string[]): string {
+    return names[0];
+}
+```
+
+With generics:
+
+```
+function getFirstElement<T>(items: T[]): T {
+    return items[0];
+}
+```
+
+Usage:
+
+```
+const firstNumber = getFirstElement([10, 20, 30]);
+
+const firstName = getFirstElement(["Ravi", "Ananya", "Kiran"]);
+
+console.log(firstNumber);
+console.log(firstName);
+```
+
+Output:
+
+```
+10
+Ravi
+```
+
+TypeScript infers:
+
+- `firstNumber` as `number`.
+- `firstName` as `string`.
+
+The function preserves the element type.
+
+### **Multiple generic parameters**
+
+A function can use more than one type parameter.
+
+```
+function combine<T, U>(first: T, second: U): [T, U] {
+    return [first, second];
+}
+
+const result = combine<number, string>(101, "Ravi");
+
+console.log(result);
+```
+
+Output:
+
+```
+[101, "Ravi"]
+```
+
+Here:
+
+- `T` represents the first parameter's type.
+- `U` represents the second parameter's type.
+- `[T, U]` represents a tuple containing both types.
+
+TypeScript can infer both types too:
+
+```
+const result = combine(101, "Ravi");
+```
+
+## **Generic Type Aliases**
+
+You can use generics with type aliases.
+
+Consider an API response.
+
+An API might return employee data, department data or project data.
+
+The response structure stays similar, but the data type changes.
+
+```
+type ApiResponse<T> = {
+    success: boolean;
+    message: string;
+    data: T;
+};
+```
+
+Here, `T` represents the type of the response data.
+
+Use it with an employee:
+
+```
+type Employee = {
+    id: number;
+    name: string;
+};
+
+const employeeResponse: ApiResponse<Employee> = {
+    success: true,
+    message: "Employee fetched",
+    data: {
+        id: 101,
+        name: "Ravi"
+    }
+};
+```
+
+Use the same type with a department:
+
+```
+type Department = {
+    id: number;
+    departmentName: string;
+};
+
+const departmentResponse: ApiResponse<Department> = {
+    success: true,
+    message: "Department fetched",
+    data: {
+        id: 1,
+        departmentName: "Engineering"
+    }
+};
+```
+
+Both responses use the same structure.
+
+Only the type of `data` changes.
+
+This pattern is common in real applications.
+
+## **Generic Interfaces**
+
+You can also create generic interfaces.
+
+```
+interface Box<T> {
+    value: T;
+}
+```
+
+This interface defines an object containing a `value` property.
+
+The type of `value` depends on `T`.
+
+```
+const numberBox: Box<number> = {
+    value: 100
+};
+
+const stringBox: Box<string> = {
+    value: "Hello"
+};
+```
+
+Both objects follow the same interface.
+
+But each object has a different value type.
+
+### **Generic interface with multiple properties**
+
+```
+interface ApiResult<T> {
+    statusCode: number;
+    success: boolean;
+    data: T;
+}
+```
+
+Usage:
+
+```
+const result: ApiResult<string[]> = {
+    statusCode: 200,
+    success: true,
+    data: ["Ravi", "Ananya", "Kiran"]
+};
+```
+
+Here, `T` is `string[]`.
+
+Therefore, `data` must contain an array of strings.
+
+## **Generic Classes**
+
+Generics also work with classes.
+
+Consider a storage class.
+
+You want it to store different types of values.
+
+```
+class Storage<T> {
+    private value: T;
+
+    constructor(value: T) {
+        this.value = value;
+    }
+
+    getValue(): T {
+        return this.value;
+    }
+}
+```
+
+Create objects:
+
+```
+const numberStorage = new Storage<number>(100);
+
+const stringStorage = new Storage<string>("Hello");
+
+console.log(numberStorage.getValue());
+console.log(stringStorage.getValue());
+```
+
+Output:
+
+```
+100
+Hello
+```
+
+The class works with different types without using `any`.
+
+You can also let TypeScript infer the type:
+
+```
+const storage = new Storage("Employee");
+```
+
+TypeScript infers `T` as `string`.
+
+## **Generic Constraints**
+
+Sometimes a generic function needs to access a particular property.
+
+Consider this function:
+
+```
+function displayLength<T>(value: T): number {
+    return value.length;
+}
+```
+
+TypeScript reports an error.
+
+Why?
+
+Because `T` could represent any type.
+
+For example:
+
+- A string has `length`.
+- An array has `length`.
+- A number does not have `length`.
+- A boolean does not have `length`.
+
+TypeScript cannot guarantee that every possible `T` has a `length` property.
+
+You need a generic constraint.
+
+### **Using&#x20;**`extends`
+
+```
+function displayLength<T extends { length: number }>(value: T): number {
+    return value.length;
+}
+```
+
+Understand this:
+
+```
+T extends { length: number }
+```
+
+It means the type passed as `T` must have a `length` property whose type is `number`.
+
+Now:
+
+```
+console.log(displayLength("Hello"));
+console.log(displayLength([10, 20, 30]));
+```
+
+Output:
+
+```
+5
+3
+```
+
+But:
+
+```
+// displayLength(100); // Error
+```
+
+A number does not satisfy the constraint.
+
+### **Constraint using an interface**
+
+You can make the constraint easier to read with an interface.
+
+```
+interface HasId {
+    id: number;
+}
+
+function displayId<T extends HasId>(item: T): number {
+    return item.id;
+}
+```
+
+Usage:
+
+```
+const employee = {
+    id: 101,
+    name: "Ravi"
+};
+
+console.log(displayId(employee));
+```
+
+Output:
+
+```
+101
+```
+
+The object satisfies `HasId` because it contains a numeric `id`.
+
+It can contain additional properties too.
+
+## **The&#x20;**`keyof`**&#x20;Operator**
+
+`keyof` creates a union of the property names of an object type.
+
+Consider:
+
+```
+interface Employee {
+    id: number;
+    name: string;
+    salary: number;
+}
+```
+
+Now:
+
+```
+type EmployeeKeys = keyof Employee;
+```
+
+`EmployeeKeys` becomes:
+
+```
+"id" | "name" | "salary"
+```
+
+You can use this with generics.
+
+```
+function getProperty<T, K extends keyof T>(
+    object: T,
+    key: K
+): T[K] {
+    return object[key];
+}
+```
+
+Let's understand the important parts.
+
+- `T` represents the object type.
+- `K` represents a property name.
+- `K extends keyof T` restricts `K` to valid property names.
+- `T[K]` represents the type of the selected property.
+
+Usage:
+
+```
+const employee = {
+    id: 101,
+    name: "Ravi",
+    salary: 50000
+};
+
+const employeeName = getProperty(employee, "name");
+
+const employeeSalary = getProperty(employee, "salary");
+```
+
+TypeScript infers:
+
+- `employeeName` as `string`.
+- `employeeSalary` as `number`.
+
+This is invalid:
+
+```
+// getProperty(employee, "age"); // Error
+```
+
+The employee object does not have an `age` property.
+
+This pattern is useful when building reusable utility functions.
+
+## **Generic Defaults**
+
+You can provide a default type parameter.
+
+```
+interface ApiResponse<T = string> {
+    success: boolean;
+    data: T;
+}
+```
+
+If you don't provide a type:
+
+```
+const response: ApiResponse = {
+    success: true,
+    data: "Success"
+};
+```
+
+TypeScript uses `string` as the default for `T`.
+
+You can override it:
+
+```
+const employeeResponse: ApiResponse<number> = {
+    success: true,
+    data: 101
+};
+```
+
+Now `T` is `number`.
+
+## **Built-in Generic Types**
+
+TypeScript includes several useful generic utility types.
+
+Let's understand the most common ones.
+
+### `Array<T>`
+
+```
+const employeeNames: Array<string> = [
+    "Ravi",
+    "Ananya"
+];
+```
+
+This is equivalent to:
+
+```
+const employeeNames: string[] = [
+    "Ravi",
+    "Ananya"
+];
+```
+
+### `Promise<T>`
+
+A promise represents a value that will become available in the future.
+
+The generic parameter represents the resolved value's type.
+
+```
+function getEmployee(): Promise<string> {
+    return Promise.resolve("Ravi");
+}
+```
+
+Here, the promise resolves to a string.
+
+For employee data:
+
+```
+interface Employee {
+    id: number;
+    name: string;
+}
+
+async function fetchEmployee(): Promise<Employee> {
+    return {
+        id: 101,
+        name: "Ravi"
+    };
+}
+```
+
+The function returns a promise that resolves to an `Employee`.
+
+### `Record<K, V>`
+
+`Record` creates an object type with specified keys and value types.
+
+```
+type EmployeeRoles = Record<number, string>;
+```
+
+This means the object uses numeric keys and string values.
+
+```
+const roles: EmployeeRoles = {
+    101: "Developer",
+    102: "Manager",
+    103: "Tester"
+};
+```
+
+### `Partial<T>`
+
+`Partial` makes all properties optional.
+
+```
+interface Employee {
+    id: number;
+    name: string;
+    salary: number;
+}
+
+type EmployeeUpdate = Partial<Employee>;
+```
+
+Now you can provide only the properties you want to update.
+
+```
+const update: EmployeeUpdate = {
+    salary: 60000
+};
+```
+
+This is useful for update forms and API requests.
+
+### `Pick<T, K>`
+
+`Pick` selects specific properties from a type.
+
+```
+type EmployeeBasicInfo = Pick<Employee, "id" | "name">;
+```
+
+The resulting type contains only:
+
+```
+{
+    id: number;
+    name: string;
+}
+```
+
+### `Omit<T, K>`
+
+`Omit` removes selected properties.
+
+```
+type EmployeeWithoutSalary = Omit<Employee, "salary">;
+```
+
+The resulting type contains `id` and `name`.
+
+### `Readonly<T>`
+
+`Readonly` makes all properties readonly.
+
+```
+type ReadonlyEmployee = Readonly<Employee>;
+```
+
+You can read the properties, but TypeScript prevents reassignment.
+
+```
+const employee: ReadonlyEmployee = {
+    id: 101,
+    name: "Ravi",
+    salary: 50000
+};
+
+// employee.salary = 60000; // Error
+```
+
+These utility types are especially useful when working with API responses, forms and application state.
+
+## **Practical Employee Management Example**
+
+Let's combine generics with an employee collection.
+
+```
+interface Employee {
+    id: number;
+    name: string;
+    salary: number;
+}
+
+class Repository<T extends { id: number }> {
+    private items: T[] = [];
+
+    add(item: T): void {
+        this.items.push(item);
+    }
+
+    getById(id: number): T | undefined {
+        return this.items.find(item => item.id === id);
+    }
+
+    getAll(): T[] {
+        return this.items;
+    }
+}
+```
+
+Create a repository:
+
+```
+const employeeRepository = new Repository<Employee>();
+
+employeeRepository.add({
+    id: 101,
+    name: "Ravi",
+    salary: 50000
+});
+
+employeeRepository.add({
+    id: 102,
+    name: "Ananya",
+    salary: 60000
+});
+
+console.log(employeeRepository.getById(101));
+
+console.log(employeeRepository.getAll());
+```
+
+Output for the first call:
+
+```
+{
+    id: 101,
+    name: "Ravi",
+    salary: 50000
+}
+```
+
+Why is this useful?
+
+The repository is reusable.
+
+You can create another repository for departments:
+
+```
+interface Department {
+    id: number;
+    name: string;
+}
+
+const departmentRepository = new Repository<Department>();
+```
+
+You reuse the same class without losing type safety.
+
+The constraint:
+
+```
+T extends { id: number }
+```
+
+ensures every stored item has a numeric ID.
+
+## **Interview Questions with Answers**
+
+**What are generics in TypeScript?**
+
+Generics allow you to write reusable functions, interfaces, types and classes that work with different data types while preserving type safety.
+
+**Why use generics instead of&#x20;**`any`**?**
+
+`any` disables type checking. Generics preserve the actual type and help TypeScript detect invalid operations.
+
+**What does&#x20;**`<T>`**&#x20;mean?**
+
+It declares a generic type parameter. `T` is a placeholder for a type supplied or inferred when the generic is used.
+
+**What are generic constraints?**
+
+Constraints restrict which types are accepted by a generic. They use `extends`.
+
+**What does&#x20;**`keyof`**&#x20;do?**
+
+It creates a union of the property names of a type.
+
+**What does&#x20;**`T[K]`**&#x20;mean?**
+
+It retrieves the type of property `K` from type `T`. This is called an indexed access type.
+
+**Can interfaces use generics?**
+
+Yes. For example, `interface Box<T> { value: T; }`.
+
+**Can classes use generics?**
+
+Yes. A generic class can store or process values of different types while preserving type information.
+
+**What is&#x20;**`Promise<T>`**?**
+
+It represents a promise whose resolved value has type `T`.
+
+**What is the difference between&#x20;**`Partial`**&#x20;and&#x20;**`Pick`**?**
+
+`Partial` makes every property optional. `Pick` selects specific properties from an existing type.
+
+## **Coding Questions with Solutions**
+
+### **Return the first element of any array**
+
+```
+function getFirst<T>(items: T[]): T | undefined {
+    return items[0];
+}
+
+console.log(getFirst([10, 20, 30]));
+console.log(getFirst(["Ravi", "Ananya"]));
+```
+
+Output:
+
+```
+10
+Ravi
+```
+
+The return type includes `undefined` because an empty array has no first element.
+
+### **Create a generic pair**
+
+```
+function createPair<T, U>(first: T, second: U): [T, U] {
+    return [first, second];
+}
+
+const employeePair = createPair(101, "Ravi");
+
+console.log(employeePair);
+```
+
+Output:
+
+```
+[101, "Ravi"]
+```
+
+### **Create a generic function that finds an object by ID**
+
+```
+function findById<T extends { id: number }>(
+    items: T[],
+    id: number
+): T | undefined {
+    return items.find(item => item.id === id);
+}
+
+const employees = [
+    { id: 101, name: "Ravi" },
+    { id: 102, name: "Ananya" }
+];
+
+const result = findById(employees, 102);
+
+console.log(result);
+```
+
+Output:
+
+```
+{ id: 102, name: "Ananya" }
+```
+
+The function works with any object type containing a numeric `id`.
+
+## **Important points to remember**
+
+- Generics make code reusable and type-safe.
+- `<T>` declares a type parameter.
+- TypeScript often infers generic types automatically.
+- Generic functions, interfaces, aliases and classes are supported.
+- `extends` adds constraints to generic types.
+- `keyof` extracts property names.
+- `T[K]` extracts a property's type.
+- `Promise<T>` describes the resolved value of a promise.
+- `Partial`, `Pick`, `Omit`, `Record` and `Readonly` are useful built-in utility types.
+
+## **Modules in TypeScript**
+
+When you build a small program, you might keep all your code in one file.
+
+But real applications contain many files.
+
+For example, an Employee Management System might have:
+
+```
+employee-management/
+│
+├── src/
+│   ├── employee.ts
+│   ├── department.ts
+│   ├── salary.ts
+│   ├── employeeService.ts
+│   └── main.ts
+│
+└── tsconfig.json
+```
+
+Each file handles a different responsibility.
+
+How do these files communicate with each other?
+
+TypeScript uses modules.
+
+### **What is a module?**
+
+A module is a file that contains code you want to organize and share with other files.
+
+You can export:
+
+- Variables.
+- Functions.
+- Classes.
+- Interfaces.
+- Type aliases.
+
+Another file can import these exported members.
+
+The two main keywords are:
+
+- `export` makes something available outside its file.
+- `import` brings an exported member into another file.
+
+## **Named Exports**
+
+Suppose you have an `employee.ts` file.
+
+```
+// employee.ts
+
+export const companyName: string = "ABC Technologies";
+
+export function displayCompany(): void {
+    console.log(companyName);
+}
+
+export class Employee {
+    constructor(
+        public id: number,
+        public name: string
+    ) {}
+
+    displayDetails(): void {
+        console.log(this.id, this.name);
+    }
+}
+```
+
+Notice the `export` keyword.
+
+It makes these members available to other files.
+
+Now create `main.ts`.
+
+```
+// main.ts
+
+import { companyName, displayCompany, Employee } from "./employee";
+
+console.log(companyName);
+
+displayCompany();
+
+const employee = new Employee(101, "Ravi");
+
+employee.displayDetails();
+```
+
+Output:
+
+```
+ABC Technologies
+ABC Technologies
+101 Ravi
+```
+
+### **Understanding the import syntax**
+
+```
+import { companyName, displayCompany, Employee } from "./employee";
+```
+
+- `import` brings exported members into the current file.
+- Curly braces indicate named imports.
+- The names must match the exported names.
+- `"./employee"` identifies the file to import from.
+
+The `./` means the current directory.
+
+You normally omit the `.ts` extension in TypeScript imports.
+
+## **Importing Specific Members**
+
+You don't need to import everything.
+
+Suppose you only need the `Employee` class.
+
+```
+import { Employee } from "./employee";
+
+const employee = new Employee(101, "Ravi");
+
+employee.displayDetails();
+```
+
+This keeps imports focused.
+
+You can also import multiple members:
+
+```
+import { Employee, companyName } from "./employee";
+```
+
+## **Renaming Imports and Exports**
+
+Sometimes two files export members with the same name.
+
+You can rename them using `as`.
+
+### **Renaming during import**
+
+```
+import { Employee as EmployeeModel } from "./employee";
+
+const employee = new EmployeeModel(101, "Ravi");
+```
+
+The original exported name is `Employee`.
+
+Inside this file, you refer to it as `EmployeeModel`.
+
+### **Renaming during export**
+
+```
+const companyName = "ABC Technologies";
+
+export { companyName as organizationName };
+```
+
+Another file imports it using the exported name:
+
+```
+import { organizationName } from "./employee";
+```
+
+## **Default Exports**
+
+A file can also have one default export.
+
+Example:
+
+```
+// employee.ts
+
+export default class Employee {
+    constructor(
+        public id: number,
+        public name: string
+    ) {}
+
+    displayDetails(): void {
+        console.log(this.id, this.name);
+    }
+}
+```
+
+Import it:
+
+```
+// main.ts
+
+import Employee from "./employee";
+
+const employee = new Employee(101, "Ravi");
+
+employee.displayDetails();
+```
+
+Notice the difference.
+
+Named export:
+
+```
+export class Employee {}
+```
+
+Named import:
+
+```
+import { Employee } from "./employee";
+```
+
+Default export:
+
+```
+export default class Employee {}
+```
+
+Default import:
+
+```
+import Employee from "./employee";
+```
+
+Default imports don't require curly braces.
+
+You can also choose a different local name:
+
+```
+import EmployeeModel from "./employee";
+```
+
+### **Named export vs default export**
+
+| Named export                          | Default export                              |
+| ------------------------------------- | ------------------------------------------- |
+| A file can have multiple              | A file has one default export               |
+| Uses curly braces when importing      | No curly braces                             |
+| Import name must match unless aliased | Import name is chosen by the importing file |
+
+Both approaches are common.
+
+## **Exporting Types and Interfaces**
+
+You can export interfaces and type aliases too.
+
+Create `employeeTypes.ts`:
+
+```
+export interface Employee {
+    id: number;
+    name: string;
+    salary: number;
+}
+
+export type EmployeeRole = "Developer" | "Manager" | "Tester";
+```
+
+Import them into `main.ts`:
+
+```
+import type { Employee, EmployeeRole } from "./employeeTypes";
+
+const employee: Employee = {
+    id: 101,
+    name: "Ravi",
+    salary: 50000
+};
+
+const role: EmployeeRole = "Developer";
+
+console.log(employee);
+console.log(role);
+```
+
+### **What does&#x20;**`import type`**&#x20;mean?**
+
+It tells TypeScript that you are importing something used only as a type.
+
+For example:
+
+```
+import type { Employee } from "./employeeTypes";
+```
+
+The `Employee` interface is needed during type checking, not as a JavaScript runtime value.
+
+Similarly, you can use:
+
+```
+export type EmployeeRole = "Developer" | "Manager" | "Tester";
+```
+
+This exports a type rather than a runtime JavaScript value.
+
+## **Re-exporting Members**
+
+Suppose your project has several files:
+
+```
+src/
+├── employee.ts
+├── department.ts
+├── salary.ts
+└── index.ts
+```
+
+You can create a central file that re-exports members.
+
+`index.ts`:
+
+```
+export { Employee } from "./employee";
+
+export { Department } from "./department";
+
+export { calculateSalary } from "./salary";
+```
+
+Now another file can import everything from one location:
+
+```
+import { Employee, Department, calculateSalary } from "./index";
+```
+
+This pattern is called a barrel file.
+
+You will see it in larger frontend projects.
+
+You can also re-export types:
+
+```
+export type { EmployeeRole } from "./employeeTypes";
+```
+
+## **Importing Everything with a Namespace**
+
+You can import all named exports under one name.
+
+```
+import * as EmployeeModule from "./employee";
+```
+
+Access members through that namespace:
+
+```
+const employee = new EmployeeModule.Employee(101, "Ravi");
+
+console.log(EmployeeModule.companyName);
+
+employee.displayDetails();
+```
+
+This is useful when you want to group related exports under one name.
+
+## **Module Paths**
+
+You have seen imports such as:
+
+```
+import { Employee } from "./employee";
+```
+
+Let's understand common path formats.
+
+| Path                  | Meaning                             |
+| --------------------- | ----------------------------------- |
+| `"./employee"`        | File in the current directory       |
+| `"../employee"`       | File in the parent directory        |
+| `"./models/employee"` | File inside the models directory    |
+| `"some-package"`      | Package from installed dependencies |
+
+For example:
+
+```
+src/
+├── models/
+│   └── employee.ts
+└── services/
+    └── employeeService.ts
+```
+
+From `employeeService.ts`, import the model:
+
+```
+import { Employee } from "../models/employee";
+```
+
+The `..` moves up from `services` to `src`.
+
+Then `models/employee` identifies the file.
+
+## **How TypeScript Modules Work with JavaScript**
+
+Browsers and Node.js execute JavaScript, not TypeScript source files directly in the traditional TypeScript compilation workflow.
+
+TypeScript compiles your `.ts` files into JavaScript.
+
+For example:
+
+`employee.ts`:
+
+```
+export class Employee {
+    constructor(public name: string) {}
+}
+```
+
+Compiled JavaScript:
+
+```
+export class Employee {
+    constructor(name) {
+        this.name = name;
+    }
+}
+```
+
+The type annotation disappears.
+
+The JavaScript module export remains.
+
+This is why TypeScript modules work with JavaScript's module system.
+
+## **CommonJS vs ES Modules**
+
+JavaScript has two widely used module systems.
+
+### **ES Modules**
+
+Uses:
+
+```
+export const name = "Ravi";
+
+import { name } from "./employee";
+```
+
+Commonly called ESM.
+
+It is the standard module system used by modern browsers and many frontend tools.
+
+### **CommonJS**
+
+Uses:
+
+```
+const employee = require("./employee");
+
+module.exports = employee;
+```
+
+Commonly called CJS.
+
+It is traditionally associated with Node.js.
+
+### **Comparison**
+
+| ES Modules                             | CommonJS                                     |
+| -------------------------------------- | -------------------------------------------- |
+| `import` and `export`                  | `require` and `module.exports`               |
+| Standard JavaScript module system      | Traditional Node.js module system            |
+| Supports static import analysis        | Uses runtime loading through `require`       |
+| Common in modern frontend applications | Found in older Node.js projects and packages |
+
+For your Vue and modern frontend work, focus on ES Modules.
+
+## **Practical Employee Management Example**
+
+Let's organize a small application into separate files.
+
+Project structure:
+
+```
+src/
+│
+├── types/
+│   └── employeeTypes.ts
+│
+├── models/
+│   └── employee.ts
+│
+├── services/
+│   └── employeeService.ts
+│
+└── main.ts
+```
+
+### **employeeTypes.ts**
+
+```
+export interface Employee {
+    id: number;
+    name: string;
+    salary: number;
+}
+```
+
+This file defines the employee data structure.
+
+### **employee.ts**
+
+```
+import type { Employee } from "../types/employeeTypes";
+
+export class EmployeeModel implements Employee {
+    constructor(
+        public id: number,
+        public name: string,
+        public salary: number
+    ) {}
+
+    displayDetails(): void {
+        console.log(`${this.id} - ${this.name} - ${this.salary}`);
+    }
+}
+```
+
+This file defines the employee class.
+
+### **employeeService.ts**
+
+```
+import type { Employee } from "../types/employeeTypes";
+
+export function getEmployees(): Employee[] {
+    return [
+        {
+            id: 101,
+            name: "Ravi",
+            salary: 50000
+        },
+        {
+            id: 102,
+            name: "Ananya",
+            salary: 60000
+        }
+    ];
+}
+```
+
+This file provides employee data.
+
+### **main.ts**
+
+```
+import { EmployeeModel } from "./models/employee";
+import { getEmployees } from "./services/employeeService";
+
+const employees = getEmployees();
+
+employees.forEach(employee => {
+    const employeeModel = new EmployeeModel(
+        employee.id,
+        employee.name,
+        employee.salary
+    );
+
+    employeeModel.displayDetails();
+});
+```
+
+Output:
+
+```
+101 - Ravi - 50000
+102 - Ananya - 60000
+```
+
+Each file has a clear responsibility.
+
+This is how you start organizing real applications.
+
+## **Important Module Concepts**
+
+### **Circular dependencies**
+
+A circular dependency happens when two files import each other.
+
+For example:
+
+```
+// employee.ts
+import { Department } from "./department";
+```
+
+```
+// department.ts
+import { Employee } from "./employee";
+```
+
+This creates a dependency cycle.
+
+Circular dependencies sometimes work, but they can cause initialization problems and make code harder to maintain.
+
+Avoid them when possible.
+
+### **Side-effect imports**
+
+You can import a file without importing a specific member.
+
+```
+import "./setup";
+```
+
+This runs the module's top-level code.
+
+For example, a setup file might register a library or configure application behavior.
+
+### **Dynamic imports**
+
+Sometimes you want to load a module only when needed.
+
+Use `import()`:
+
+```
+async function loadEmployeeModule() {
+    const module = await import("./employee");
+
+    const employee = new module.Employee(101, "Ravi");
+
+    employee.displayDetails();
+}
+```
+
+Unlike a normal static import, dynamic import returns a promise.
+
+It is useful for lazy loading and code splitting.
+
+## **Interview Questions with Answers**
+
+**What is a module in TypeScript?**
+
+A module is a file that contains code organized for reuse. It exposes members using exports and accesses them using imports.
+
+**What is the difference between named and default exports?**
+
+A file can have multiple named exports but only one default export. Named imports use curly braces. Default imports do not.
+
+**What is&#x20;**`import type`**?**
+
+It imports declarations used only for type checking. These imports do not represent runtime values.
+
+**What is a barrel file?**
+
+A barrel file re-exports members from multiple files through a central entry point.
+
+**What is a namespace import?**
+
+It groups all named exports from a module under one name using `import * as`.
+
+**What is a circular dependency?**
+
+It occurs when modules depend on each other, directly or through other modules.
+
+**What is a dynamic import?**
+
+It loads a module when the code requests it and returns a promise.
+
+**What is the difference between ESM and CommonJS?**
+
+ESM uses `import` and `export`. CommonJS uses `require` and `module.exports`.
+
+**Are TypeScript interfaces available at runtime?**
+
+No. Interfaces and type aliases are removed during compilation because they exist only for type checking.
+
+## **Coding Questions with Solutions**
+
+### **Export and import a function**
+
+`math.ts`:
+
+```
+export function add(a: number, b: number): number {
+    return a + b;
+}
+```
+
+`main.ts`:
+
+```
+import { add } from "./math";
+
+console.log(add(10, 20));
+```
+
+Output:
+
+```
+30
+```
+
+### **Export and import a class**
+
+`employee.ts`:
+
+```
+export class Employee {
+    constructor(public name: string) {}
+
+    displayName(): void {
+        console.log(this.name);
+    }
+}
+```
+
+`main.ts`:
+
+```
+import { Employee } from "./employee";
+
+const employee = new Employee("Ananya");
+
+employee.displayName();
+```
+
+Output:
+
+```
+Ananya
+```
+
+### **Use a type from another file**
+
+`types.ts`:
+
+```
+export type Status = "Active" | "Inactive";
+```
+
+`main.ts`:
+
+```
+import type { Status } from "./types";
+
+const employeeStatus: Status = "Active";
+
+console.log(employeeStatus);
+```
+
+Output:
+
+```
+Active
+```
+
+## **Important points to remember**
+
+- A module is a file that organizes reusable code.
+- `export` shares members.
+- `import` accesses exported members.
+- Named imports use curly braces.
+- Default imports do not.
+- `import type` is for type-only imports.
+- Barrel files centralize exports.
+- Dynamic imports load modules on demand.
+- ESM uses `import` and `export`.
+- CommonJS uses `require` and `module.exports`.
+
+## **TypeScript with JavaScript APIs and Asynchronous Code**
+
+You already encountered JavaScript promises, `fetch()`, `async/await` and error handling in your JavaScript preparation.
+
+Now let's learn how to use them safely with TypeScript.
+
+The key idea is simple:
+
+JavaScript APIs perform operations. TypeScript helps you define and check the types of the data going into and coming out of those operations.
+
+## **Understanding&#x20;**`fetch()`**&#x20;in TypeScript**
+
+The JavaScript `fetch()` function sends HTTP requests.
+
+For example:
+
+```
+fetch("https://example.com/api/employees")
+    .then(response => response.json())
+    .then(data => console.log(data));
+```
+
+The problem is that JavaScript doesn't know the exact structure of the returned employee data.
+
+TypeScript also does not automatically inspect an API response and discover its structure.
+
+You must define the expected structure yourself.
+
+### **Define an API response type**
+
+Suppose the API returns:
+
+```
+{
+    "id": 101,
+    "name": "Ravi",
+    "salary": 50000
+}
+```
+
+Create an interface:
+
+```
+interface Employee {
+    id: number;
+    name: string;
+    salary: number;
+}
+```
+
+Now write a fetch request:
+
+```
+async function fetchEmployee(): Promise<Employee> {
+    const response = await fetch(
+        "https://example.com/api/employees/101"
+    );
+
+    const data: Employee = await response.json();
+
+    return data;
+}
+```
+
+Let's understand each part.
+
+```
+async function fetchEmployee(): Promise<Employee>
+```
+
+- `async` declares an asynchronous function.
+- `Promise<Employee>` means the function returns a promise that resolves to an `Employee`.
+
+```
+const response = await fetch(url);
+```
+
+- `fetch()` sends the request.
+- It returns a promise containing a `Response` object.
+- `await` waits for the response.
+
+```
+const data: Employee = await response.json();
+```
+
+- `response.json()` reads the response body.
+- It returns a promise.
+- The `Employee` annotation tells TypeScript how you intend to use the result.
+
+Important: this annotation does not validate the actual API response. If the server returns unexpected data, TypeScript won't automatically catch it.
+
+We'll address safe validation shortly.
+
+## **Understanding the Response Object**
+
+The `fetch()` function returns a `Response` object.
+
+Some important properties are:
+
+| Property     | Meaning                                |
+| ------------ | -------------------------------------- |
+| `status`     | HTTP status code                       |
+| `ok`         | Whether status is in the 200–299 range |
+| `statusText` | Status description                     |
+| `headers`    | Response headers                       |
+| `url`        | Response URL                           |
+
+Example:
+
+```
+async function fetchEmployee(): Promise<void> {
+    const response = await fetch(
+        "https://example.com/api/employees/101"
+    );
+
+    console.log(response.status);
+    console.log(response.ok);
+    console.log(response.statusText);
+}
+```
+
+Remember that `fetch()` does not automatically reject a promise for HTTP errors such as 404 or 500.
+
+You must check `response.ok`.
+
+## **Handling API Errors**
+
+Consider this function:
+
+```
+interface Employee {
+    id: number;
+    name: string;
+    salary: number;
+}
+
+async function fetchEmployee(): Promise<Employee> {
+    const response = await fetch(
+        "https://example.com/api/employees/101"
+    );
+
+    if (!response.ok) {
+        throw new Error(`HTTP error: ${response.status}`);
+    }
+
+    const data: Employee = await response.json();
+
+    return data;
+}
+```
+
+Why check `response.ok`?
+
+Because an HTTP error response does not automatically cause `fetch()` to throw an exception.
+
+This check handles unsuccessful HTTP responses.
+
+But network failures, such as losing internet connectivity, cause `fetch()` itself to reject.
+
+You should handle both situations.
+
+### **Using try...catch**
+
+```
+async function fetchEmployee(): Promise<void> {
+    try {
+        const response = await fetch(
+            "https://example.com/api/employees/101"
+        );
+
+        if (!response.ok) {
+            throw new Error(`HTTP error: ${response.status}`);
+        }
+
+        const employee: Employee = await response.json();
+
+        console.log(employee.name);
+    } catch (error: unknown) {
+        if (error instanceof Error) {
+            console.log(error.message);
+        } else {
+            console.log("An unexpected error occurred");
+        }
+    }
+}
+```
+
+Notice:
+
+```
+catch (error: unknown)
+```
+
+The error is treated as `unknown`.
+
+You cannot safely assume every thrown value is an `Error` object.
+
+So we check:
+
+```
+error instanceof Error
+```
+
+After this check, TypeScript knows the error has the properties and methods of an `Error`.
+
+## **Understanding Promise Types**
+
+A promise represents a value that will be available in the future.
+
+In TypeScript, use `Promise<T>` to describe the resolved value.
+
+Example:
+
+```
+function getNumber(): Promise<number> {
+    return Promise.resolve(100);
+}
+```
+
+The promise resolves to a number.
+
+Another example:
+
+```
+function getEmployeeName(): Promise<string> {
+    return Promise.resolve("Ravi");
+}
+```
+
+The promise resolves to a string.
+
+### **Promise with an array**
+
+```
+interface Employee {
+    id: number;
+    name: string;
+}
+
+function getEmployees(): Promise<Employee[]> {
+    return Promise.resolve([
+        { id: 101, name: "Ravi" },
+        { id: 102, name: "Ananya" }
+    ]);
+}
+```
+
+`Promise<Employee[]>` means:
+
+- The function returns a promise.
+- The promise resolves to an array.
+- Each array element follows the `Employee` structure.
+
+## **Promise.all()**
+
+Use `Promise.all()` when you want to run multiple asynchronous operations and wait for all of them.
+
+Suppose you need employee and department data.
+
+```
+interface Employee {
+    id: number;
+    name: string;
+}
+
+interface Department {
+    id: number;
+    name: string;
+}
+
+async function getEmployee(): Promise<Employee> {
+    return {
+        id: 101,
+        name: "Ravi"
+    };
+}
+
+async function getDepartment(): Promise<Department> {
+    return {
+        id: 1,
+        name: "Engineering"
+    };
+}
+
+async function loadData(): Promise<void> {
+    const [employee, department] = await Promise.all([
+        getEmployee(),
+        getDepartment()
+    ]);
+
+    console.log(employee.name);
+    console.log(department.name);
+}
+```
+
+Output:
+
+```
+Ravi
+Engineering
+```
+
+TypeScript infers the type of each result from the corresponding promise.
+
+If one promise rejects, `Promise.all()` rejects.
+
+## **Promise.allSettled()**
+
+Use `Promise.allSettled()` when you want to know the outcome of every operation, even if some fail.
+
+```
+const results = await Promise.allSettled([
+    Promise.resolve(100),
+    Promise.reject(new Error("Request failed")),
+    Promise.resolve(300)
+]);
+```
+
+Each result has a status.
+
+Possible statuses:
+
+- `"fulfilled"`
+- `"rejected"`
+
+You can narrow the result using its status:
+
+```
+for (const result of results) {
+    if (result.status === "fulfilled") {
+        console.log(result.value);
+    } else {
+        console.log(result.reason);
+    }
+}
+```
+
+TypeScript understands which properties are available in each branch.
+
+## **Promise.race() and Promise.any()**
+
+### **Promise.race()**
+
+Returns the result of the first promise that settles.
+
+```
+const result = await Promise.race([
+    fetch("/api/employees"),
+    fetch("/api/departments")
+]);
+```
+
+The first fulfilled or rejected promise determines the result.
+
+### **Promise.any()**
+
+Returns the first fulfilled promise.
+
+```
+const result = await Promise.any([
+    Promise.reject("First failed"),
+    Promise.resolve("Second succeeded"),
+    Promise.resolve("Third succeeded")
+]);
+
+console.log(result);
+```
+
+Output:
+
+```
+Second succeeded
+```
+
+If every promise rejects, `Promise.any()` rejects with an `AggregateError`.
+
+## **Working with Optional API Data**
+
+API responses often contain missing or nullable fields.
+
+Suppose an employee might not have a department assigned.
+
+```
+interface Employee {
+    id: number;
+    name: string;
+    department?: string;
+}
+```
+
+The `?` means `department` is optional.
+
+Now:
+
+```
+const employee: Employee = {
+    id: 101,
+    name: "Ravi"
+};
+```
+
+This is valid.
+
+To access the department safely:
+
+```
+console.log(employee.department);
+```
+
+The result might be a string or `undefined`.
+
+You can use optional chaining:
+
+```
+console.log(employee.department?.toUpperCase());
+```
+
+If `department` is missing, the expression returns `undefined` instead of throwing an error.
+
+You can also provide a fallback:
+
+```
+const departmentName = employee.department ?? "Unassigned";
+
+console.log(departmentName);
+```
+
+Output:
+
+```
+Unassigned
+```
+
+## **TypeScript and JSON Parsing**
+
+This is an important concept.
+
+Consider:
+
+```
+const employee: Employee = JSON.parse(jsonData);
+```
+
+`JSON.parse()` returns `any`.
+
+This means TypeScript does not verify that the parsed data follows the `Employee` interface.
+
+For example:
+
+```
+const jsonData = `{
+    "id": "wrong",
+    "name": 100
+}`;
+
+const employee: Employee = JSON.parse(jsonData);
+
+console.log(employee.id);
+```
+
+TypeScript accepts this assignment because `JSON.parse()` returns `any`.
+
+But the actual values have incorrect types.
+
+### **Safer approach using unknown**
+
+```
+const parsedData: unknown = JSON.parse(jsonData);
+```
+
+Now TypeScript requires you to check the value before treating it as an employee.
+
+For example:
+
+```
+interface Employee {
+    id: number;
+    name: string;
+}
+
+function isEmployee(value: unknown): value is Employee {
+    if (typeof value !== "object" || value === null) {
+        return false;
+    }
+
+    if (!("id" in value) || !("name" in value)) {
+        return false;
+    }
+
+    return (
+        typeof value.id === "number" &&
+        typeof value.name === "string"
+    );
+}
+```
+
+Use the function:
+
+```
+const parsedData: unknown = JSON.parse(jsonData);
+
+if (isEmployee(parsedData)) {
+    console.log(parsedData.name);
+} else {
+    console.log("Invalid employee data");
+}
+```
+
+This is runtime validation.
+
+The type guard checks the actual data before TypeScript treats it as an `Employee`.
+
+For large applications, developers often use validation libraries such as Zod.
+
+## **Working with HTTP Request Methods**
+
+You can pass request options to `fetch()`.
+
+The common HTTP methods include:
+
+- GET, retrieve data.
+- POST, create data.
+- PUT, replace data.
+- PATCH, update selected fields.
+- DELETE, remove data.
+
+### **GET request**
+
+```
+async function getEmployees(): Promise<Employee[]> {
+    const response = await fetch("/api/employees");
+
+    if (!response.ok) {
+        throw new Error("Failed to fetch employees");
+    }
+
+    return response.json();
+}
+```
+
+### **POST request**
+
+Suppose you want to create an employee.
+
+```
+interface NewEmployee {
+    name: string;
+    salary: number;
+}
+
+async function createEmployee(
+    employee: NewEmployee
+): Promise<Employee> {
+    const response = await fetch("/api/employees", {
+        method: "POST",
+        headers: {
+            "Content-Type": "application/json"
+        },
+        body: JSON.stringify(employee)
+    });
+
+    if (!response.ok) {
+        throw new Error("Failed to create employee");
+    }
+
+    return response.json();
+}
+```
+
+Usage:
+
+```
+const newEmployee: NewEmployee = {
+    name: "Kiran",
+    salary: 45000
+};
+
+const createdEmployee = await createEmployee(newEmployee);
+```
+
+Here:
+
+- `method` specifies the HTTP method.
+- `headers` specify the content type.
+- `JSON.stringify()` converts the JavaScript object into JSON text.
+- `body` contains the request data.
+
+The return type `Promise<Employee>` describes the expected result.
+
+Again, it does not validate the server's actual response.
+
+## **AbortController and TypeScript**
+
+Sometimes a user leaves a page while an API request is still running.
+
+You might want to cancel that request.
+
+JavaScript provides `AbortController`.
+
+TypeScript already knows its types through the standard DOM library.
+
+```
+async function fetchEmployees(): Promise<Employee[]> {
+    const controller = new AbortController();
+
+    try {
+        const response = await fetch("/api/employees", {
+            signal: controller.signal
+        });
+
+        if (!response.ok) {
+            throw new Error("Request failed");
+        }
+
+        return await response.json();
+    } catch (error: unknown) {
+        if (error instanceof Error) {
+            console.log(error.message);
+        }
+
+        throw error;
+    }
+}
+```
+
+This example creates the controller and passes its signal.
+
+To cancel the request, call:
+
+```
+controller.abort();
+```
+
+In real applications, keep the controller somewhere accessible to the code responsible for cancelling the request.
+
+For example, a component might cancel a request when it is destroyed.
+
+## **TypeScript with DOM APIs**
+
+TypeScript also provides types for browser APIs.
+
+Consider an HTML input:
+
+```
+<input id="employeeName" type="text" />
+```
+
+You can access it using:
+
+```
+const input = document.getElementById("employeeName");
+```
+
+The inferred type is:
+
+```
+HTMLElement | null
+```
+
+Why `null`?
+
+Because an element with the requested ID might not exist.
+
+But you want to access the input's value.
+
+`HTMLElement` does not have a `value` property.
+
+You need to narrow the type.
+
+### **Using instanceof**
+
+```
+const input = document.getElementById("employeeName");
+
+if (input instanceof HTMLInputElement) {
+    console.log(input.value);
+}
+```
+
+After the check, TypeScript knows that `input` is an `HTMLInputElement`.
+
+You can safely access its `value`.
+
+### **Handling a button click**
+
+HTML:
+
+```
+<button id="saveButton">Save Employee</button>
+```
+
+TypeScript:
+
+```
+const button = document.getElementById("saveButton");
+
+if (button instanceof HTMLButtonElement) {
+    button.addEventListener("click", () => {
+        console.log("Employee saved");
+    });
+}
+```
+
+TypeScript checks the element type and provides appropriate autocomplete.
+
+## **Practical Employee Management Example**
+
+Let's combine API calls, interfaces, promises and error handling.
+
+```
+interface Employee {
+    id: number;
+    name: string;
+    salary: number;
+}
+
+async function fetchEmployees(): Promise<Employee[]> {
+    try {
+        const response = await fetch("/api/employees");
+
+        if (!response.ok) {
+            throw new Error(`HTTP error: ${response.status}`);
+        }
+
+        const employees: Employee[] = await response.json();
+
+        return employees;
+    } catch (error: unknown) {
+        if (error instanceof Error) {
+            console.error("Error:", error.message);
+        }
+
+        throw error;
+    }
+}
+
+async function displayEmployees(): Promise<void> {
+    try {
+        const employees = await fetchEmployees();
+
+        employees.forEach(employee => {
+            console.log(
+                `${employee.id} - ${employee.name} - ${employee.salary}`
+            );
+        });
+    } catch {
+        console.log("Unable to load employee records");
+    }
+}
+
+displayEmployees();
+```
+
+This example combines:
+
+- Interfaces.
+- Promise return types.
+- `async/await`.
+- HTTP status checking.
+- Error handling.
+- Array iteration.
+- Type annotations.
+
+This is a common structure in frontend applications.
+
+## **Interview Questions with Answers**
+
+**What does&#x20;**`Promise<Employee>`**&#x20;mean?**
+
+It means the function returns a promise that resolves to an `Employee` value.
+
+**Does TypeScript validate API responses automatically?**
+
+No. Type annotations describe expected structures during development. Runtime validation requires actual checks.
+
+**Why does&#x20;**`fetch()`**&#x20;need a response status check?**
+
+Because HTTP errors such as 404 and 500 do not automatically reject the fetch promise.
+
+**What is the return type of&#x20;**`response.json()`**?**
+
+Its TypeScript declaration returns `Promise<any>`. The parsed value is not automatically validated.
+
+**Why use&#x20;**`unknown`**&#x20;instead of&#x20;**`any`**&#x20;for external data?**
+
+`unknown` forces you to validate or narrow the value before using it. `any` disables those checks.
+
+**What does&#x20;**`Promise.all()`**&#x20;do?**
+
+It waits for all promises to fulfill. It rejects if any input promise rejects.
+
+**What does&#x20;**`Promise.allSettled()`**&#x20;do?**
+
+It waits for every promise to settle and returns the outcome of each one.
+
+**What is the difference between&#x20;**`Promise.race()`**&#x20;and&#x20;**`Promise.any()`**?**
+
+`race()` returns the first settled result. `any()` returns the first fulfilled result.
+
+**What does&#x20;**`AbortController`**&#x20;do?**
+
+It allows you to cancel supported asynchronous operations, including fetch requests.
+
+**How do you safely access an HTML input in TypeScript?**
+
+Use `instanceof HTMLInputElement` to narrow the element's type before accessing its `value`.
+
+## **Coding Questions with Solutions**
+
+### **Fetch an employee by ID**
+
+```
+interface Employee {
+    id: number;
+    name: string;
+}
+
+async function getEmployee(id: number): Promise<Employee> {
+    const response = await fetch(`/api/employees/${id}`);
+
+    if (!response.ok) {
+        throw new Error("Employee not found");
+    }
+
+    return response.json();
+}
+```
+
+The function accepts a numeric ID and returns a promise containing an employee.
+
+### **Fetch multiple employees and filter by salary**
+
+```
+interface Employee {
+    id: number;
+    name: string;
+    salary: number;
+}
+
+async function getHighSalaryEmployees(): Promise<Employee[]> {
+    const response = await fetch("/api/employees");
+
+    if (!response.ok) {
+        throw new Error("Unable to fetch employees");
+    }
+
+    const employees: Employee[] = await response.json();
+
+    return employees.filter(employee => employee.salary > 50000);
+}
+```
+
+The result contains employees whose salary exceeds 50,000.
+
+### **Run two API calls together**
+
+```
+async function loadEmployeeData(): Promise<void> {
+    const [employees, departments] = await Promise.all([
+        fetch("/api/employees"),
+        fetch("/api/departments")
+    ]);
+
+    if (!employees.ok || !departments.ok) {
+        throw new Error("Unable to load application data");
+    }
+
+    const employeeData = await employees.json();
+    const departmentData = await departments.json();
+
+    console.log(employeeData);
+    console.log(departmentData);
+}
+```
+
+Both requests run concurrently. The code waits for both responses before processing them.
+
+## **Important points to remember**
+
+- Use `Promise<T>` to describe asynchronous results.
+- Use `async/await` to work with promises.
+- Check `response.ok` after fetch requests.
+- Use `try...catch` for errors.
+- Use `unknown` when handling untrusted values.
+- API type annotations do not validate runtime data.
+- Use type guards or validation libraries for external data.
+- Use `AbortController` to cancel supported requests.
+- Use `instanceof` to narrow DOM element types.
+
+## **TypeScript with Vue 3**
+
+Now let's connect TypeScript fundamentals with Vue 3.
+
+We'll use an Employee Management System as our practical example.
+
+You will learn how TypeScript works with:
+
+- Vue components.
+- Props.
+- Events and emits.
+- `ref()`.
+- `computed()`.
+- Functions and event handlers.
+- API calls.
+- Component communication.
+
+First, understand one important point.
+
+Vue 3 supports TypeScript directly through its Composition API and `<script setup lang="ts">`.
+
+### **Using TypeScript in a Vue component**
+
+A normal Vue component:
+
+```
+<script setup>
+import { ref } from "vue";
+
+const employeeName = ref("Ravi");
+</script>
+
+<template>
+    <h2>{{ employeeName }}</h2>
+</template>
+```
+
+The TypeScript version:
+
+```
+<script setup lang="ts">
+import { ref } from "vue";
+
+const employeeName = ref<string>("Ravi");
+</script>
+
+<template>
+    <h2>{{ employeeName }}</h2>
+</template>
+```
+
+Notice:
+
+```
+<script setup lang="ts">
+```
+
+The `lang="ts"` attribute tells Vue tooling to process the script as TypeScript.
+
+You can now use TypeScript annotations inside the component.
+
+## **TypeScript with Vue&#x20;**`ref()`
+
+You already learned that `ref()` creates reactive state in Vue.
+
+Let's understand how TypeScript works with it.
+
+### **Ref with a string**
+
+```
+import { ref } from "vue";
+
+const employeeName = ref<string>("Ravi");
+```
+
+Here:
+
+- `ref()` creates a reactive reference.
+- `<string>` specifies the type.
+- The initial value is `"Ravi"`.
+
+This is valid:
+
+```
+employeeName.value = "Ananya";
+```
+
+This produces a TypeScript error:
+
+```
+employeeName.value = 100;
+```
+
+Because the ref expects a string.
+
+### **Ref with a number**
+
+```
+const employeeSalary = ref<number>(50000);
+
+employeeSalary.value = 60000;
+```
+
+### **Ref with a boolean**
+
+```
+const isActive = ref<boolean>(true);
+
+isActive.value = false;
+```
+
+### **Type inference with ref**
+
+You don't always need to specify the type.
+
+```
+const employeeName = ref("Ravi");
+
+const employeeSalary = ref(50000);
+
+const isActive = ref(true);
+```
+
+Vue and TypeScript infer the types from the initial values.
+
+Use explicit types when inference isn't sufficient.
+
+## **Ref with Objects**
+
+Consider an employee object.
+
+```
+interface Employee {
+    id: number;
+    name: string;
+    salary: number;
+}
+```
+
+Create a reactive employee:
+
+```
+const employee = ref<Employee>({
+    id: 101,
+    name: "Ravi",
+    salary: 50000
+});
+```
+
+Access the properties:
+
+```
+console.log(employee.value.name);
+
+console.log(employee.value.salary);
+```
+
+Update a property:
+
+```
+employee.value.salary = 60000;
+```
+
+Replace the entire object:
+
+```
+employee.value = {
+    id: 102,
+    name: "Ananya",
+    salary: 65000
+};
+```
+
+TypeScript checks the object structure.
+
+For example, this produces an error:
+
+```
+// employee.value = {
+//     id: "102",
+//     name: "Ananya",
+//     salary: 65000
+// };
+```
+
+The `id` must be a number.
+
+### **Ref with an empty value**
+
+Suppose employee data hasn't loaded yet.
+
+You can represent this using a union type.
+
+```
+const employee = ref<Employee | null>(null);
+```
+
+This means the ref holds either an `Employee` or `null`.
+
+After fetching the employee:
+
+```
+employee.value = {
+    id: 101,
+    name: "Ravi",
+    salary: 50000
+};
+```
+
+Before accessing the employee:
+
+```
+if (employee.value !== null) {
+    console.log(employee.value.name);
+}
+```
+
+TypeScript understands that the value is an employee inside the `if` block.
+
+## **TypeScript with&#x20;**`reactive()`
+
+Vue also provides `reactive()`.
+
+It creates a reactive object.
+
+```
+import { reactive } from "vue";
+
+interface Employee {
+    id: number;
+    name: string;
+    salary: number;
+}
+
+const employee = reactive<Employee>({
+    id: 101,
+    name: "Ravi",
+    salary: 50000
+});
+```
+
+Access properties directly:
+
+```
+console.log(employee.name);
+
+console.log(employee.salary);
+```
+
+Update:
+
+```
+employee.salary = 60000;
+```
+
+Notice the difference:
+
+| `ref()`                                 | `reactive()`                                       |
+| --------------------------------------- | -------------------------------------------------- |
+| Access through `.value` in script       | Access properties directly                         |
+| Works with primitive values and objects | Designed for objects and collections               |
+| Can replace the entire referenced value | Replacing the entire reactive object requires care |
+
+In Vue templates, refs are automatically unwrapped in common template expressions.
+
+For example:
+
+```
+<template>
+    <h2>{{ employeeName }}</h2>
+</template>
+```
+
+You don't write `employeeName.value` in the template.
+
+## **TypeScript with&#x20;**`computed()`
+
+A computed property derives a value from reactive state.
+
+Suppose you have an employee salary and want to calculate the annual salary.
+
+```
+<script setup lang="ts">
+import { ref, computed } from "vue";
+
+const monthlySalary = ref<number>(50000);
+
+const annualSalary = computed<number>(() => {
+    return monthlySalary.value * 12;
+});
+</script>
+
+<template>
+    <p>Monthly: {{ monthlySalary }}</p>
+    <p>Annual: {{ annualSalary }}</p>
+</template>
+```
+
+Output:
+
+```
+Monthly: 50000
+Annual: 600000
+```
+
+Understand:
+
+```
+computed<number>(() => {
+    return monthlySalary.value * 12;
+});
+```
+
+- `computed()` creates a computed ref.
+- `<number>` specifies the computed result type.
+- The callback calculates the annual salary.
+- Vue recalculates the result when the monthly salary changes.
+
+Type inference also works:
+
+```
+const annualSalary = computed(() => {
+    return monthlySalary.value * 12;
+});
+```
+
+TypeScript infers the result as a number.
+
+### **Computed with an array**
+
+Suppose you have a list of employees.
+
+```
+interface Employee {
+    id: number;
+    name: string;
+    salary: number;
+}
+
+const employees = ref<Employee[]>([
+    { id: 101, name: "Ravi", salary: 50000 },
+    { id: 102, name: "Ananya", salary: 65000 },
+    { id: 103, name: "Kiran", salary: 45000 }
+]);
+
+const highSalaryEmployees = computed(() => {
+    return employees.value.filter(employee => employee.salary > 50000);
+});
+```
+
+The computed property returns employees earning more than 50,000.
+
+## **TypeScript with Props**
+
+Props allow a parent component to pass data to a child component.
+
+Let's create two components.
+
+```
+src/
+├── components/
+│   └── EmployeeCard.vue
+└── App.vue
+```
+
+### **EmployeeCard.vue**
+
+```
+<script setup lang="ts">
+interface Employee {
+    id: number;
+    name: string;
+    salary: number;
+}
+
+defineProps<{
+    employee: Employee;
+}>();
+</script>
+
+<template>
+    <div>
+        <h3>{{ employee.name }}</h3>
+        <p>ID: {{ employee.id }}</p>
+        <p>Salary: {{ employee.salary }}</p>
+    </div>
+</template>
+```
+
+Understand:
+
+```
+defineProps<{
+    employee: Employee;
+}>();
+```
+
+- `defineProps` declares component props.
+- The generic object describes the props structure.
+- `employee` is required.
+- Its value must follow the `Employee` interface.
+
+### **App.vue**
+
+```
+<script setup lang="ts">
+import EmployeeCard from "./components/EmployeeCard.vue";
+
+interface Employee {
+    id: number;
+    name: string;
+    salary: number;
+}
+
+const employee: Employee = {
+    id: 101,
+    name: "Ravi",
+    salary: 50000
+};
+</script>
+
+<template>
+    <EmployeeCard :employee="employee" />
+</template>
+```
+
+The parent passes the employee object to the child.
+
+The child receives it through its `employee` prop.
+
+### **Optional props**
+
+Suppose the employee's department is optional.
+
+```
+interface Employee {
+    id: number;
+    name: string;
+    salary: number;
+    department?: string;
+}
+```
+
+You can also make a component prop optional:
+
+```
+defineProps<{
+    employee: Employee;
+    showSalary?: boolean;
+}>();
+```
+
+Now `showSalary` is optional.
+
+### **Default prop values**
+
+Use `withDefaults()` when you want a default value.
+
+```
+interface Props {
+    employee: Employee;
+    showSalary?: boolean;
+}
+
+const props = withDefaults(defineProps<Props>(), {
+    showSalary: true
+});
+```
+
+Now `showSalary` defaults to `true` if the parent doesn't provide it.
+
+You can use it in the template:
+
+```
+<template>
+    <h3>{{ props.employee.name }}</h3>
+
+    <p v-if="props.showSalary">
+        {{ props.employee.salary }}
+    </p>
+</template>
+```
+
+## **TypeScript with Emits**
+
+Props send data from parent to child.
+
+Emits allow a child component to send events to its parent.
+
+Suppose the employee card has a Delete button.
+
+### **EmployeeCard.vue**
+
+```
+<script setup lang="ts">
+interface Employee {
+    id: number;
+    name: string;
+    salary: number;
+}
+
+defineProps<{
+    employee: Employee;
+}>();
+
+const emit = defineEmits<{
+    deleteEmployee: [id: number];
+}>();
+
+function handleDelete(): void {
+    emit("deleteEmployee", 101);
+}
+</script>
+
+<template>
+    <div>
+        <h3>{{ employee.name }}</h3>
+
+        <button @click="handleDelete">
+            Delete
+        </button>
+    </div>
+</template>
+```
+
+Understand:
+
+```
+const emit = defineEmits<{
+    deleteEmployee: [id: number];
+}>();
+```
+
+This declares an event named `deleteEmployee`.
+
+The event accepts a numeric ID.
+
+When the child executes:
+
+```
+emit("deleteEmployee", 101);
+```
+
+It sends the event and ID to the parent.
+
+### **Receiving the event in App.vue**
+
+```
+<script setup lang="ts">
+import EmployeeCard from "./components/EmployeeCard.vue";
+
+function handleDelete(id: number): void {
+    console.log("Delete employee:", id);
+}
+</script>
+
+<template>
+    <EmployeeCard
+        :employee="employee"
+        @deleteEmployee="handleDelete"
+    />
+</template>
+```
+
+The parent receives the emitted ID.
+
+This is a common Vue component communication pattern.
+
+## **TypeScript with Event Handlers**
+
+Vue event handlers also benefit from TypeScript.
+
+Suppose you have an input field.
+
+```
+<script setup lang="ts">
+import { ref } from "vue";
+
+const employeeName = ref<string>("");
+
+function updateName(event: Event): void {
+    const target = event.target;
+
+    if (target instanceof HTMLInputElement) {
+        employeeName.value = target.value;
+    }
+}
+</script>
+
+<template>
+    <input
+        type="text"
+        @input="updateName"
+    />
+
+    <p>{{ employeeName }}</p>
+</template>
+```
+
+Why use `Event`?
+
+The input event is represented by the browser's `Event` type.
+
+Why check `instanceof HTMLInputElement`?
+
+Because `event.target` is not guaranteed to be an input element.
+
+The check narrows its type.
+
+Now TypeScript knows that `target.value` is valid.
+
+### **Using v-model**
+
+You don't always need a manual event handler.
+
+Vue provides `v-model`.
+
+```
+<script setup lang="ts">
+import { ref } from "vue";
+
+const employeeName = ref<string>("");
+</script>
+
+<template>
+    <input v-model="employeeName" />
+
+    <p>{{ employeeName }}</p>
+</template>
+```
+
+Vue handles the input synchronization.
+
+## **TypeScript with API Calls in Vue**
+
+Let's fetch employees from an API.
+
+```
+<script setup lang="ts">
+import { ref, onMounted } from "vue";
+
+interface Employee {
+    id: number;
+    name: string;
+    salary: number;
+}
+
+const employees = ref<Employee[]>([]);
+const isLoading = ref<boolean>(false);
+const errorMessage = ref<string>("");
+
+async function fetchEmployees(): Promise<void> {
+    isLoading.value = true;
+    errorMessage.value = "";
+
+    try {
+        const response = await fetch("/api/employees");
+
+        if (!response.ok) {
+            throw new Error("Failed to fetch employees");
+        }
+
+        const data: Employee[] = await response.json();
+
+        employees.value = data;
+    } catch (error: unknown) {
+        if (error instanceof Error) {
+            errorMessage.value = error.message;
+        } else {
+            errorMessage.value = "Unexpected error";
+        }
+    } finally {
+        isLoading.value = false;
+    }
+}
+
+onMounted(() => {
+    fetchEmployees();
+});
+</script>
+
+<template>
+    <h2>Employees</h2>
+
+    <p v-if="isLoading">Loading employees...</p>
+
+    <p v-else-if="errorMessage">
+        {{ errorMessage }}
+    </p>
+
+    <ul v-else>
+        <li
+            v-for="employee in employees"
+            :key="employee.id"
+        >
+            {{ employee.name }} - {{ employee.salary }}
+        </li>
+    </ul>
+</template>
+```
+
+Let's understand the important parts.
+
+`ref<Employee[]>([])`
+
+Creates a reactive array of employees.
+
+`ref<boolean>(false)`
+
+Tracks whether the API request is loading.
+
+`ref<string>("")`
+
+Stores an error message.
+
+`async function fetchEmployees(): Promise<void>`
+
+Defines an asynchronous function that doesn't return a useful value.
+
+`onMounted()`
+
+Runs the callback after the component is mounted.
+
+`finally`
+
+Runs whether the request succeeds or fails.
+
+The template displays the appropriate state.
+
+One important reminder: `const data: Employee[]` describes the expected API response. It does not validate the actual response. Production applications should validate untrusted API data when necessary.
+
+## **TypeScript with Vue Lifecycle Hooks**
+
+Vue lifecycle hooks also work with TypeScript.
+
+Common hooks include:
+
+| Hook                | When it runs                             |
+| ------------------- | ---------------------------------------- |
+| `onBeforeMount()`   | Before the component mounts              |
+| `onMounted()`       | After the component mounts               |
+| `onBeforeUpdate()`  | Before a reactive update changes the DOM |
+| `onUpdated()`       | After the component updates              |
+| `onBeforeUnmount()` | Before the component is removed          |
+| `onUnmounted()`     | After the component is removed           |
+
+Example:
+
+```
+import { onMounted, onUnmounted } from "vue";
+
+onMounted(() => {
+    console.log("Component mounted");
+});
+
+onUnmounted(() => {
+    console.log("Component removed");
+});
+```
+
+TypeScript already understands the lifecycle hook types through Vue's declarations.
+
+You don't need to manually annotate every callback.
+
+## **TypeScript with Template Refs**
+
+Sometimes you need direct access to an HTML element.
+
+For example, you want to focus an input automatically.
+
+```
+<script setup lang="ts">
+import { ref, onMounted } from "vue";
+
+const employeeInput = ref<HTMLInputElement | null>(null);
+
+onMounted(() => {
+    employeeInput.value?.focus();
+});
+</script>
+
+<template>
+    <input
+        ref="employeeInput"
+        placeholder="Enter employee name"
+    />
+</template>
+```
+
+Understand:
+
+```
+ref<HTMLInputElement | null>(null)
+```
+
+The reference initially contains `null`.
+
+After Vue connects it to the input element, it contains an `HTMLInputElement`.
+
+The optional chaining operator `?.` prevents an error if the value is still `null`.
+
+## **TypeScript with Provide and Inject**
+
+Vue supports communication between distant components using `provide()` and `inject()`.
+
+Consider a theme value shared across components.
+
+### **Parent component**
+
+```
+<script setup lang="ts">
+import { provide, ref } from "vue";
+
+const theme = ref<string>("dark");
+
+provide("theme", theme);
+</script>
+```
+
+### **Child component**
+
+```
+<script setup lang="ts">
+import { inject, type Ref } from "vue";
+
+const theme = inject<Ref<string>>("theme");
+</script>
+
+<template>
+    <p>Theme: {{ theme?.value }}</p>
+</template>
+```
+
+Here:
+
+- `provide()` makes a value available to descendants.
+- `inject()` retrieves it.
+- `Ref<string>` describes the injected reactive reference.
+
+For larger applications, you should use typed injection keys to avoid mistakes caused by string-based keys.
+
+Example:
+
+```
+// injectionKeys.ts
+
+import type { InjectionKey, Ref } from "vue";
+
+export const themeKey: InjectionKey<Ref<string>> = Symbol("theme");
+```
+
+Parent:
+
+```
+provide(themeKey, theme);
+```
+
+Child:
+
+```
+const theme = inject(themeKey);
+```
+
+TypeScript now knows the expected injected value type.
+
+## **TypeScript with Vue Composables**
+
+A composable is a reusable function that uses Vue's Composition API.
+
+For example, you might want a reusable function to manage employee search.
+
+Create `useEmployeeSearch.ts`:
+
+```
+import { computed, ref } from "vue";
+
+interface Employee {
+    id: number;
+    name: string;
+    salary: number;
+}
+
+export function useEmployeeSearch(employees: Employee[]) {
+    const searchText = ref<string>("");
+
+    const filteredEmployees = computed(() => {
+        return employees.filter(employee =>
+            employee.name
+                .toLowerCase()
+                .includes(searchText.value.toLowerCase())
+        );
+    });
+
+    return {
+        searchText,
+        filteredEmployees
+    };
+}
+```
+
+Use it inside a component:
+
+```
+<script setup lang="ts">
+import { useEmployeeSearch } from "./useEmployeeSearch";
+
+const employees = [
+    { id: 101, name: "Ravi", salary: 50000 },
+    { id: 102, name: "Ananya", salary: 60000 },
+    { id: 103, name: "Kiran", salary: 45000 }
+];
+
+const {
+    searchText,
+    filteredEmployees
+} = useEmployeeSearch(employees);
+</script>
+
+<template>
+    <input
+        v-model="searchText"
+        placeholder="Search employees"
+    />
+
+    <ul>
+        <li
+            v-for="employee in filteredEmployees"
+            :key="employee.id"
+        >
+            {{ employee.name }}
+        </li>
+    </ul>
+</template>
+```
+
+This separates reusable logic from the component's template.
+
+One improvement for a real application is to accept a reactive array, such as `Ref<Employee[]>`, or a getter. That way, the composable also responds when the employee list changes.
+
+## **Practical Employee Management Component**
+
+Let's combine props, emits, refs, computed and TypeScript.
+
+Create `EmployeeList.vue`:
+
+```
+<script setup lang="ts">
+import { ref, computed } from "vue";
+
+interface Employee {
+    id: number;
+    name: string;
+    salary: number;
+}
+
+const employees = ref<Employee[]>([
+    { id: 101, name: "Ravi", salary: 50000 },
+    { id: 102, name: "Ananya", salary: 65000 },
+    { id: 103, name: "Kiran", salary: 45000 }
+]);
+
+const searchText = ref<string>("");
+
+const filteredEmployees = computed(() => {
+    return employees.value.filter(employee =>
+        employee.name
+            .toLowerCase()
+            .includes(searchText.value.toLowerCase())
+    );
+});
+
+const emit = defineEmits<{
+    employeeDeleted: [id: number];
+}>();
+
+function deleteEmployee(id: number): void {
+    employees.value = employees.value.filter(
+        employee => employee.id !== id
+    );
+
+    emit("employeeDeleted", id);
+}
+</script>
+
+<template>
+    <div>
+        <h2>Employee Management</h2>
+
+        <input
+            v-model="searchText"
+            placeholder="Search employees"
+        />
+
+        <p v-if="filteredEmployees.length === 0">
+            No employees found
+        </p>
+
+        <div
+            v-for="employee in filteredEmployees"
+            :key="employee.id"
+        >
+            <h3>{{ employee.name }}</h3>
+
+            <p>Salary: {{ employee.salary }}</p>
+
+            <button @click="deleteEmployee(employee.id)">
+                Delete
+            </button>
+        </div>
+    </div>
+</template>
+```
+
+Use it in `App.vue`:
+
+```
+<script setup lang="ts">
+import EmployeeList from "./components/EmployeeList.vue";
+
+function handleEmployeeDeleted(id: number): void {
+    console.log("Deleted employee:", id);
+}
+</script>
+
+<template>
+    <EmployeeList
+        @employeeDeleted="handleEmployeeDeleted"
+    />
+</template>
+```
+
+This example combines several concepts you've learned.
+
+| Concept                 | Where it appears          |
+| ----------------------- | ------------------------- |
+| Interface               | `Employee`                |
+| Ref                     | `employees`, `searchText` |
+| Computed                | `filteredEmployees`       |
+| Array methods           | `filter()`                |
+| Event handler           | `deleteEmployee()`        |
+| Emits                   | `employeeDeleted`         |
+| Type annotation         | `id: number`              |
+| Component communication | Parent and child          |
+
+## **Interview Questions with Answers**
+
+What does `<script setup lang="ts">` do?
+
+It enables TypeScript inside Vue's script setup syntax.
+
+How do you define a typed ref?
+
+```
+const count = ref<number>(0);
+```
+
+How do you define a ref that initially contains null?
+
+```
+const employee = ref<Employee | null>(null);
+```
+
+How do you type component props?
+
+```
+defineProps<{
+    employee: Employee;
+}>();
+```
+
+How do you type emitted events?
+
+```
+const emit = defineEmits<{
+    employeeDeleted: [id: number];
+}>();
+```
+
+What is a composable?
+
+A reusable function that encapsulates stateful Vue Composition API logic.
+
+How do you type a template ref?
+
+```
+const input = ref<HTMLInputElement | null>(null);
+```
+
+Does TypeScript validate API response data?
+
+No. You need runtime validation for untrusted external data.
+
+What is the difference between `ref()` and `reactive()`?
+
+`ref()` creates a reactive reference accessed through `.value` in script. `reactive()` creates a reactive object accessed through its properties.
+
+How do you type a Vue computed property?
+
+```
+const total = computed<number>(() => {
+    return 100 + 200;
+});
+```
+
+## **Coding Questions with Solutions**
+
+### **Create a typed counter**
+
+```
+<script setup lang="ts">
+import { ref } from "vue";
+
+const count = ref<number>(0);
+
+function increment(): void {
+    count.value++;
+}
+
+function decrement(): void {
+    count.value--;
+}
+</script>
+
+<template>
+    <h2>{{ count }}</h2>
+
+    <button @click="increment">+</button>
+    <button @click="decrement">-</button>
+</template>
+```
+
+### **Filter employees by department**
+
+```
+interface Employee {
+    id: number;
+    name: string;
+    department: string;
+}
+
+const employees = ref<Employee[]>([
+    { id: 101, name: "Ravi", department: "Engineering" },
+    { id: 102, name: "Ananya", department: "HR" },
+    { id: 103, name: "Kiran", department: "Engineering" }
+]);
+
+const engineeringEmployees = computed(() => {
+    return employees.value.filter(
+        employee => employee.department === "Engineering"
+    );
+});
+```
+
+Result:
+
+```
+Ravi
+Kiran
+```
+
+### **Create an employee using a typed function**
+
+```
+interface Employee {
+    id: number;
+    name: string;
+    salary: number;
+}
+
+const employees = ref<Employee[]>([]);
+
+function addEmployee(
+    id: number,
+    name: string,
+    salary: number
+): void {
+    employees.value.push({
+        id,
+        name,
+        salary
+    });
+}
+
+addEmployee(101, "Ravi", 50000);
+```
+
+The function accepts only the specified types and adds a valid employee object.
+
+## **Important points to remember**
+
+- Use `<script setup lang="ts">` for TypeScript in Vue components.
+- Use interfaces to define data structures.
+- Use `ref<Type>()` to type reactive references.
+- Use `computed()` for derived reactive values.
+- Use `defineProps` to type component props.
+- Use `defineEmits` to type component events.
+- Use `instanceof` to narrow DOM event targets.
+- Use `Ref<T>` when describing Vue refs in TypeScript.
+- Use composables to reuse logic.
+- Type annotations do not validate API responses at runtime.
+
+# **Advanced TypeScript: Understanding the Type System**
+
+We'll build on the TypeScript basics you've studied. This lesson focuses on how TypeScript understands and works with types.
+
+We'll start with simple examples, then apply each concept to an Employee Management System.
+
+## `typeof`**: JavaScript value vs TypeScript type**
+
+You've seen `typeof` in JavaScript. It checks the type of a value while the program runs.
+
+```
+const employeeName = "Ravi";
+
+console.log(typeof employeeName);
+```
+
+Output:
+
+```
+string
+```
+
+TypeScript also lets you use `typeof` in a type position. There, it means: "Get the type of this existing variable."
+
+```
+const employeeName = "Ravi";
+
+type Name = typeof employeeName;
+
+let anotherName: Name = "Priya";
+```
+
+Here:
+
+- `employeeName` is a variable containing a value.
+- `typeof employeeName` gets its TypeScript type.
+- `Name` becomes a type alias for that type.
+- `anotherName` must follow the `Name` type.
+
+This is useful when you want to create a type from an existing value instead of writing the type again.
+
+Another example:
+
+```
+const employee = {
+  id: 101,
+  name: "Ravi",
+  department: "IT"
+};
+
+type Employee = typeof employee;
+
+const newEmployee: Employee = {
+  id: 102,
+  name: "Priya",
+  department: "HR"
+};
+```
+
+TypeScript infers the structure of `employee`. `typeof employee` reuses that structure as a type.
+
+## `keyof`**: Getting the property names of a type**
+
+Suppose you have this type:
+
+```
+type Employee = {
+  id: number;
+  name: string;
+  department: string;
+};
+```
+
+The employee has three property names:
+
+- `id`
+- `name`
+- `department`
+
+`keyof` creates a type containing those property names.
+
+```
+type EmployeeKeys = keyof Employee;
+```
+
+This is equivalent to:
+
+```
+type EmployeeKeys = "id" | "name" | "department";
+```
+
+Now look at how you use it:
+
+```
+let key: EmployeeKeys;
+
+key = "id";
+key = "name";
+key = "department";
+
+// Error
+key = "salary";
+```
+
+Why is `"salary"` an error?
+
+Because `salary` is not a property of `Employee`.
+
+### **Practical example**
+
+Imagine you want a function that accepts an employee and one of its valid property names.
+
+```
+type Employee = {
+  id: number;
+  name: string;
+  department: string;
+};
+
+function getEmployeeValue(
+  employee: Employee,
+  key: keyof Employee
+) {
+  return employee[key];
+}
+
+const person: Employee = {
+  id: 101,
+  name: "Ravi",
+  department: "IT"
+};
+
+console.log(getEmployeeValue(person, "name"));
+console.log(getEmployeeValue(person, "department"));
+```
+
+Output:
+
+```
+Ravi
+IT
+```
+
+This line is important:
+
+```
+key: keyof Employee
+```
+
+It prevents someone from requesting a property that does not exist.
+
+For example:
+
+```
+getEmployeeValue(person, "salary");
+```
+
+TypeScript reports an error because `"salary"` is not a valid key.
+
+## **Indexed access types: Getting the type of a property**
+
+You learned that `keyof` gets property names.
+
+Indexed access types let you get the type of a particular property.
+
+Consider:
+
+```
+type Employee = {
+  id: number;
+  name: string;
+  department: string;
+};
+```
+
+To get the type of `name`:
+
+```
+type EmployeeName = Employee["name"];
+```
+
+Now `EmployeeName` is equivalent to:
+
+```
+type EmployeeName = string;
+```
+
+Similarly:
+
+```
+type EmployeeId = Employee["id"];
+```
+
+`EmployeeId` becomes `number`.
+
+You can also get the types of multiple properties:
+
+```
+type EmployeeDetails = Employee["name" | "department"];
+```
+
+This becomes:
+
+```
+type EmployeeDetails = string;
+```
+
+Both properties have the same type.
+
+### **Combining&#x20;**`keyof`**&#x20;with indexed access**
+
+This is where the concepts become useful together.
+
+```
+type Employee = {
+  id: number;
+  name: string;
+  isActive: boolean;
+};
+
+type EmployeeValue = Employee[keyof Employee];
+```
+
+Let's understand this:
+
+```
+keyof Employee
+```
+
+Produces:
+
+```
+"id" | "name" | "isActive"
+```
+
+Then:
+
+```
+Employee[keyof Employee]
+```
+
+Gets the types of all those properties.
+
+The result is:
+
+```
+number | string | boolean
+```
+
+This is called an indexed access type.
+
+### **Practical generic function**
+
+You can combine `keyof` and indexed access to create a reusable function.
+
+```
+function getProperty<T, K extends keyof T>(
+  object: T,
+  key: K
+): T[K] {
+  return object[key];
+}
+
+const employee = {
+  id: 101,
+  name: "Ravi",
+  isActive: true
+};
+
+const name = getProperty(employee, "name");
+const id = getProperty(employee, "id");
+const status = getProperty(employee, "isActive");
+```
+
+TypeScript infers:
+
+| Variable | Inferred type |
+| -------- | ------------- |
+| `name`   | `string`      |
+| `id`     | `number`      |
+| `status` | `boolean`     |
+
+Understand the function's parts:
+
+- `T` represents the object type.
+- `K` represents the property name.
+- `K extends keyof T` restricts `K` to valid property names.
+- `T[K]` represents the type of the selected property.
+
+This pattern is common in reusable TypeScript utilities.
+
+## `as const`**: Preserving exact values**
+
+Consider this JavaScript-style object:
+
+```
+const employee = {
+  name: "Ravi",
+  department: "IT"
+};
+```
+
+TypeScript generally infers its property types as:
+
+```
+{
+  name: string;
+  department: string;
+}
+```
+
+It knows both values are strings. It does not preserve `"Ravi"` and `"IT"` as the property types.
+
+Now consider:
+
+```
+const employee = {
+  name: "Ravi",
+  department: "IT"
+} as const;
+```
+
+TypeScript preserves the exact values:
+
+```
+{
+  readonly name: "Ravi";
+  readonly department: "IT";
+}
+```
+
+This has two effects:
+
+- Property types become exact literal types.
+- Properties become readonly.
+
+For example:
+
+```
+employee.name = "Priya";
+```
+
+TypeScript reports an error because the property is readonly.
+
+### **Practical example: Employee status**
+
+Suppose your application supports three employee statuses:
+
+```
+const employeeStatuses = [
+  "Active",
+  "Inactive",
+  "On Leave"
+] as const;
+```
+
+You can create a type from the array:
+
+```
+type EmployeeStatus =
+  typeof employeeStatuses[number];
+```
+
+The resulting type is:
+
+```
+type EmployeeStatus =
+  "Active" | "Inactive" | "On Leave";
+```
+
+Why does `[number]` work?
+
+- `typeof employeeStatuses` gets the array's type.
+- `[number]` accesses the type of an array element.
+- The result is the union of its possible element values.
+
+Now:
+
+```
+let status: EmployeeStatus;
+
+status = "Active";
+status = "On Leave";
+
+// Error
+status = "Terminated";
+```
+
+This is useful for dropdown options, application statuses, roles and fixed configuration values.
+
+## `satisfies`**: Checking a type without losing useful inference**
+
+This is a more advanced TypeScript feature.
+
+Suppose you define an employee:
+
+```
+type Employee = {
+  id: number;
+  name: string;
+  department: string;
+};
+```
+
+You create an object:
+
+```
+const employee: Employee = {
+  id: 101,
+  name: "Ravi",
+  department: "IT"
+};
+```
+
+This is a type annotation.
+
+It tells TypeScript that `employee` should follow the `Employee` type.
+
+Now consider `satisfies`:
+
+```
+const employee = {
+  id: 101,
+  name: "Ravi",
+  department: "IT"
+} satisfies Employee;
+```
+
+This checks whether the object matches `Employee`, while retaining the type inferred from the actual object.
+
+The key difference:
+
+| Type annotation                               | `satisfies`                                                |
+| --------------------------------------------- | ---------------------------------------------------------- |
+| Checks the value against a type               | Checks the value against a type                            |
+| Gives the variable the declared type          | Retains the inferred type                                  |
+| Useful when you want a specific declared type | Useful when you want validation while preserving inference |
+
+### **Practical example**
+
+```
+type EmployeeRole = "Admin" | "Manager" | "Developer";
+
+type EmployeeConfig = {
+  role: EmployeeRole;
+  canEdit: boolean;
+};
+
+const adminConfig = {
+  role: "Admin",
+  canEdit: true
+} satisfies EmployeeConfig;
+```
+
+TypeScript checks that:
+
+- `role` is an allowed employee role.
+- `canEdit` is a boolean.
+- No unexpected property is present in this directly checked object literal.
+
+If you write:
+
+```
+const adminConfig = {
+  role: "SuperAdmin",
+  canEdit: true
+} satisfies EmployeeConfig;
+```
+
+TypeScript reports an error because `"SuperAdmin"` is not an allowed role.
+
+Remember:
+
+- `as` tells TypeScript to treat a value as a particular type.
+- `satisfies` checks whether a value meets a type requirement.
+- Neither performs runtime validation of external data.
+
+## **Interview questions with answers**
+
+**What does&#x20;**`keyof`**&#x20;do?**
+
+It creates a union of the property names of a type.
+
+```
+type User = {
+  id: number;
+  name: string;
+};
+
+type UserKeys = keyof User;
+// "id" | "name"
+```
+
+**What is an indexed access type?**
+
+It retrieves the type of a property using its key.
+
+```
+type UserName = User["name"];
+// string
+```
+
+**What is the purpose of&#x20;**`as const`**?**
+
+It preserves exact literal values and makes object properties or array elements readonly.
+
+**What is the difference between&#x20;**`as`**&#x20;and&#x20;**`satisfies`**?**
+
+`as` is a type assertion. It tells TypeScript to treat a value as a specified type. `satisfies` checks compatibility while preserving the inferred type.
+
+**Can TypeScript's&#x20;**`as const`**&#x20;prevent changes at runtime?**
+
+No. It provides compile-time restrictions. It does not freeze the object at runtime.
+
+## **Coding problems with solutions**
+
+### **Create a type from an object**
+
+```
+const employee = {
+  id: 101,
+  name: "Ravi",
+  department: "IT"
+};
+
+type Employee = typeof employee;
+```
+
+`Employee` now represents the structure inferred from the object.
+
+### **Create a type containing only valid employee property names**
+
+```
+type EmployeeKeys = keyof Employee;
+```
+
+The result contains:
+
+```
+"id" | "name" | "department"
+```
+
+### **Create a reusable property getter**
+
+```
+function getValue<T, K extends keyof T>(
+  obj: T,
+  key: K
+): T[K] {
+  return obj[key];
+}
+
+const employee = {
+  id: 101,
+  name: "Ravi",
+  salary: 50000
+};
+
+const salary = getValue(employee, "salary");
+
+console.log(salary);
+```
+
+Output:
+
+```
+50000
+```
+
+The inferred type of `salary` is `number`.
+
+## **What you should understand from this lesson**
+
+- `typeof` in a type position retrieves an existing variable's type.
+- `keyof` retrieves the property names of a type.
+- `T[K]` retrieves the type of a property.
+- `as const` preserves exact literal values.
+- `satisfies` checks type compatibility while retaining useful inference.
+
+# **Advanced TypeScript: Mapped Types**
+
+A mapped type lets you create a new type by transforming the properties of an existing type.
+
+Instead of writing every property again, TypeScript loops through the keys of an existing type and creates a new structure.
+
+Let's build this from the basics.
+
+## **Why do we need mapped types?**
+
+Suppose you have an employee type:
+
+```
+type Employee = {
+  id: number;
+  name: string;
+  department: string;
+};
+```
+
+Now imagine you need another type where every employee property is optional.
+
+You might write:
+
+```
+type OptionalEmployee = {
+  id?: number;
+  name?: string;
+  department?: string;
+};
+```
+
+This works.
+
+But what happens if `Employee` has 20 properties?
+
+You would need to write all 20 properties again.
+
+Mapped types solve this problem.
+
+## **Basic mapped type syntax**
+
+```
+type NewType = {
+  [Key in ExistingKeys]: SomeType;
+};
+```
+
+Understand each part:
+
+- `Key` is a temporary type variable.
+- `in` tells TypeScript to iterate through a union of keys.
+- `ExistingKeys` supplies those keys.
+- `SomeType` defines the type of each resulting property.
+
+Let's use it.
+
+```
+type Employee = {
+  id: number;
+  name: string;
+  department: string;
+};
+
+type EmployeeCopy = {
+  [Key in keyof Employee]: Employee[Key];
+};
+```
+
+TypeScript produces:
+
+```
+type EmployeeCopy = {
+  id: number;
+  name: string;
+  department: string;
+};
+```
+
+What happened?
+
+`keyof Employee` produces:
+
+```
+"id" | "name" | "department"
+```
+
+TypeScript processes each key:
+
+| Key          | `Employee[Key]` |
+| ------------ | --------------- |
+| `id`         | `number`        |
+| `name`       | `string`        |
+| `department` | `string`        |
+
+The result is a new type with the same properties and types.
+
+## **Making every property optional**
+
+Now let's modify the mapped type.
+
+```
+type OptionalEmployee = {
+  [Key in keyof Employee]?: Employee[Key];
+};
+```
+
+Notice the `?` after the closing bracket.
+
+It makes every resulting property optional.
+
+The resulting type is equivalent to:
+
+```
+type OptionalEmployee = {
+  id?: number;
+  name?: string;
+  department?: string;
+};
+```
+
+You can now write:
+
+```
+const employeeUpdate: OptionalEmployee = {
+  department: "HR"
+};
+```
+
+This is valid.
+
+Why is this useful?
+
+In an Employee Management System, an update request often contains only the fields the user wants to change.
+
+For example, the user changes only the department. You don't need to send the employee's ID, name and every other field as updated values.
+
+## **Making every property readonly**
+
+You can also make every property readonly.
+
+```
+type ReadonlyEmployee = {
+  readonly [Key in keyof Employee]: Employee[Key];
+};
+```
+
+Now:
+
+```
+const employee: ReadonlyEmployee = {
+  id: 101,
+  name: "Ravi",
+  department: "IT"
+};
+
+// Error
+employee.name = "Priya";
+```
+
+TypeScript prevents property reassignment.
+
+Remember, `readonly` is a compile-time restriction. It does not freeze the object at runtime.
+
+## **Removing optional and readonly modifiers**
+
+Mapped types also let you remove existing property modifiers.
+
+Consider:
+
+```
+type Employee = {
+  readonly id: number;
+  name?: string;
+  department?: string;
+};
+```
+
+Suppose you want a new type where:
+
+- Every property is writable.
+- Every property is required.
+
+Use:
+
+```
+type RequiredEmployee = {
+  -readonly [Key in keyof Employee]-?: Employee[Key];
+};
+```
+
+Understand the symbols:
+
+| Syntax      | Meaning         |
+| ----------- | --------------- |
+| `?`         | Add optional    |
+| `-?`        | Remove optional |
+| `readonly`  | Add readonly    |
+| `-readonly` | Remove readonly |
+
+The resulting type:
+
+```
+type RequiredEmployee = {
+  id: number;
+  name: string;
+  department: string;
+};
+```
+
+The minus sign removes the modifier.
+
+## **Mapping only selected properties**
+
+You don't always need to transform every property.
+
+Suppose you want a type containing only the employee's name and department.
+
+```
+type Employee = {
+  id: number;
+  name: string;
+  department: string;
+  salary: number;
+};
+
+type EmployeeDetails = {
+  [Key in "name" | "department"]: Employee[Key];
+};
+```
+
+Result:
+
+```
+type EmployeeDetails = {
+  name: string;
+  department: string;
+};
+```
+
+This is useful when creating smaller data structures for forms or API responses.
+
+## **Key remapping with&#x20;**`as`
+
+Mapped types also let you change property names.
+
+Consider:
+
+```
+type Employee = {
+  name: string;
+  department: string;
+};
+```
+
+Suppose you want to create property names with a `employee_` prefix.
+
+```
+type PrefixedEmployee = {
+  [Key in keyof Employee as `employee_${Key}`]:
+    Employee[Key];
+};
+```
+
+Result:
+
+```
+type PrefixedEmployee = {
+  employee_name: string;
+  employee_department: string;
+};
+```
+
+Here:
+
+```
+as `employee_${Key}`
+```
+
+changes each generated property name.
+
+This feature is called key remapping.
+
+The backticks create a template literal type. We'll study template literal types separately.
+
+## **Filtering properties with key remapping**
+
+You can also remove properties by mapping their names to `never`.
+
+Consider:
+
+```
+type Employee = {
+  id: number;
+  name: string;
+  salary: number;
+  department: string;
+};
+```
+
+Suppose you want to remove the `salary` property.
+
+```
+type PublicEmployee = {
+  [Key in keyof Employee as
+    Key extends "salary" ? never : Key]:
+    Employee[Key];
+};
+```
+
+Result:
+
+```
+type PublicEmployee = {
+  id: number;
+  name: string;
+  department: string;
+};
+```
+
+The condition checks each key:
+
+- If the key is `"salary"`, it becomes `never`.
+- Otherwise, the original key remains.
+
+In key remapping, mapping a key to `never` removes that property.
+
+## **Built-in mapped utility types**
+
+TypeScript already provides several useful types based on mapped types.
+
+### `Partial<T>`
+
+Makes every property optional.
+
+```
+type Employee = {
+  id: number;
+  name: string;
+  department: string;
+};
+
+type EmployeeUpdate = Partial<Employee>;
+```
+
+Equivalent to:
+
+```
+type EmployeeUpdate = {
+  id?: number;
+  name?: string;
+  department?: string;
+};
+```
+
+### `Required<T>`
+
+Makes every property required.
+
+```
+type Employee = {
+  id: number;
+  name?: string;
+};
+
+type CompleteEmployee = Required<Employee>;
+```
+
+Result:
+
+```
+type CompleteEmployee = {
+  id: number;
+  name: string;
+};
+```
+
+### `Readonly<T>`
+
+Makes every property readonly.
+
+```
+type Employee = {
+  id: number;
+  name: string;
+};
+
+type FixedEmployee = Readonly<Employee>;
+```
+
+### `Pick<T, K>`
+
+Selects specific properties.
+
+```
+type Employee = {
+  id: number;
+  name: string;
+  department: string;
+  salary: number;
+};
+
+type EmployeeSummary = Pick<Employee, "id" | "name">;
+```
+
+Result:
+
+```
+type EmployeeSummary = {
+  id: number;
+  name: string;
+};
+```
+
+### `Omit<T, K>`
+
+Removes selected properties.
+
+```
+type EmployeePublic = Omit<Employee, "salary">;
+```
+
+Result:
+
+```
+type EmployeePublic = {
+  id: number;
+  name: string;
+  department: string;
+};
+```
+
+## **Practical Employee Management example**
+
+Imagine your application has an employee profile.
+
+```
+type Employee = {
+  id: number;
+  name: string;
+  email: string;
+  department: string;
+  salary: number;
+};
+```
+
+You need different types for different operations.
+
+```
+type CreateEmployee = Omit<Employee, "id">;
+
+type UpdateEmployee = Partial<Employee>;
+
+type EmployeeSummary = Pick<Employee, "id" | "name" | "department">;
+
+type EmployeeResponse = Readonly<Employee>;
+```
+
+Each type serves a different purpose:
+
+| Type               | Purpose                                  |
+| ------------------ | ---------------------------------------- |
+| `CreateEmployee`   | Data submitted when creating an employee |
+| `UpdateEmployee`   | Only the fields being updated            |
+| `EmployeeSummary`  | Limited employee information             |
+| `EmployeeResponse` | Read-only employee data                  |
+
+This avoids duplicating the same property definitions throughout your application.
+
+Note: These utility types only describe compile-time types. They do not remove fields from actual API responses or enforce permissions at runtime.
+
+## **Interview questions with answers**
+
+**What is a mapped type?**
+
+A mapped type creates a new type by iterating over the keys of an existing type and transforming its properties.
+
+**What does&#x20;**`keyof`**&#x20;do inside a mapped type?**
+
+It provides the property names over which TypeScript iterates.
+
+**What is the difference between&#x20;**`Partial<T>`**&#x20;and&#x20;**`Required<T>`**?**
+
+`Partial<T>` makes all properties optional. `Required<T>` makes all properties required.
+
+**What does&#x20;**`-readonly`**&#x20;do?**
+
+It removes the readonly modifier from mapped properties.
+
+**What is key remapping?**
+
+It changes generated property names using the `as` clause inside a mapped type.
+
+**How do you remove a property using key remapping?**
+
+Map that property's key to `never`.
+
+## **Coding problems with solutions**
+
+### **Create a type where every property is optional**
+
+```
+type Employee = {
+  id: number;
+  name: string;
+  department: string;
+};
+
+type OptionalEmployee = {
+  [K in keyof Employee]?: Employee[K];
+};
+```
+
+### **Create a type containing only employee ID and name**
+
+```
+type EmployeeSummary = Pick<Employee, "id" | "name">;
+```
+
+### **Remove salary from an employee type**
+
+```
+type Employee = {
+  id: number;
+  name: string;
+  salary: number;
+};
+
+type PublicEmployee = Omit<Employee, "salary">;
+```
+
+### **Create a readonly version of an employee type**
+
+```
+type FixedEmployee = Readonly<Employee>;
+```
+
+### **Add a prefix to every property**
+
+```
+type Employee = {
+  name: string;
+  department: string;
+};
+
+type PrefixedEmployee = {
+  [K in keyof Employee as `employee_${K}`]:
+    Employee[K];
+};
+```
+
+Result:
+
+```
+type PrefixedEmployee = {
+  employee_name: string;
+  employee_department: string;
+};
+```
+
+## **Key points to remember**
+
+- Mapped types transform existing types.
+- `keyof` supplies the property names.
+- `Employee[K]` retrieves each property's type.
+- `?` adds optional properties.
+- `readonly` prevents reassignment at compile time.
+- `-?` and `-readonly` remove modifiers.
+- `as` supports property-name remapping.
+- `Partial`, `Required`, `Readonly`, `Pick` and `Omit` are useful built-in utilities.
+
+# **Advanced TypeScript: Conditional Types**
+
+A conditional type allows TypeScript to choose one type or another based on a condition.
+
+Think of it as an `if...else` statement, but it operates on types instead of runtime values.
+
+## **Why do we need conditional types?**
+
+Suppose you have a type that represents either an employee ID or an employee name.
+
+```
+type EmployeeValue = number | string;
+```
+
+Now suppose you want TypeScript to produce:
+
+- `"Numeric ID"` when the supplied type is `number`.
+- `"Text Value"` when the supplied type is `string`.
+
+You need a way to make a decision based on the type.
+
+Conditional types solve this.
+
+## **Basic syntax**
+
+```
+type Result<T> =
+  T extends SomeType ? TrueType : FalseType;
+```
+
+Understand the parts:
+
+| Syntax    | Meaning                                            |
+| --------- | -------------------------------------------------- |
+| `T`       | Type being checked                                 |
+| `extends` | Checks whether `T` is assignable to the given type |
+| `?`       | Type returned when the condition is true           |
+| `:`       | Type returned when the condition is false          |
+
+Let's write our first example.
+
+```
+type CheckType<T> =
+  T extends number ? "Numeric ID" : "Text Value";
+```
+
+Now use it:
+
+```
+type Result1 = CheckType<number>;
+type Result2 = CheckType<string>;
+type Result3 = CheckType<boolean>;
+```
+
+The results are:
+
+```
+type Result1 = "Numeric ID";
+type Result2 = "Text Value";
+type Result3 = "Text Value";
+```
+
+Why?
+
+- `number extends number` is true.
+- `string extends number` is false.
+- `boolean extends number` is false.
+
+TypeScript selects the corresponding result.
+
+## **Understanding&#x20;**`extends`**&#x20;in conditional types**
+
+You have already seen `extends` in generics.
+
+For example:
+
+```
+function getValue<T, K extends keyof T>(
+  object: T,
+  key: K
+) {
+  return object[key];
+}
+```
+
+Here, `extends` restricts what `K` is allowed to represent.
+
+In a conditional type:
+
+```
+T extends number ? A : B
+```
+
+TypeScript checks whether `T` is assignable to `number`.
+
+It does not mean that `T` must inherit from a class.
+
+This distinction is important.
+
+## **Conditional types with unions**
+
+Consider:
+
+```
+type Check<T> =
+  T extends string ? "Text" : "Other";
+```
+
+Now:
+
+```
+type Result = Check<string | number>;
+```
+
+What do you think the result is?
+
+It becomes:
+
+```
+type Result = "Text" | "Other";
+```
+
+Why?
+
+When the checked type is a naked generic type parameter, conditional types distribute over union members.
+
+TypeScript effectively evaluates:
+
+```
+Check<string> | Check<number>
+```
+
+Which becomes:
+
+```
+"Text" | "Other"
+```
+
+This behavior is called a distributive conditional type.
+
+### **How to stop distribution**
+
+Wrap the checked type in square brackets.
+
+```
+type Check<T> =
+  [T] extends [string] ? "Text" : "Other";
+```
+
+Now:
+
+```
+type Result = Check<string | number>;
+```
+
+The result is:
+
+```
+type Result = "Other";
+```
+
+Why?
+
+TypeScript checks the entire union:
+
+```
+[string | number] extends [string]
+```
+
+The condition is false because the complete union is not assignable to `string`.
+
+Remember:
+
+- `T extends U` can distribute over union members.
+- `[T] extends [U]` checks the union as a whole.
+
+## **Practical example: API response types**
+
+Imagine your Employee Management System receives API responses.
+
+Sometimes the API returns an employee object. Sometimes it returns an error message.
+
+```
+type Employee = {
+  id: number;
+  name: string;
+};
+
+type ApiResponse<T> =
+  T extends Employee
+    ? { data: T }
+    : { error: string };
+```
+
+Now:
+
+```
+type EmployeeResponse = ApiResponse<Employee>;
+```
+
+Result:
+
+```
+type EmployeeResponse = {
+  data: Employee;
+};
+```
+
+And:
+
+```
+type ErrorResponse = ApiResponse<string>;
+```
+
+Result:
+
+```
+type ErrorResponse = {
+  error: string;
+};
+```
+
+This demonstrates how conditional types create different structures based on the supplied type.
+
+For actual APIs, you still need runtime validation. Conditional types do not inspect incoming JSON.
+
+## **The&#x20;**`infer`**&#x20;keyword**
+
+This is one of the most useful advanced TypeScript concepts.
+
+`infer` allows TypeScript to extract a type from another type.
+
+Let's start with a simple example.
+
+Suppose you have an array:
+
+```
+type EmployeeNames = string[];
+```
+
+You want to extract the type of its elements.
+
+You could write:
+
+```
+type ElementType<T> =
+  T extends (infer Item)[]
+    ? Item
+    : never;
+```
+
+Now:
+
+```
+type Result = ElementType<string[]>;
+```
+
+Result:
+
+```
+type Result = string;
+```
+
+How does it work?
+
+```
+T extends (infer Item)[]
+```
+
+TypeScript checks whether `T` matches an array structure.
+
+If it does, TypeScript extracts the element type and calls it `Item`.
+
+For `string[]`, `Item` becomes `string`.
+
+The `infer` keyword declares a type variable inside the conditional type.
+
+## **Extracting the return type of a function**
+
+Consider:
+
+```
+function getEmployee() {
+  return {
+    id: 101,
+    name: "Ravi"
+  };
+}
+```
+
+You want to extract the function's return type.
+
+TypeScript provides a built-in utility:
+
+```
+type Employee = ReturnType<typeof getEmployee>;
+```
+
+But you can understand how this works by creating your own version.
+
+```
+type MyReturnType<T> =
+  T extends (...args: any[]) => infer R
+    ? R
+    : never;
+```
+
+Now:
+
+```
+type Result = MyReturnType<typeof getEmployee>;
+```
+
+Result:
+
+```
+type Result = {
+  id: number;
+  name: string;
+};
+```
+
+Let's understand the pattern:
+
+```
+(...args: any[]) => infer R
+```
+
+It describes a function with any number of arguments.
+
+`infer R` extracts its return type.
+
+The conditional type returns that extracted type.
+
+Here, `any[]` is used to describe the argument list in this simplified utility-type example. It does not mean you should use `any` freely in application code.
+
+## **Extracting the type inside a Promise**
+
+Suppose you have:
+
+```
+type EmployeePromise = Promise<Employee>;
+```
+
+You want to extract `Employee` from `Promise<Employee>`.
+
+Create this utility:
+
+```
+type UnwrapPromise<T> =
+  T extends Promise<infer Result>
+    ? Result
+    : T;
+```
+
+Use it:
+
+```
+type EmployeeData = UnwrapPromise<Promise<Employee>>;
+```
+
+Result:
+
+```
+type EmployeeData = Employee;
+```
+
+It also handles a non-Promise type:
+
+```
+type Name = UnwrapPromise<string>;
+```
+
+Result:
+
+```
+type Name = string;
+```
+
+This example returns the original type when it is not a Promise.
+
+TypeScript also provides a built-in utility called `Awaited<T>`, which handles Promise-like types and nested promises more comprehensively.
+
+## **The&#x20;**`never`**&#x20;type in conditional types**
+
+You previously learned that `never` represents a type with no possible values.
+
+It is also useful for filtering union types.
+
+Consider:
+
+```
+type EmployeeValues = string | number | boolean;
+```
+
+Suppose you want to remove `string`.
+
+```
+type RemoveString<T> =
+  T extends string ? never : T;
+```
+
+Now:
+
+```
+type Result = RemoveString<EmployeeValues>;
+```
+
+Result:
+
+```
+type Result = number | boolean;
+```
+
+Why?
+
+TypeScript distributes the conditional type over the union:
+
+```
+RemoveString<string>
+| RemoveString<number>
+| RemoveString<boolean>
+```
+
+The results are:
+
+```
+never | number | boolean
+```
+
+Since `never` contributes no possible values, the final result is:
+
+```
+number | boolean
+```
+
+This is the basic idea behind the built-in `Exclude<T, U>` utility.
+
+## **Built-in conditional utility types**
+
+TypeScript provides several utilities that use conditional types.
+
+### `Exclude<T, U>`
+
+Removes types from a union.
+
+```
+type Status =
+  "Active" | "Inactive" | "On Leave";
+
+type AvailableStatus = Exclude<Status, "Inactive">;
+```
+
+Result:
+
+```
+type AvailableStatus = "Active" | "On Leave";
+```
+
+### `Extract<T, U>`
+
+Keeps only matching types from a union.
+
+```
+type Value = string | number | boolean;
+
+type TextOrNumber = Extract<Value, string | number>;
+```
+
+Result:
+
+```
+type TextOrNumber = string | number;
+```
+
+### `NonNullable<T>`
+
+Removes `null` and `undefined`.
+
+```
+type EmployeeName = string | null | undefined;
+
+type ValidEmployeeName = NonNullable<EmployeeName>;
+```
+
+Result:
+
+```
+type ValidEmployeeName = string;
+```
+
+### `Awaited<T>`
+
+Extracts the resolved type of a Promise.
+
+```
+type Employee = {
+  id: number;
+  name: string;
+};
+
+type Result = Awaited<Promise<Employee>>;
+```
+
+Result:
+
+```
+type Result = Employee;
+```
+
+It also unwraps nested promises.
+
+```
+type Result = Awaited<Promise<Promise<string>>>;
+```
+
+Result:
+
+```
+type Result = string;
+```
+
+## **Interview questions with answers**
+
+**What is a conditional type?**
+
+A type that selects one result or another based on a type relationship.
+
+**What does&#x20;**`extends`**&#x20;mean in a conditional type?**
+
+It checks whether one type is assignable to another.
+
+**What is a distributive conditional type?**
+
+A conditional type that distributes over the members of a union when its checked type is a naked generic type parameter.
+
+**How do you prevent distribution?**
+
+Wrap the checked type in square brackets.
+
+```
+[T] extends [U]
+```
+
+**What does&#x20;**`infer`**&#x20;do?**
+
+It extracts a type from another type inside a conditional type.
+
+**What is the difference between&#x20;**`Exclude`**&#x20;and&#x20;**`Extract`**?**
+
+- `Exclude` removes matching union members.
+- `Extract` keeps matching union members.
+
+**What is&#x20;**`Awaited<T>`**&#x20;used for?**
+
+It extracts the resolved value type from a Promise-like type, including nested promises.
+
+## **Coding problems with solutions**
+
+### **Check whether a type is a string**
+
+```
+type IsString<T> =
+  T extends string ? true : false;
+
+type Result1 = IsString<string>;
+type Result2 = IsString<number>;
+```
+
+Results:
+
+```
+type Result1 = true;
+type Result2 = false;
+```
+
+### **Remove boolean from a union**
+
+```
+type Value = string | number | boolean;
+
+type RemoveBoolean<T> =
+  T extends boolean ? never : T;
+
+type Result = RemoveBoolean<Value>;
+```
+
+Result:
+
+```
+type Result = string | number;
+```
+
+### **Extract an array's element type**
+
+```
+type ArrayElement<T> =
+  T extends (infer Item)[]
+    ? Item
+    : never;
+
+type Result = ArrayElement<number[]>;
+```
+
+Result:
+
+```
+type Result = number;
+```
+
+### **Extract a function's return type**
+
+```
+type MyReturnType<T> =
+  T extends (...args: any[]) => infer R
+    ? R
+    : never;
+
+function getDepartment() {
+  return "IT";
+}
+
+type Department = MyReturnType<typeof getDepartment>;
+```
+
+Result:
+
+```
+type Department = string;
+```
+
+## **Key points to remember**
+
+- Conditional types work like `if...else` for types.
+- `extends` checks type compatibility.
+- Distributive conditional types process union members individually.
+- `[T] extends [U]` prevents distribution.
+- `infer` extracts types from structures.
+- `never` helps filter union members.
+- `Exclude`, `Extract`, `NonNullable` and `Awaited` are useful built-in utilities.
+
+# **Advanced TypeScript: Template Literal Types**
+
+Template literal types let you create new string types by combining existing string literal types.
+
+They use backticks, similar to JavaScript template literals. But here, they operate at the type level.
+
+## **JavaScript template literals vs TypeScript template literal types**
+
+First, look at JavaScript:
+
+```
+const employeeName = "Ravi";
+
+const message = `Welcome, ${employeeName}`;
+
+console.log(message);
+```
+
+Output:
+
+```
+Welcome, Ravi
+```
+
+This creates a string value at runtime.
+
+Now look at TypeScript:
+
+```
+type EmployeeName = "Ravi" | "Priya";
+
+type WelcomeMessage = `Welcome, ${EmployeeName}`;
+```
+
+TypeScript produces this type:
+
+```
+type WelcomeMessage =
+  | "Welcome, Ravi"
+  | "Welcome, Priya";
+```
+
+Notice the difference:
+
+- JavaScript creates actual string values.
+- Template literal types create possible string values at compile time.
+
+## **Combining string literal types**
+
+Suppose your application has employee departments:
+
+```
+type Department = "IT" | "HR" | "Finance";
+```
+
+You want to create department-related messages.
+
+```
+type DepartmentMessage = `Welcome to ${Department}`;
+```
+
+The resulting type is:
+
+```
+type DepartmentMessage =
+  | "Welcome to IT"
+  | "Welcome to HR"
+  | "Welcome to Finance";
+```
+
+You can use it like this:
+
+```
+let message: DepartmentMessage;
+
+message = "Welcome to IT";
+message = "Welcome to HR";
+
+// Error
+message = "Welcome to Sales";
+```
+
+TypeScript checks whether the assigned string belongs to the generated union.
+
+## **Combining multiple unions**
+
+You can combine more than one union.
+
+```
+type Department = "IT" | "HR";
+
+type Action = "Create" | "Update";
+
+type Permission = `${Department}_${Action}`;
+```
+
+TypeScript generates:
+
+```
+type Permission =
+  | "IT_Create"
+  | "IT_Update"
+  | "HR_Create"
+  | "HR_Update";
+```
+
+It creates every possible combination.
+
+This is useful for permissions, event names and application configuration.
+
+## **Using template literal types for event names**
+
+Imagine your Employee Management System has these properties:
+
+```
+type Employee = {
+  name: string;
+  department: string;
+  salary: number;
+};
+```
+
+You want event names based on employee properties.
+
+For example:
+
+- `nameChanged`
+- `departmentChanged`
+- `salaryChanged`
+
+You can generate them automatically:
+
+```
+type EmployeeEvent = `${keyof Employee}Changed`;
+```
+
+First:
+
+```
+keyof Employee
+```
+
+Produces:
+
+```
+"name" | "department" | "salary"
+```
+
+Then TypeScript combines each key with `"Changed"`.
+
+The result:
+
+```
+type EmployeeEvent =
+  | "nameChanged"
+  | "departmentChanged"
+  | "salaryChanged";
+```
+
+Now:
+
+```
+let event: EmployeeEvent;
+
+event = "nameChanged";
+event = "salaryChanged";
+
+// Error
+event = "emailChanged";
+```
+
+## **Combining template literal types with generics**
+
+You can make the event type reusable.
+
+```
+type ChangedEvent<T> = `${string & keyof T}Changed`;
+```
+
+Let's understand the syntax:
+
+- `keyof T` gets the object's property names.
+- `string &` restricts those keys to string-compatible keys.
+- `Changed` gets added to every property name.
+
+Now use it:
+
+```
+type Employee = {
+  name: string;
+  department: string;
+  salary: number;
+};
+
+type EmployeeEvent = ChangedEvent<Employee>;
+```
+
+Result:
+
+```
+type EmployeeEvent =
+  | "nameChanged"
+  | "departmentChanged"
+  | "salaryChanged";
+```
+
+This is useful when creating reusable event-related types for different objects.
+
+## **Intrinsic string manipulation types**
+
+TypeScript provides four built-in string manipulation types.
+
+### `Uppercase<T>`
+
+Converts a string literal type to uppercase.
+
+```
+type Department = "finance";
+
+type Result = Uppercase<Department>;
+```
+
+Result:
+
+```
+type Result = "FINANCE";
+```
+
+### `Lowercase<T>`
+
+Converts a string literal type to lowercase.
+
+```
+type Department = "IT";
+
+type Result = Lowercase<Department>;
+```
+
+Result:
+
+```
+type Result = "it";
+```
+
+### `Capitalize<T>`
+
+Converts the first character to uppercase.
+
+```
+type Department = "finance";
+
+type Result = Capitalize<Department>;
+```
+
+Result:
+
+```
+type Result = "Finance";
+```
+
+### `Uncapitalize<T>`
+
+Converts the first character to lowercase.
+
+```
+type Department = "Finance";
+
+type Result = Uncapitalize<Department>;
+```
+
+Result:
+
+```
+type Result = "finance";
+```
+
+These utilities operate on string literal types, not ordinary runtime string values.
+
+## **Practical example: API endpoint types**
+
+Suppose your application has these resources:
+
+```
+type Resource = "employees" | "departments" | "projects";
+```
+
+You want to generate API endpoint types.
+
+```
+type ApiEndpoint = `/api/${Resource}`;
+```
+
+Result:
+
+```
+type ApiEndpoint =
+  | "/api/employees"
+  | "/api/departments"
+  | "/api/projects";
+```
+
+You can also include HTTP methods:
+
+```
+type Method = "GET" | "POST" | "PUT" | "DELETE";
+
+type ApiRequest = `${Method} /api/${Resource}`;
+```
+
+This creates combinations such as:
+
+```
+"GET /api/employees"
+"POST /api/employees"
+"PUT /api/departments"
+"DELETE /api/projects"
+```
+
+The full type contains every combination of the four methods and three resources.
+
+## **Practical example: Typed employee event handler**
+
+Let's create a function that accepts only valid employee event names.
+
+```
+type Employee = {
+  name: string;
+  department: string;
+  salary: number;
+};
+
+type EmployeeEvent = `${keyof Employee}Changed`;
+
+function handleEmployeeEvent(event: EmployeeEvent) {
+  console.log(`Received event: ${event}`);
+}
+
+handleEmployeeEvent("nameChanged");
+handleEmployeeEvent("departmentChanged");
+
+// Error
+handleEmployeeEvent("emailChanged");
+```
+
+This prevents invalid event names during development.
+
+Remember, this function only checks the event name's type. It does not create or listen for real events.
+
+## **Interview questions with answers**
+
+**What are template literal types?**
+
+They create string literal types by combining existing string literal types.
+
+**How are JavaScript template literals different from TypeScript template literal types?**
+
+JavaScript template literals create runtime strings. TypeScript template literal types create compile-time string types.
+
+**Can template literal types combine unions?**
+
+Yes. TypeScript generates combinations of the union members.
+
+**What does&#x20;**`keyof`**&#x20;do when used with template literal types?**
+
+It supplies an object's property names, which can be combined with other strings.
+
+**Name the four built-in string manipulation types.**
+
+- `Uppercase<T>`
+- `Lowercase<T>`
+- `Capitalize<T>`
+- `Uncapitalize<T>`
+
+## **Coding problems with solutions**
+
+### **Generate employee event names**
+
+```
+type Employee = {
+  name: string;
+  salary: number;
+};
+
+type EmployeeEvent = `${keyof Employee}Changed`;
+```
+
+Result:
+
+```
+"nameChanged" | "salaryChanged"
+```
+
+### **Generate API endpoint types**
+
+```
+type Resource = "employees" | "projects";
+
+type Endpoint = `/api/${Resource}`;
+```
+
+Result:
+
+```
+"/api/employees" | "/api/projects"
+```
+
+### **Convert department names to uppercase**
+
+```
+type Department = "it" | "hr" | "finance";
+
+type UppercaseDepartment = Uppercase<Department>;
+```
+
+Result:
+
+```
+"IT" | "HR" | "FINANCE"
+```
+
+### **Generate permission names**
+
+```
+type Role = "Admin" | "Manager";
+
+type Action = "Create" | "Delete";
+
+type Permission = `${Role}_${Action}`;
+```
+
+Result:
+
+```
+"Admin_Create"
+| "Admin_Delete"
+| "Manager_Create"
+| "Manager_Delete"
+```
+
+## **Key points to remember**
+
+- Template literal types use backticks.
+- `${...}` inserts another type into a string pattern.
+- Combining unions generates multiple string combinations.
+- `keyof` helps generate property-based names.
+- `Uppercase`, `Lowercase`, `Capitalize` and `Uncapitalize` transform string literal types.
+- These features provide compile-time checks, not runtime string generation.
+
+# **Advanced TypeScript: Utility Types**
+
+Utility types are built-in TypeScript types that help you create new types from existing ones.
+
+Instead of manually rewriting object properties, function parameters or return types, you use these utilities.
+
+You've already encountered `Partial`, `Required`, `Readonly`, `Pick` and `Omit`. Let's understand the full set and their practical uses.
+
+## **Object utility types**
+
+We'll use this employee type throughout the lesson.
+
+```
+type Employee = {
+  id: number;
+  name: string;
+  email: string;
+  department: string;
+  salary?: number;
+};
+```
+
+### `Partial<T>`
+
+Makes every property optional.
+
+```
+type EmployeeUpdate = Partial<Employee>;
+```
+
+Equivalent to:
+
+```
+type EmployeeUpdate = {
+  id?: number;
+  name?: string;
+  email?: string;
+  department?: string;
+  salary?: number;
+};
+```
+
+Practical use:
+
+```
+const update: EmployeeUpdate = {
+  name: "Priya",
+  department: "Finance"
+};
+```
+
+Useful for update forms where the user changes only selected fields.
+
+### `Required<T>`
+
+Makes every property required.
+
+```
+type CompleteEmployee = Required<Employee>;
+```
+
+Equivalent to:
+
+```
+type CompleteEmployee = {
+  id: number;
+  name: string;
+  email: string;
+  department: string;
+  salary: number;
+};
+```
+
+Useful when a particular operation requires every field.
+
+### `Readonly<T>`
+
+Makes every property readonly.
+
+```
+type FixedEmployee = Readonly<Employee>;
+
+const employee: FixedEmployee = {
+  id: 101,
+  name: "Ravi",
+  email: "ravi@example.com",
+  department: "IT"
+};
+
+// Error
+employee.name = "Priya";
+```
+
+This prevents reassignment through this type at compile time. It does not freeze the object at runtime.
+
+### `Pick<T, K>`
+
+Selects specific properties.
+
+Syntax:
+
+```
+Pick<OriginalType, SelectedKeys>
+```
+
+Example:
+
+```
+type EmployeeSummary = Pick<Employee, "id" | "name">;
+```
+
+Result:
+
+```
+type EmployeeSummary = {
+  id: number;
+  name: string;
+};
+```
+
+Useful when an API or component needs only a few employee fields.
+
+### `Omit<T, K>`
+
+Removes selected properties.
+
+```
+type EmployeeWithoutSalary = Omit<Employee, "salary">;
+```
+
+Result:
+
+```
+type EmployeeWithoutSalary = {
+  id: number;
+  name: string;
+  email: string;
+  department: string;
+};
+```
+
+Useful when creating public data structures that should not include internal fields.
+
+### `Record<K, V>`
+
+Creates an object type with specified keys and a common value type.
+
+Syntax:
+
+```
+Record<KeyType, ValueType>
+```
+
+Example:
+
+```
+type Department = "IT" | "HR" | "Finance";
+
+type DepartmentCount = Record<Department, number>;
+```
+
+Result:
+
+```
+type DepartmentCount = {
+  IT: number;
+  HR: number;
+  Finance: number;
+};
+```
+
+Now:
+
+```
+const employeeCounts: DepartmentCount = {
+  IT: 20,
+  HR: 8,
+  Finance: 12
+};
+```
+
+All three keys are required.
+
+This is useful for lookup tables, counters and configuration objects.
+
+Another example:
+
+```
+type EmployeeDirectory = Record<number, Employee>;
+```
+
+This describes an object whose numeric keys map to employee objects.
+
+### `Exclude<T, U>`
+
+Removes selected members from a union.
+
+```
+type Status =
+  "Active" | "Inactive" | "On Leave";
+
+type AvailableStatus = Exclude<Status, "Inactive">;
+```
+
+Result:
+
+```
+type AvailableStatus = "Active" | "On Leave";
+```
+
+### `Extract<T, U>`
+
+Keeps only matching members.
+
+```
+type Value = string | number | boolean;
+
+type TextOrNumber = Extract<Value, string | number>;
+```
+
+Result:
+
+```
+type TextOrNumber = string | number;
+```
+
+### `NonNullable<T>`
+
+Removes `null` and `undefined`.
+
+```
+type EmployeeName = string | null | undefined;
+
+type ValidName = NonNullable<EmployeeName>;
+```
+
+Result:
+
+```
+type ValidName = string;
+```
+
+## **Function utility types**
+
+These utilities help you extract information from function types.
+
+Consider this function:
+
+```
+function createEmployee(
+  name: string,
+  department: string,
+  salary: number
+): Employee {
+  return {
+    id: 101,
+    name,
+    email: `${name.toLowerCase()}@example.com`,
+    department,
+    salary
+  };
+}
+```
+
+### `Parameters<T>`
+
+Extracts a function's parameter types as a tuple.
+
+```
+type CreateEmployeeParams =
+  Parameters<typeof createEmployee>;
+```
+
+Result:
+
+```
+type CreateEmployeeParams = [
+  name: string,
+  department: string,
+  salary: number
+];
+```
+
+You can use this tuple to describe the arguments:
+
+```
+const employeeDetails: CreateEmployeeParams = [
+  "Ravi",
+  "IT",
+  50000
+];
+```
+
+Important:
+
+`Parameters<T>` extracts types. It does not call the function.
+
+### `ReturnType<T>`
+
+Extracts a function's return type.
+
+```
+type CreatedEmployee =
+  ReturnType<typeof createEmployee>;
+```
+
+Result:
+
+```
+type CreatedEmployee = Employee;
+```
+
+This is useful when you want to reuse the return type of an existing function without manually defining it again.
+
+### `ThisParameterType<T>`
+
+Extracts the declared `this` parameter type of a function.
+
+```
+function printEmployee(
+  this: Employee,
+  prefix: string
+) {
+  console.log(prefix, this.name);
+}
+
+type EmployeeThis = ThisParameterType<typeof printEmployee>;
+```
+
+Result:
+
+```
+type EmployeeThis = Employee;
+```
+
+The special `this` parameter tells TypeScript what `this` should represent inside the function. It is a TypeScript type annotation, not a normal runtime parameter.
+
+### `OmitThisParameter<T>`
+
+Creates a function type without its declared `this` parameter.
+
+```
+type PrintEmployeeFunction =
+  OmitThisParameter<typeof printEmployee>;
+```
+
+The resulting function type accepts the `prefix` parameter but has no declared `this` parameter.
+
+This is useful when adapting functions to contexts where `this` is handled separately.
+
+## **Class utility types**
+
+### `InstanceType<T>`
+
+Extracts the instance type of a class constructor.
+
+Consider:
+
+```
+class EmployeeManager {
+  name: string;
+
+  constructor(name: string) {
+    this.name = name;
+  }
+
+  displayName() {
+    console.log(this.name);
+  }
+}
+```
+
+Now:
+
+```
+type ManagerInstance = InstanceType<typeof EmployeeManager>;
+```
+
+Result:
+
+```
+type ManagerInstance = EmployeeManager;
+```
+
+Understand the difference:
+
+- `EmployeeManager` refers to the class instance type.
+- `typeof EmployeeManager` refers to the class constructor value and its static side.
+- `InstanceType<typeof EmployeeManager>` extracts the instance type from that constructor.
+
+### `ConstructorParameters<T>`
+
+Extracts the constructor parameter types as a tuple.
+
+```
+type ManagerParams =
+  ConstructorParameters<typeof EmployeeManager>;
+```
+
+Result:
+
+```
+type ManagerParams = [name: string];
+```
+
+Useful when you need to reuse a class's constructor parameter types.
+
+## **Async utility type**
+
+### `Awaited<T>`
+
+Extracts the resolved type of a Promise-like value.
+
+```
+type EmployeeResult = Promise<Employee>;
+
+type Result = Awaited<EmployeeResult>;
+```
+
+Result:
+
+```
+type Result = Employee;
+```
+
+It also handles nested promises:
+
+```
+type Result = Awaited<Promise<Promise<string>>>;
+```
+
+Result:
+
+```
+type Result = string;
+```
+
+Practical example:
+
+```
+async function fetchEmployee(): Promise<Employee> {
+  return {
+    id: 101,
+    name: "Ravi",
+    email: "ravi@example.com",
+    department: "IT"
+  };
+}
+
+type FetchedEmployee =
+  Awaited<ReturnType<typeof fetchEmployee>>;
+```
+
+The result is `Employee`.
+
+Here:
+
+- `ReturnType` extracts `Promise<Employee>`.
+- `Awaited` extracts `Employee` from that Promise.
+
+This combination is common in applications with asynchronous API functions.
+
+## **Utility types comparison**
+
+| Utility                    | What it does                        |
+| -------------------------- | ----------------------------------- |
+| `Partial<T>`               | Makes all properties optional       |
+| `Required<T>`              | Makes all properties required       |
+| `Readonly<T>`              | Makes all properties readonly       |
+| `Pick<T, K>`               | Selects properties                  |
+| `Omit<T, K>`               | Removes properties                  |
+| `Record<K, V>`             | Creates an object type              |
+| `Exclude<T, U>`            | Removes union members               |
+| `Extract<T, U>`            | Keeps matching union members        |
+| `NonNullable<T>`           | Removes null and undefined          |
+| `Parameters<T>`            | Extracts function parameters        |
+| `ReturnType<T>`            | Extracts function return type       |
+| `ThisParameterType<T>`     | Extracts declared `this` type       |
+| `OmitThisParameter<T>`     | Removes declared `this` parameter   |
+| `InstanceType<T>`          | Extracts class instance type        |
+| `ConstructorParameters<T>` | Extracts constructor parameters     |
+| `Awaited<T>`               | Extracts resolved Promise-like type |
+
+## **Practical Employee Management example**
+
+Imagine you have an employee service.
+
+```
+type Employee = {
+  id: number;
+  name: string;
+  email: string;
+  department: string;
+  salary?: number;
+};
+```
+
+You need different data structures for different operations.
+
+```
+// Data required to create an employee
+type CreateEmployee = Omit<Employee, "id">;
+
+// Data required to update an employee
+type UpdateEmployee = Partial<Omit<Employee, "id">>;
+
+// Information displayed in a list
+type EmployeeListItem =
+  Pick<Employee, "id" | "name" | "department">;
+
+// Department employee counts
+type DepartmentCount =
+  Record<"IT" | "HR" | "Finance", number>;
+
+// A response that must not be reassigned
+type EmployeeResponse = Readonly<Employee>;
+```
+
+This keeps your application types consistent and reduces repeated definitions.
+
+One important distinction: TypeScript utility types do not remove sensitive information from API responses. Your backend must enforce data access and security.
+
+## **Interview questions with answers**
+
+**What is the difference between&#x20;**`Pick`**&#x20;and&#x20;**`Omit`**?**
+
+`Pick` selects specified properties. `Omit` removes specified properties.
+
+**What is the difference between&#x20;**`Partial`**&#x20;and&#x20;**`Required`**?**
+
+`Partial` makes all properties optional. `Required` makes all properties required.
+
+**What does&#x20;**`Record<K, V>`**&#x20;do?**
+
+It creates an object type with keys from `K` and values of type `V`.
+
+**What does&#x20;**`ReturnType<typeof functionName>`**&#x20;return?**
+
+It extracts the return type of the specified function.
+
+**What is the difference between&#x20;**`Parameters`**&#x20;and&#x20;**`ReturnType`**?**
+
+`Parameters` extracts function argument types. `ReturnType` extracts the function's result type.
+
+**What does&#x20;**`InstanceType`**&#x20;do?**
+
+It extracts the instance type from a class constructor type.
+
+**Why combine&#x20;**`Awaited`**&#x20;and&#x20;**`ReturnType`**?**
+
+To extract the resolved result type of an asynchronous function.
+
+## **Coding problems with solutions**
+
+### **Make an employee update type**
+
+```
+type Employee = {
+  id: number;
+  name: string;
+  department: string;
+};
+
+type EmployeeUpdate =
+  Partial<Omit<Employee, "id">>;
+```
+
+Result:
+
+```
+type EmployeeUpdate = {
+  name?: string;
+  department?: string;
+};
+```
+
+### **Create a department counter**
+
+```
+type Department = "IT" | "HR" | "Finance";
+
+type DepartmentCount = Record<Department, number>;
+
+const counts: DepartmentCount = {
+  IT: 10,
+  HR: 5,
+  Finance: 8
+};
+```
+
+### **Extract a function's parameters**
+
+```
+function calculateSalary(
+  basic: number,
+  bonus: number
+): number {
+  return basic + bonus;
+}
+
+type SalaryParams =
+  Parameters<typeof calculateSalary>;
+```
+
+Result:
+
+```
+type SalaryParams = [basic: number, bonus: number];
+```
+
+### **Extract an async function's resolved result**
+
+```
+async function getEmployee() {
+  return {
+    id: 101,
+    name: "Ravi"
+  };
+}
+
+type EmployeeResult =
+  Awaited<ReturnType<typeof getEmployee>>;
+```
+
+Result:
+
+```
+type EmployeeResult = {
+  id: number;
+  name: string;
+};
+```
+
+## **What you should remember**
+
+- Utility types save you from rewriting existing type definitions.
+- Object utilities transform properties.
+- Union utilities filter possible values.
+- Function utilities extract parameters and return types.
+- Class utilities extract constructor and instance information.
+- `Awaited` extracts resolved asynchronous result types.
+
+# **Advanced TypeScript: Generics in Depth**
+
+You've already studied basic generics. Now we'll go deeper.
+
+Generics help you write reusable functions, classes and interfaces while preserving type safety.
+
+The important skill is understanding how TypeScript chooses a generic type and how you control that choice.
+
+## **Why do generics matter?**
+
+Consider this function:
+
+```
+function getValue(value: any): any {
+  return value;
+}
+```
+
+You can pass any value:
+
+```
+const name = getValue("Ravi");
+const age = getValue(25);
+```
+
+But there is a problem.
+
+Because the function returns `any`, TypeScript loses useful type information.
+
+For example:
+
+```
+const result = getValue("Ravi");
+
+result.toFixed(2);
+```
+
+TypeScript doesn't report an error, even though `toFixed()` is a number method, not a string method.
+
+Now use a generic.
+
+```
+function getValue<T>(value: T): T {
+  return value;
+}
+```
+
+Use it:
+
+```
+const name = getValue("Ravi");
+const age = getValue(25);
+```
+
+TypeScript infers:
+
+```
+name: string
+age: number
+```
+
+Now:
+
+```
+name.toUpperCase(); // Valid
+
+name.toFixed(2); // Error
+```
+
+The generic preserves the relationship between the input and output types.
+
+## **Generic type inference**
+
+Type inference means TypeScript determines the generic type from the supplied arguments.
+
+```
+function identity<T>(value: T): T {
+  return value;
+}
+
+const result = identity("Hello");
+```
+
+TypeScript infers `T` as `string`.
+
+You don't need to write:
+
+```
+const result = identity<string>("Hello");
+```
+
+Both are valid.
+
+However, you can explicitly supply a type when necessary.
+
+```
+const result = identity<number>(100);
+```
+
+This is useful when inference is unclear or when you want to control the type.
+
+## **Multiple generic parameters**
+
+A function can have multiple generic types.
+
+Consider a function that combines two values.
+
+```
+function combine<T, U>(first: T, second: U) {
+  return {
+    first,
+    second
+  };
+}
+```
+
+Use it:
+
+```
+const result = combine("Ravi", 25);
+```
+
+TypeScript infers:
+
+```
+{
+  first: string;
+  second: number;
+}
+```
+
+Each generic parameter represents a separate type.
+
+Another example:
+
+```
+function createPair<T, U>(
+  first: T,
+  second: U
+): [T, U] {
+  return [first, second];
+}
+
+const employeePair = createPair("Ravi", 101);
+```
+
+The result is:
+
+```
+[string, number]
+```
+
+This is useful when a function works with multiple unrelated types.
+
+## **Generic constraints**
+
+Sometimes you want to accept different types, but only when they meet a particular requirement.
+
+For example, suppose you want a function that reads the `length` property.
+
+```
+function getLength<T>(value: T) {
+  return value.length;
+}
+```
+
+This produces an error.
+
+Why?
+
+TypeScript doesn't know whether every possible `T` has a `length` property.
+
+You need a constraint.
+
+```
+function getLength<T extends { length: number }>(
+  value: T
+): number {
+  return value.length;
+}
+```
+
+Now use it:
+
+```
+getLength("Hello");       // 5
+getLength([10, 20, 30]);  // 3
+```
+
+Both strings and arrays have a numeric `length` property.
+
+But:
+
+```
+getLength(100);
+```
+
+Produces a type error because a number does not have a `length` property.
+
+### **Understanding the constraint**
+
+```
+<T extends { length: number }>
+```
+
+This means:
+
+- `T` can represent different types.
+- But every accepted type must have a `length` property.
+- That property must have type `number`.
+
+The generic still preserves the original type.
+
+For example, TypeScript doesn't turn a string into `{ length: number }`. It knows the argument is still a string.
+
+## **Constraining generics with interfaces**
+
+Suppose every employee has an ID.
+
+```
+interface HasId {
+  id: number;
+}
+```
+
+Now create a generic function:
+
+```
+function getEmployeeId<T extends HasId>(
+  employee: T
+): number {
+  return employee.id;
+}
+```
+
+Use it:
+
+```
+const employee = {
+  id: 101,
+  name: "Ravi",
+  department: "IT"
+};
+
+getEmployeeId(employee);
+```
+
+This works because the object has a numeric `id`.
+
+But:
+
+```
+getEmployeeId({
+  name: "Ravi"
+});
+```
+
+Produces an error because the object doesn't satisfy `HasId`.
+
+This approach is useful when you have different objects that share a common property.
+
+## **Using&#x20;**`keyof`**&#x20;and generics together**
+
+Let's revisit a useful pattern.
+
+```
+function getProperty<T, K extends keyof T>(
+  object: T,
+  key: K
+): T[K] {
+  return object[key];
+}
+```
+
+Use it:
+
+```
+const employee = {
+  id: 101,
+  name: "Ravi",
+  salary: 50000
+};
+
+const name = getProperty(employee, "name");
+const salary = getProperty(employee, "salary");
+```
+
+TypeScript infers:
+
+```
+name: string
+salary: number
+```
+
+Why does this work?
+
+- `T` represents the employee object type.
+- `keyof T` represents its valid property names.
+- `K` must be one of those property names.
+- `T[K]` retrieves the type of the selected property.
+
+This pattern is useful for reusable form utilities, object accessors and data-table components.
+
+## **Generic default types**
+
+You can provide a default type for a generic parameter.
+
+```
+interface ApiResponse<T = string> {
+  data: T;
+  success: boolean;
+}
+```
+
+Here, `T` defaults to `string`.
+
+Use it without specifying a type:
+
+```
+const response: ApiResponse = {
+  data: "Employee created",
+  success: true
+};
+```
+
+TypeScript treats it as:
+
+```
+ApiResponse<string>
+```
+
+You can also provide another type:
+
+```
+type Employee = {
+  id: number;
+  name: string;
+};
+
+const employeeResponse: ApiResponse<Employee> = {
+  data: {
+    id: 101,
+    name: "Ravi"
+  },
+  success: true
+};
+```
+
+The supplied type overrides the default.
+
+### **Important rule**
+
+A required generic parameter cannot follow an optional generic parameter.
+
+This is invalid:
+
+```
+// Error
+type Example<T = string, U> = {
+  first: T;
+  second: U;
+};
+```
+
+Place required parameters before parameters with defaults.
+
+## **Generic interfaces**
+
+Interfaces can also use generics.
+
+```
+interface Repository<T> {
+  getAll(): T[];
+  getById(id: number): T | undefined;
+}
+```
+
+This interface describes a repository that works with a particular type.
+
+Create an employee repository:
+
+```
+type Employee = {
+  id: number;
+  name: string;
+};
+
+class EmployeeRepository implements Repository<Employee> {
+  private employees: Employee[] = [];
+
+  getAll(): Employee[] {
+    return this.employees;
+  }
+
+  getById(id: number): Employee | undefined {
+    return this.employees.find(
+      employee => employee.id === id
+    );
+  }
+}
+```
+
+The same interface can describe another repository:
+
+```
+type Department = {
+  id: number;
+  name: string;
+};
+
+class DepartmentRepository implements Repository<Department> {
+  private departments: Department[] = [];
+
+  getAll(): Department[] {
+    return this.departments;
+  }
+
+  getById(id: number): Department | undefined {
+    return this.departments.find(
+      department => department.id === id
+    );
+  }
+}
+```
+
+One interface works with multiple data types.
+
+## **Generic classes**
+
+Classes can use generic parameters too.
+
+```
+class Storage<T> {
+  private items: T[] = [];
+
+  add(item: T): void {
+    this.items.push(item);
+  }
+
+  getAll(): T[] {
+    return this.items;
+  }
+}
+```
+
+Create an employee storage:
+
+```
+type Employee = {
+  id: number;
+  name: string;
+};
+
+const employeeStorage = new Storage<Employee>();
+
+employeeStorage.add({
+  id: 101,
+  name: "Ravi"
+});
+```
+
+This is valid.
+
+But:
+
+```
+employeeStorage.add("Ravi");
+```
+
+Produces an error because this storage expects `Employee` objects.
+
+You can reuse the same class for other types:
+
+```
+const numberStorage = new Storage<number>();
+
+numberStorage.add(10);
+numberStorage.add(20);
+```
+
+## **Generic constraints with multiple properties**
+
+You can combine several requirements.
+
+```
+interface Employee {
+  id: number;
+  name: string;
+}
+
+interface HasDepartment {
+  department: string;
+}
+
+function displayEmployee<T extends Employee & HasDepartment>(
+  employee: T
+): void {
+  console.log(employee.id);
+  console.log(employee.name);
+  console.log(employee.department);
+}
+```
+
+The `&` means intersection.
+
+The supplied type must satisfy both interfaces.
+
+Example:
+
+```
+displayEmployee({
+  id: 101,
+  name: "Ravi",
+  department: "IT",
+  salary: 50000
+});
+```
+
+This works because the object has all required properties.
+
+## **Generic function overloads**
+
+Sometimes you want a function to behave differently based on the input type.
+
+Function overloads allow you to describe multiple call signatures.
+
+```
+function formatValue(value: string): string;
+function formatValue(value: number): string;
+
+function formatValue(value: string | number): string {
+  if (typeof value === "string") {
+    return value.toUpperCase();
+  }
+
+  return value.toFixed(2);
+}
+```
+
+Use it:
+
+```
+formatValue("ravi"); // "RAVI"
+formatValue(125.5);  // "125.50"
+```
+
+The first two declarations are overload signatures. The final declaration contains the implementation.
+
+This example uses overloads rather than generics. They solve a related problem, but they are different features.
+
+## **Variance: How generic types relate to one another**
+
+This topic matters when passing functions and generic types around.
+
+Let's start with two types:
+
+```
+type Person = {
+  name: string;
+};
+
+type Employee = {
+  name: string;
+  salary: number;
+};
+```
+
+An employee has all the properties of a person, plus salary.
+
+Therefore, an `Employee` value is assignable to a `Person` variable.
+
+```
+const employee: Employee = {
+  name: "Ravi",
+  salary: 50000
+};
+
+const person: Person = employee;
+```
+
+This is valid.
+
+### **Covariance**
+
+A generic type is covariant when its output type follows the direction of the underlying type relationship.
+
+For example:
+
+```
+type Producer<T> = () => T;
+```
+
+A producer returns a value of type `T`.
+
+A producer of employees can be used where a producer of people is expected, because every employee is also a person.
+
+```
+const employeeProducer: Producer<Employee> = () => ({
+  name: "Ravi",
+  salary: 50000
+});
+
+const personProducer: Producer<Person> = employeeProducer;
+```
+
+This is valid.
+
+### **Contravariance**
+
+A generic type is contravariant when its input type moves in the opposite direction.
+
+Consider:
+
+```
+type Consumer<T> = (value: T) => void;
+```
+
+A consumer accepts a value of type `T`.
+
+A function that accepts any `Person` can also accept an `Employee`, because an employee is a person.
+
+```
+const personConsumer: Consumer<Person> = person => {
+  console.log(person.name);
+};
+
+const employeeConsumer: Consumer<Employee> = personConsumer;
+```
+
+This assignment is safe under strict function type checking.
+
+The important difference:
+
+- Producers return values.
+- Consumers accept values.
+- Their assignability rules move in different directions.
+
+Variance becomes more important in reusable libraries, callback APIs and complex generic interfaces. You don't need to memorize every theoretical rule immediately.
+
+## **Practical Employee Management example**
+
+Let's combine several concepts.
+
+```
+type Employee = {
+  id: number;
+  name: string;
+  department: string;
+};
+
+interface Repository<T extends { id: number }> {
+  getAll(): T[];
+  getById(id: number): T | undefined;
+  add(item: T): void;
+}
+
+class EmployeeRepository implements Repository<Employee> {
+  private employees: Employee[] = [];
+
+  getAll(): Employee[] {
+    return this.employees;
+  }
+
+  getById(id: number): Employee | undefined {
+    return this.employees.find(employee => employee.id === id);
+  }
+
+  add(employee: Employee): void {
+    this.employees.push(employee);
+  }
+}
+
+const repository = new EmployeeRepository();
+
+repository.add({
+  id: 101,
+  name: "Ravi",
+  department: "IT"
+});
+
+console.log(repository.getById(101));
+```
+
+This example combines:
+
+- Generic interfaces.
+- Generic constraints.
+- Classes implementing interfaces.
+- Type-safe collections.
+- Reusable repository design.
+
+## **Interview questions with answers**
+
+**Why use generics instead of&#x20;**`any`**?**
+
+Generics preserve the relationship between input and output types. `any` disables useful type checking.
+
+**What is a generic constraint?**
+
+A restriction on the types accepted by a generic parameter, usually expressed using `extends`.
+
+**What is generic inference?**
+
+TypeScript determines the generic type from the arguments supplied to a function or other generic construct.
+
+**What is a generic default?**
+
+A fallback type used when the caller doesn't explicitly supply that generic argument.
+
+**Can an interface use generics?**
+
+Yes. Generic interfaces describe reusable structures for different types.
+
+**What is the difference between covariance and contravariance?**
+
+Covariance follows the direction of a type relationship. Contravariance reverses it. They are especially relevant to function return types and parameters.
+
+**When should you use function overloads instead of generics?**
+
+Use overloads when a function has multiple distinct call signatures or input-output relationships that need separate descriptions.
+
+## **Coding problems with solutions**
+
+### **Create a generic function that returns the first array element**
+
+```
+function getFirst<T>(items: T[]): T | undefined {
+  return items[0];
+}
+
+const firstName = getFirst(["Ravi", "Priya"]);
+const firstNumber = getFirst([10, 20, 30]);
+```
+
+Inferred types:
+
+```
+firstName: string | undefined
+firstNumber: number | undefined
+```
+
+### **Create a generic function that finds an item by ID**
+
+```
+function findById<T extends { id: number }>(
+  items: T[],
+  id: number
+): T | undefined {
+  return items.find(item => item.id === id);
+}
+```
+
+This works with any object type containing a numeric ID.
+
+### **Create a generic repository**
+
+```
+class Repository<T> {
+  private items: T[] = [];
+
+  add(item: T): void {
+    this.items.push(item);
+  }
+
+  getAll(): T[] {
+    return this.items;
+  }
+}
+
+const names = new Repository<string>();
+
+names.add("Ravi");
+names.add("Priya");
+
+console.log(names.getAll());
+```
+
+Output:
+
+```
+["Ravi", "Priya"]
+```
+
+### **Create a generic function with a default type**
+
+```
+function createValue<T = string>(value: T): T {
+  return value;
+}
+
+const name = createValue("Ravi");
+const age = createValue<number>(25);
+```
+
+Inferred types:
+
+```
+name: string
+age: number
+```
+
+## **Key points to remember**
+
+- Generics preserve type information.
+- Generic inference reduces the need to specify types manually.
+- Constraints restrict accepted types.
+- `keyof` and indexed access work well with generics.
+- Default types provide fallback generic arguments.
+- Generic interfaces and classes support reusable designs.
+- Variance describes how generic types relate through assignability.
+
+# **Advanced TypeScript: Declaration Merging, Module Augmentation and Namespaces**
+
+These features help TypeScript organize and extend type definitions.
+
+You'll encounter them in large applications, third-party libraries and projects that extend existing JavaScript APIs.
+
+## **Declaration merging**
+
+Declaration merging means TypeScript combines multiple declarations with the same name into one definition.
+
+Let's start with an example.
+
+```
+interface Employee {
+  id: number;
+  name: string;
+}
+```
+
+Now imagine another part of your application declares the same interface:
+
+```
+interface Employee {
+  department: string;
+}
+```
+
+TypeScript combines both declarations.
+
+The resulting interface is equivalent to:
+
+```
+interface Employee {
+  id: number;
+  name: string;
+  department: string;
+}
+```
+
+You can now create an object:
+
+```
+const employee: Employee = {
+  id: 101,
+  name: "Ravi",
+  department: "IT"
+};
+```
+
+This works because TypeScript merged both declarations.
+
+### **Why is declaration merging useful?**
+
+Imagine your application has separate files for employee details and employee permissions.
+
+One file declares:
+
+```
+interface Employee {
+  id: number;
+  name: string;
+}
+```
+
+Another file adds:
+
+```
+interface Employee {
+  role: string;
+  isActive: boolean;
+}
+```
+
+Both declarations contribute to the same interface.
+
+This helps when extending existing type definitions.
+
+However, declaration merging works only for certain declaration types. It is not a general rule for every TypeScript declaration.
+
+## **What happens when you merge interfaces with conflicting properties?**
+
+Consider:
+
+```
+interface Employee {
+  id: number;
+}
+
+interface Employee {
+  id: string;
+}
+```
+
+This produces an error.
+
+Why?
+
+The same property cannot have incompatible types in merged interface declarations.
+
+Both declarations must agree on the type of a property with the same name.
+
+## **Declaration merging with namespaces**
+
+Namespaces can also merge with certain declarations, including classes, functions and enums.
+
+For example:
+
+```
+class Employee {
+  constructor(public name: string) {}
+}
+
+namespace Employee {
+  export const company = "ABC Technologies";
+}
+```
+
+Now:
+
+```
+const employee = new Employee("Ravi");
+
+console.log(employee.name);
+console.log(Employee.company);
+```
+
+Output:
+
+```
+Ravi
+ABC Technologies
+```
+
+Here:
+
+- The class creates employee instances.
+- The namespace adds a static property to the class name.
+- Both declarations work together.
+
+This is a specialized pattern. Modern application code generally uses ES modules instead of namespaces for organizing files.
+
+## **Module augmentation**
+
+Declaration merging extends declarations in the same type environment.
+
+Module augmentation lets you extend declarations exported by an existing module.
+
+Imagine a third-party library provides this interface:
+
+```
+// employee-library.ts
+
+export interface Employee {
+  id: number;
+  name: string;
+}
+```
+
+You want to add a `department` property without editing the original library.
+
+You can augment the module:
+
+```
+// employee-augmentation.ts
+
+import "employee-library";
+
+declare module "employee-library" {
+  interface Employee {
+    department: string;
+  }
+}
+```
+
+Now TypeScript treats the library's `Employee` interface as including the new property.
+
+You can use:
+
+```
+import { Employee } from "employee-library";
+
+const employee: Employee = {
+  id: 101,
+  name: "Ravi",
+  department: "IT"
+};
+```
+
+This example assumes the library exports an interface named `Employee`.
+
+### **Why is module augmentation useful?**
+
+Consider a third-party library that defines a user object:
+
+```
+interface User {
+  id: number;
+  name: string;
+}
+```
+
+Your application needs an additional property:
+
+```
+interface User {
+  permissions: string[];
+}
+```
+
+If the library's declaration is augmentable, module augmentation lets you extend its type without changing the library's source.
+
+Common places where you encounter this:
+
+- Extending Express request types.
+- Adding custom properties to third-party library interfaces.
+- Extending framework types.
+- Adding application-specific metadata to existing types.
+
+### **Important limitation**
+
+Module augmentation changes TypeScript's understanding of a module's types.
+
+It does not add properties to actual JavaScript objects.
+
+If you declare:
+
+```
+declare module "employee-library" {
+  interface Employee {
+    department: string;
+  }
+}
+```
+
+You still need real application code to supply the `department` value.
+
+A type declaration alone does not change runtime behavior.
+
+## **Namespaces**
+
+A namespace groups related TypeScript declarations under one name.
+
+Consider:
+
+```
+namespace EmployeeManagement {
+  export interface Employee {
+    id: number;
+    name: string;
+  }
+
+  export function displayEmployee(employee: Employee): void {
+    console.log(employee.name);
+  }
+}
+```
+
+Use it:
+
+```
+const employee: EmployeeManagement.Employee = {
+  id: 101,
+  name: "Ravi"
+};
+
+EmployeeManagement.displayEmployee(employee);
+```
+
+Output:
+
+```
+Ravi
+```
+
+Understand the parts:
+
+- `namespace EmployeeManagement` creates a namespace.
+- `export` makes declarations accessible outside it.
+- `EmployeeManagement.Employee` refers to the exported interface.
+- `EmployeeManagement.displayEmployee()` calls the exported function.
+
+Without `export`, the declaration remains private to the namespace.
+
+## **Nested namespaces**
+
+You can create namespaces inside other namespaces.
+
+```
+namespace Company {
+  export namespace Employees {
+    export interface Employee {
+      id: number;
+      name: string;
+    }
+  }
+}
+```
+
+Use it:
+
+```
+const employee: Company.Employees.Employee = {
+  id: 101,
+  name: "Ravi"
+};
+```
+
+This groups related declarations hierarchically.
+
+However, deeply nested namespaces often make application code harder to maintain.
+
+## **Namespaces vs ES modules**
+
+You've already studied imports and exports. ES modules are the standard approach for organizing modern TypeScript applications.
+
+| Namespaces                                | ES modules                        |
+| ----------------------------------------- | --------------------------------- |
+| Group declarations under a namespace      | Organize code into files          |
+| Access using namespace names              | Access using imports              |
+| Can generate namespace-related JavaScript | Use the JavaScript module system  |
+| Often found in older TypeScript projects  | Preferred for modern applications |
+
+Example using ES modules:
+
+```
+// employee.ts
+
+export interface Employee {
+  id: number;
+  name: string;
+}
+
+export function displayEmployee(employee: Employee): void {
+  console.log(employee.name);
+}
+```
+
+Import them:
+
+```
+// app.ts
+
+import {
+  Employee,
+  displayEmployee
+} from "./employee";
+
+const employee: Employee = {
+  id: 101,
+  name: "Ravi"
+};
+
+displayEmployee(employee);
+```
+
+This is generally the preferred approach for modern Vue, React and Node.js projects.
+
+## **The&#x20;**`declare`**&#x20;keyword**
+
+You've seen `declare module`. Let's understand `declare` itself.
+
+`declare` tells TypeScript that something exists outside the current TypeScript code and provides its type information.
+
+Example:
+
+```
+declare const applicationName: string;
+
+console.log(applicationName);
+```
+
+TypeScript accepts this because you've declared the variable's type.
+
+But it does not create the variable in JavaScript.
+
+The variable must exist at runtime through some other mechanism.
+
+### **Declaring a global function**
+
+```
+declare function trackEvent(eventName: string): void;
+```
+
+This tells TypeScript that a function named `trackEvent` exists.
+
+You can call:
+
+```
+trackEvent("employee_created");
+```
+
+But TypeScript does not implement the function.
+
+Some JavaScript library or script must provide it.
+
+### **Declaration files**
+
+TypeScript uses `.d.ts` files to describe types without implementing runtime code.
+
+For example:
+
+```
+// employee.d.ts
+
+interface Employee {
+  id: number;
+  name: string;
+}
+```
+
+This file describes the `Employee` type.
+
+It does not create an employee object or generate JavaScript functionality.
+
+Third-party libraries often provide declaration files so TypeScript understands their APIs.
+
+## **Practical example: Extending Express request types**
+
+A common real-world use of module augmentation is adding an authenticated user to an Express request.
+
+An Express request already has its own type definition.
+
+Your application adds a user property:
+
+```
+// express.d.ts
+
+declare global {
+  namespace Express {
+    interface Request {
+      user?: {
+        id: number;
+        name: string;
+      };
+    }
+  }
+}
+
+export {};
+```
+
+Now your application can access:
+
+```
+app.get("/profile", (req, res) => {
+  console.log(req.user?.name);
+  res.send("Profile");
+});
+```
+
+TypeScript understands `req.user` because the Express request interface was extended.
+
+The actual authentication middleware must still assign the user object at runtime.
+
+This example requires Express and its type definitions to be installed and correctly included in the TypeScript project.
+
+## **Interview questions with answers**
+
+**What is declaration merging?**
+
+TypeScript combines multiple compatible declarations with the same name into one definition.
+
+**Can interfaces merge?**
+
+Yes. Multiple interface declarations with the same name can be combined.
+
+**Can type aliases merge?**
+
+No. Two type aliases with the same name in the same scope produce a duplicate identifier error.
+
+**What is module augmentation?**
+
+It extends an existing module's type declarations without modifying the original module source.
+
+**Does module augmentation change runtime JavaScript?**
+
+No. It changes TypeScript's type information only.
+
+**What is a namespace?**
+
+A namespace groups related declarations under a named scope.
+
+**What is the difference between namespaces and modules?**
+
+Namespaces group declarations under a namespace name. ES modules organize code through file-level imports and exports.
+
+**What is a&#x20;**`.d.ts`**&#x20;file?**
+
+A declaration file that describes types and APIs without providing their runtime implementation.
+
+**What does&#x20;**`declare`**&#x20;do?**
+
+It tells TypeScript that a variable, function or other declaration exists, without implementing it.
+
+## **Coding examples with solutions**
+
+### **Merge two interfaces**
+
+```
+interface Employee {
+  id: number;
+}
+
+interface Employee {
+  name: string;
+}
+
+const employee: Employee = {
+  id: 101,
+  name: "Ravi"
+};
+```
+
+### **Create a namespace**
+
+```
+namespace Department {
+  export const name = "IT";
+
+  export function display(): void {
+    console.log(name);
+  }
+}
+
+Department.display();
+```
+
+Output:
+
+```
+IT
+```
+
+### **Create a declaration file**
+
+```
+// globals.d.ts
+
+declare const appVersion: string;
+```
+
+TypeScript now recognizes `appVersion` as a string.
+
+The actual JavaScript application must provide its value.
+
+## **Key points to remember**
+
+- Declaration merging combines compatible declarations.
+- Interfaces support declaration merging.
+- Module augmentation extends existing module types.
+- Namespaces group related declarations.
+- ES modules are preferred for most modern application code.
+- `declare` describes something that exists elsewhere.
+- `.d.ts` files provide type information without runtime implementation.
+
+# **Advanced TypeScript: Understanding&#x20;**`tsconfig.json`
+
+Every TypeScript project has compiler settings. These settings tell TypeScript how to check your code and how to generate JavaScript.
+
+The configuration file is called `tsconfig.json`.
+
+Since you've already created a TypeScript learning project, we'll use that as our example.
+
+## **What is&#x20;**`tsconfig.json`**?**
+
+Suppose your project contains:
+
+```
+typescript-learning/
+│
+├── src/
+│   ├── hello.ts
+│   └── employee.ts
+│
+├── package.json
+├── package-lock.json
+└── tsconfig.json
+```
+
+The `tsconfig.json` file controls how TypeScript compiles files in your project.
+
+For example, it controls:
+
+- Which JavaScript version TypeScript generates.
+- How strictly TypeScript checks your code.
+- How modules are handled.
+- Where compiled JavaScript files are stored.
+- Whether TypeScript generates JavaScript at all.
+
+## **Creating the configuration file**
+
+Inside your project terminal, run:
+
+```
+npx tsc --init
+```
+
+This creates `tsconfig.json`.
+
+To compile your project using this configuration:
+
+```
+npx tsc
+```
+
+To check your code without generating JavaScript:
+
+```
+npx tsc --noEmit
+```
+
+Important: When you run `npx tsc` without specifying a file, TypeScript looks for `tsconfig.json` and uses its settings.
+
+When you run `npx tsc hello.ts`, the command compiles that specific file and does not use the project configuration in the same way. For project compilation, use `npx tsc` or `npx tsc -p .`.
+
+## **Understanding the important compiler options**
+
+Let's study the settings one by one.
+
+### `target`
+
+Controls the JavaScript version generated by TypeScript.
+
+```
+{
+  "compilerOptions": {
+    "target": "ES2020"
+  }
+}
+```
+
+Suppose you write:
+
+```
+const employeeName = "Ravi";
+
+const message = `Hello ${employeeName}`;
+```
+
+The compiler uses the selected target to decide which JavaScript features need transformation.
+
+Some newer JavaScript features remain unchanged when the target supports them.
+
+Common values:
+
+| Target   | Meaning                              |
+| -------- | ------------------------------------ |
+| `ES5`    | Older JavaScript                     |
+| `ES2015` | ES6 JavaScript                       |
+| `ES2017` | ES2017 JavaScript                    |
+| `ES2020` | ES2020 JavaScript                    |
+| `ES2022` | ES2022 JavaScript                    |
+| `ESNext` | Latest supported JavaScript features |
+
+Choose a target based on the environments where your application runs.
+
+### `strict`
+
+This is one of the most important settings.
+
+```
+{
+  "compilerOptions": {
+    "strict": true
+  }
+}
+```
+
+It enables a group of stricter type-checking options.
+
+For example:
+
+```
+function greet(name) {
+  return "Hello " + name;
+}
+```
+
+Without strict checking, TypeScript might allow the implicit `any` parameter depending on the other settings.
+
+With strict checking, TypeScript reports an error because `name` has no declared or inferred type.
+
+Correct version:
+
+```
+function greet(name: string): string {
+  return "Hello " + name;
+}
+```
+
+For most new TypeScript projects, enable strict mode.
+
+### `noImplicitAny`
+
+This option prevents TypeScript from silently assigning `any` to variables or parameters when it cannot infer a type.
+
+```
+{
+  "compilerOptions": {
+    "noImplicitAny": true
+  }
+}
+```
+
+Example:
+
+```
+function calculateSalary(salary) {
+  return salary * 12;
+}
+```
+
+TypeScript reports an error because `salary` has an implicit `any` type.
+
+Correct:
+
+```
+function calculateSalary(salary: number): number {
+  return salary * 12;
+}
+```
+
+Explicit `any` is still allowed. This option targets implicit `any`.
+
+### `strictNullChecks`
+
+This option makes TypeScript treat `null` and `undefined` as separate types.
+
+```
+{
+  "compilerOptions": {
+    "strictNullChecks": true
+  }
+}
+```
+
+Consider:
+
+```
+let employeeName: string = "Ravi";
+
+employeeName = null;
+```
+
+TypeScript reports an error.
+
+Why?
+
+`string` does not include `null`.
+
+If the variable is allowed to be null, declare that explicitly:
+
+```
+let employeeName: string | null = "Ravi";
+
+employeeName = null;
+```
+
+This prevents many errors caused by missing values.
+
+### `noImplicitReturns`
+
+Ensures that a function does not accidentally leave some execution paths without returning a value.
+
+```
+{
+  "compilerOptions": {
+    "noImplicitReturns": true
+  }
+}
+```
+
+Consider:
+
+```
+function getEmployeeStatus(active: boolean): string {
+  if (active) {
+    return "Active";
+  }
+}
+```
+
+The function has no return statement when `active` is false.
+
+TypeScript reports an error.
+
+Correct:
+
+```
+function getEmployeeStatus(active: boolean): string {
+  if (active) {
+    return "Active";
+  }
+
+  return "Inactive";
+}
+```
+
+### `noUnusedLocals`**&#x20;and&#x20;**`noUnusedParameters`
+
+These options help identify unused variables and parameters.
+
+```
+{
+  "compilerOptions": {
+    "noUnusedLocals": true,
+    "noUnusedParameters": true
+  }
+}
+```
+
+Example:
+
+```
+function calculateSalary(salary: number, bonus: number) {
+  const tax = 5000;
+
+  return salary + bonus;
+}
+```
+
+`tax` is declared but never used.
+
+With `noUnusedLocals`, TypeScript reports this.
+
+With `noUnusedParameters`, TypeScript also reports unused function parameters.
+
+These options help maintain clean code.
+
+## **Advanced strict checking options**
+
+### `noUncheckedIndexedAccess`
+
+This option makes array and index-signature access safer.
+
+Without this option:
+
+```
+const employees = ["Ravi", "Priya"];
+
+const employee = employees[5];
+```
+
+TypeScript normally treats `employee` as a string.
+
+But index `5` doesn't exist.
+
+With:
+
+```
+{
+  "compilerOptions": {
+    "noUncheckedIndexedAccess": true
+  }
+}
+```
+
+The inferred type becomes:
+
+```
+string | undefined
+```
+
+Now you need to handle the missing value:
+
+```
+if (employee !== undefined) {
+  console.log(employee.toUpperCase());
+}
+```
+
+This is useful when working with arrays, dictionaries and lookup objects.
+
+### `exactOptionalPropertyTypes`
+
+This option makes optional properties stricter.
+
+Consider:
+
+```
+type Employee = {
+  name?: string;
+};
+```
+
+Without this option, TypeScript generally allows:
+
+```
+const employee: Employee = {
+  name: undefined
+};
+```
+
+With `exactOptionalPropertyTypes: true`, this assignment is rejected unless `undefined` is explicitly included in the property type.
+
+If you want both an optional property and an explicitly allowed `undefined` value:
+
+```
+type Employee = {
+  name?: string | undefined;
+};
+```
+
+The distinction:
+
+- An omitted property is not present.
+- A property explicitly set to `undefined` is present with an undefined value.
+
+This option helps when the difference matters, especially in APIs and object updates.
+
+### `useUnknownInCatchVariables`
+
+This option makes caught errors default to `unknown` instead of `any`.
+
+```
+{
+  "compilerOptions": {
+    "useUnknownInCatchVariables": true
+  }
+}
+```
+
+Example:
+
+```
+try {
+  throw new Error("Something failed");
+} catch (error) {
+  console.log(error.message);
+}
+```
+
+TypeScript reports an error because `error` is `unknown`.
+
+You must check its type:
+
+```
+try {
+  throw new Error("Something failed");
+} catch (error) {
+  if (error instanceof Error) {
+    console.log(error.message);
+  }
+}
+```
+
+This is safer because JavaScript allows throwing strings, objects and other values, not only `Error` instances.
+
+## **Module and import settings**
+
+### `module`
+
+Controls the module format used for generated JavaScript.
+
+```
+{
+  "compilerOptions": {
+    "module": "ESNext"
+  }
+}
+```
+
+Common values include:
+
+- `CommonJS`
+- `ESNext`
+- `NodeNext`
+- `Preserve`
+
+For modern frontend projects, `ESNext` or `Preserve` is common, depending on the build tool.
+
+For Node.js projects, `NodeNext` is useful when following Node's native ESM and CommonJS rules.
+
+The correct choice depends on your runtime and build system.
+
+### `moduleResolution`
+
+Controls how TypeScript locates imported modules.
+
+Example:
+
+```
+import { Employee } from "./employee";
+```
+
+TypeScript must find the corresponding source or declaration file.
+
+Common resolution strategies include:
+
+- `Bundler`, for bundler-based projects.
+- `NodeNext`, for modern Node.js module resolution.
+- `Node10`, for older Node.js-style resolution.
+
+For Vite-based Vue projects, `Bundler` is a common choice.
+
+### `esModuleInterop`
+
+Helps with interoperability between CommonJS modules and ES module-style imports.
+
+```
+{
+  "compilerOptions": {
+    "esModuleInterop": true
+  }
+}
+```
+
+For example, it supports default-import syntax for many CommonJS packages.
+
+This option is especially relevant when working with older JavaScript libraries.
+
+### `resolveJsonModule`
+
+Allows you to import JSON files as modules.
+
+```
+{
+  "compilerOptions": {
+    "resolveJsonModule": true
+  }
+}
+```
+
+Example:
+
+```
+import employee from "./employee.json";
+
+console.log(employee.name);
+```
+
+Without the appropriate setting, TypeScript might reject this import.
+
+## **Output settings**
+
+### `rootDir`
+
+Specifies the root directory of your source files.
+
+```
+{
+  "compilerOptions": {
+    "rootDir": "./src"
+  }
+}
+```
+
+### `outDir`
+
+Specifies where compiled JavaScript files should go.
+
+```
+{
+  "compilerOptions": {
+    "outDir": "./dist"
+  }
+}
+```
+
+For example:
+
+```
+src/
+  employee.ts
+  department.ts
+
+dist/
+  employee.js
+  department.js
+```
+
+TypeScript preserves the relevant source directory structure inside the output directory.
+
+### `sourceMap`
+
+Generates source map files.
+
+```
+{
+  "compilerOptions": {
+    "sourceMap": true
+  }
+}
+```
+
+A source map connects generated JavaScript back to the original TypeScript source.
+
+This helps you debug TypeScript code in browser developer tools.
+
+### `declaration`
+
+Generates `.d.ts` declaration files.
+
+```
+{
+  "compilerOptions": {
+    "declaration": true
+  }
+}
+```
+
+This is useful when building reusable libraries that other TypeScript projects will consume.
+
+### `noEmit`
+
+Prevents TypeScript from generating JavaScript output.
+
+```
+{
+  "compilerOptions": {
+    "noEmit": true
+  }
+}
+```
+
+This is common in projects where another tool, such as Vite, handles the actual JavaScript transformation.
+
+TypeScript still performs type checking when invoked with the appropriate project command.
+
+## **Other important options**
+
+| Option                 | Purpose                                                               |
+| ---------------------- | --------------------------------------------------------------------- |
+| `lib`                  | Specifies built-in JavaScript and environment API type definitions    |
+| `types`                | Controls which visible `@types` packages are automatically included   |
+| `skipLibCheck`         | Skips type checking of declaration files                              |
+| `isolatedModules`      | Checks whether each file is compatible with single-file transpilation |
+| `verbatimModuleSyntax` | Makes import/export behavior more explicit                            |
+| `allowJs`              | Allows JavaScript files in a TypeScript project                       |
+| `checkJs`              | Enables type checking in JavaScript files                             |
+| `incremental`          | Stores build information to speed up later compilations               |
+| `baseUrl` and `paths`  | Configure module lookup and import aliases                            |
+
+Let's understand a few important ones.
+
+### `lib`
+
+Specifies which built-in API types TypeScript should know about.
+
+For example:
+
+```
+{
+  "compilerOptions": {
+    "lib": ["ES2022", "DOM", "DOM.Iterable"]
+  }
+}
+```
+
+This gives TypeScript definitions for:
+
+- Modern JavaScript APIs.
+- Browser APIs such as `document` and `window`.
+- Iterable DOM collections.
+
+It does not install or create these APIs. They must exist in the runtime environment.
+
+### `types`
+
+Controls which `@types` packages are automatically included in the global scope.
+
+For example:
+
+```
+{
+  "compilerOptions": {
+    "types": ["node", "vite/client"]
+  }
+}
+```
+
+This is useful when you need specific environment types.
+
+It does not prevent you from importing other packages' types.
+
+### `skipLibCheck`
+
+```
+{
+  "compilerOptions": {
+    "skipLibCheck": true
+  }
+}
+```
+
+Skips checking declaration files such as `.d.ts` files.
+
+This often speeds up builds and avoids errors originating in third-party type declarations.
+
+Your own application code is still type-checked.
+
+### `isolatedModules`
+
+```
+{
+  "compilerOptions": {
+    "isolatedModules": true
+  }
+}
+```
+
+Checks whether each TypeScript file can be safely transformed independently.
+
+This matters when using tools such as Vite, esbuild or Babel, which often transpile files separately instead of performing full TypeScript compilation.
+
+## **Example production-oriented configuration**
+
+Here is a general strict configuration for a TypeScript application compiled by a modern bundler.
+
+```
+{
+  "compilerOptions": {
+    "target": "ES2022",
+    "module": "ESNext",
+    "moduleResolution": "Bundler",
+
+    "strict": true,
+    "noUncheckedIndexedAccess": true,
+    "exactOptionalPropertyTypes": true,
+    "noImplicitReturns": true,
+    "noUnusedLocals": true,
+    "noUnusedParameters": true,
+
+    "useUnknownInCatchVariables": true,
+
+    "noEmit": true,
+    "isolatedModules": true,
+    "verbatimModuleSyntax": true,
+    "skipLibCheck": true,
+
+    "lib": ["ES2022", "DOM", "DOM.Iterable"]
+  },
+  "include": ["src"]
+}
+```
+
+This is an example, not a universal configuration.
+
+For a Vue application, the actual project configuration often includes Vue-specific settings, multiple TypeScript project configurations and Vite-related types.
+
+## **How&#x20;**`tsconfig.json`**&#x20;works in a Vue 3 project**
+
+Your Vue project uses Vite.
+
+The workflow generally looks like this:
+
+**TypeScript and Vue source files**
+
+.ts, .vue and related files
+
+**TypeScript checker**
+
+vue-tsc
+
+Type checking
+
+**Vite**
+
+Build and transform
+
+JavaScript output
+
+**Browser-ready application**
+
+The distinction matters:
+
+- Vite transforms TypeScript into JavaScript during development and builds.
+- Vite does not perform complete TypeScript type checking by default.
+- `vue-tsc` checks TypeScript and Vue component types.
+
+A common Vue project script is:
+
+```
+{
+  "scripts": {
+    "dev": "vite",
+    "build": "vue-tsc -b && vite build",
+    "type-check": "vue-tsc --noEmit"
+  }
+}
+```
+
+The exact scripts depend on your project setup.
+
+## **Interview questions with answers**
+
+**What is&#x20;**`tsconfig.json`**?**
+
+It is the configuration file that controls TypeScript compiler behavior and project settings.
+
+**What does&#x20;**`strict: true`**&#x20;do?**
+
+It enables a group of strict type-checking options.
+
+**What is the difference between&#x20;**`noImplicitAny`**&#x20;and&#x20;**`strictNullChecks`**?**
+
+`noImplicitAny` prevents implicit `any` types. `strictNullChecks` treats `null` and `undefined` as distinct types.
+
+**What is&#x20;**`noUncheckedIndexedAccess`**?**
+
+It adds `undefined` to the type of potentially missing indexed values.
+
+**What does&#x20;**`target`**&#x20;control?**
+
+The JavaScript language version generated by TypeScript.
+
+**What does&#x20;**`moduleResolution`**&#x20;control?**
+
+How TypeScript finds imported modules and their type declarations.
+
+**What is the difference between&#x20;**`noEmit`**&#x20;and&#x20;**`noEmitOnError`**?**
+
+- `noEmit` prevents JavaScript output altogether.
+- `noEmitOnError` prevents output when compilation reports errors.
+
+**Does Vite perform TypeScript type checking automatically?**
+
+Vite transforms TypeScript but does not perform full type checking by default. Use `vue-tsc` or another checker.
+
+**What is the purpose of&#x20;**`skipLibCheck`**?**
+
+It skips checking declaration files, often improving compilation speed.
+
+## **Coding and configuration exercises with solutions**
+
+### **Enable strict checking**
+
+```
+{
+  "compilerOptions": {
+    "strict": true
+  }
+}
+```
+
+### **Prevent unsafe array indexing**
+
+```
+{
+  "compilerOptions": {
+    "noUncheckedIndexedAccess": true
+  }
+}
+```
+
+### **Generate JavaScript into a separate folder**
+
+```
+{
+  "compilerOptions": {
+    "rootDir": "./src",
+    "outDir": "./dist"
+  }
+}
+```
+
+### **Check code without generating JavaScript**
+
+```
+npx tsc --noEmit
+```
+
+### **Check a Vue 3 project**
+
+```
+npx vue-tsc --noEmit
+```
+
+This requires `vue-tsc` to be installed in the project.
+
+## **Key points to remember**
+
+- `tsconfig.json` controls TypeScript compilation and checking.
+- `strict` enables stronger type safety.
+- `target` controls generated JavaScript compatibility.
+- `module` and `moduleResolution` control module handling.
+- `noUncheckedIndexedAccess` makes array and object indexing safer.
+- `outDir` controls generated file location.
+- `noEmit` disables JavaScript generation.
+- Vue projects commonly use `vue-tsc` for type checking.
+
+# **Advanced TypeScript: Runtime Behavior, Type Erasure and Type Safety**
+
+One important thing separates TypeScript from languages that enforce types at runtime.
+
+TypeScript checks types during development and compilation. Most TypeScript types disappear when the code becomes JavaScript.
+
+Understanding this is essential when building production applications.
+
+## **Type erasure**
+
+Type erasure means TypeScript removes type annotations and type-only declarations when generating JavaScript.
+
+Consider:
+
+```
+let employeeName: string = "Ravi";
+
+let employeeAge: number = 25;
+
+function greet(name: string): string {
+  return `Hello ${name}`;
+}
+```
+
+After compilation, the JavaScript looks like:
+
+```
+let employeeName = "Ravi";
+
+let employeeAge = 25;
+
+function greet(name) {
+  return `Hello ${name}`;
+}
+```
+
+Notice what disappeared:
+
+- `: string`
+- `: number`
+- Function parameter types.
+- Function return types.
+
+The browser executes the generated JavaScript.
+
+It does not know that `employeeName` was originally declared as a string in TypeScript.
+
+### **Do interfaces exist at runtime?**
+
+Consider:
+
+```
+interface Employee {
+  id: number;
+  name: string;
+}
+```
+
+This interface disappears completely during compilation.
+
+There is no JavaScript interface object.
+
+The same applies to type aliases:
+
+```
+type Department = "IT" | "HR";
+```
+
+The type alias disappears too.
+
+### **Do classes exist at runtime?**
+
+Classes are different.
+
+```
+class Employee {
+  constructor(public name: string) {}
+}
+```
+
+The class remains as JavaScript code.
+
+However, the TypeScript-specific parameter property syntax is transformed.
+
+The resulting JavaScript is conceptually similar to:
+
+```
+class Employee {
+  constructor(name) {
+    this.name = name;
+  }
+}
+```
+
+Remember:
+
+| TypeScript feature | Runtime behavior               |
+| ------------------ | ------------------------------ |
+| Type annotations   | Erased                         |
+| Interfaces         | Erased                         |
+| Type aliases       | Erased                         |
+| Generic parameters | Erased                         |
+| Type assertions    | Erased                         |
+| Classes            | Remain as JavaScript classes   |
+| Functions          | Remain as JavaScript functions |
+| Variables          | Remain as JavaScript variables |
+
+## **TypeScript does not validate API data**
+
+This is one of the most important practical limitations.
+
+Suppose your application calls an API.
+
+```
+type Employee = {
+  id: number;
+  name: string;
+  salary: number;
+};
+```
+
+You write:
+
+```
+const response = await fetch("/api/employees/101");
+
+const employee: Employee = await response.json();
+```
+
+You might assume the API response follows the `Employee` type.
+
+But TypeScript does not verify the actual JSON data.
+
+The server might return:
+
+```
+{
+  "id": "wrong-value",
+  "name": 123,
+  "salary": null
+}
+```
+
+Your TypeScript declaration does not prevent this.
+
+Why?
+
+Because TypeScript checks your source code. It does not inspect the actual API response at runtime.
+
+## **Safely handling API data with&#x20;**`unknown`
+
+A safer approach is to treat external data as `unknown`.
+
+```
+const response = await fetch("/api/employees/101");
+
+const data: unknown = await response.json();
+```
+
+Now TypeScript does not allow you to use arbitrary properties.
+
+For example:
+
+```
+console.log(data.name);
+```
+
+This produces an error.
+
+Why?
+
+TypeScript does not know the structure of `data`.
+
+You must validate it.
+
+## **Runtime validation using type guards**
+
+A type guard checks the actual value and helps TypeScript narrow its type.
+
+Let's build one.
+
+```
+type Employee = {
+  id: number;
+  name: string;
+  salary: number;
+};
+```
+
+Create a validation function:
+
+```
+function isEmployee(value: unknown): value is Employee {
+  if (
+    typeof value !== "object" ||
+    value === null
+  ) {
+    return false;
+  }
+
+  if (
+    !("id" in value) ||
+    !("name" in value) ||
+    !("salary" in value)
+  ) {
+    return false;
+  }
+
+  return (
+    typeof value.id === "number" &&
+    typeof value.name === "string" &&
+    typeof value.salary === "number"
+  );
+}
+```
+
+Understand the checks:
+
+- `typeof value !== "object"` rejects primitive values.
+- `value === null` rejects null.
+- The `in` operator checks whether the required properties exist.
+- The final checks validate each property's actual type.
+- `value is Employee` tells TypeScript what the function establishes when it returns `true`.
+
+Now use it:
+
+```
+const data: unknown = await response.json();
+
+if (isEmployee(data)) {
+  console.log(data.name);
+  console.log(data.salary);
+} else {
+  console.log("Invalid employee data");
+}
+```
+
+This is safer because you check the real data before using it.
+
+The example validates these three fields. A production validator might also check whether additional fields are allowed, whether numbers fall within valid ranges and whether nested data has the expected structure.
+
+## **Branded types**
+
+TypeScript uses structural typing by default.
+
+This means two types are compatible when their structures match.
+
+Consider:
+
+```
+type EmployeeId = number;
+type DepartmentId = number;
+```
+
+Both are just aliases for `number`.
+
+Therefore:
+
+```
+const employeeId: EmployeeId = 101;
+
+const departmentId: DepartmentId = employeeId;
+```
+
+This is allowed.
+
+But imagine your application must never confuse an employee ID with a department ID.
+
+Branded types help prevent this.
+
+### **Creating a branded type**
+
+```
+type EmployeeId = number & {
+  readonly __brand: "EmployeeId";
+};
+
+type DepartmentId = number & {
+  readonly __brand: "DepartmentId";
+};
+```
+
+Now create a conversion function:
+
+```
+function createEmployeeId(value: number): EmployeeId {
+  return value as EmployeeId;
+}
+
+function createDepartmentId(value: number): DepartmentId {
+  return value as DepartmentId;
+}
+```
+
+Use them:
+
+```
+const employeeId = createEmployeeId(101);
+
+const departmentId: DepartmentId = employeeId;
+```
+
+TypeScript reports an error.
+
+Why?
+
+Although both values are numbers at runtime, their branded types are different.
+
+### **Practical example**
+
+```
+function getEmployee(id: EmployeeId): void {
+  console.log("Employee ID:", id);
+}
+
+const employeeId = createEmployeeId(101);
+const departmentId = createDepartmentId(10);
+
+getEmployee(employeeId);
+
+// Error
+getEmployee(departmentId);
+```
+
+This is useful when an application contains several identifiers that share the same primitive type.
+
+Important:
+
+Branded types provide compile-time distinctions only. The brand does not exist at runtime. You should validate incoming IDs before converting them into branded values.
+
+## **Discriminated unions at runtime**
+
+You previously studied discriminated unions. Let's revisit them from a runtime perspective.
+
+Suppose an API returns either success or failure.
+
+```
+type ApiResult =
+  | {
+      status: "success";
+      data: Employee;
+    }
+  | {
+      status: "error";
+      message: string;
+    };
+```
+
+The `status` property distinguishes the two possibilities.
+
+Now:
+
+```
+function handleResult(result: ApiResult): void {
+  if (result.status === "success") {
+    console.log(result.data.name);
+  } else {
+    console.log(result.message);
+  }
+}
+```
+
+TypeScript narrows the type based on the actual value of `status`.
+
+This is useful for:
+
+- API responses.
+- Form submission states.
+- Loading and error states.
+- Authentication states.
+- Application workflows.
+
+## **Exhaustiveness checking with&#x20;**`never`
+
+Suppose you have these application states:
+
+```
+type EmployeeStatus =
+  | "Active"
+  | "Inactive"
+  | "On Leave";
+```
+
+You need to handle every status.
+
+```
+function getStatusMessage(status: EmployeeStatus): string {
+  switch (status) {
+    case "Active":
+      return "Employee is active";
+
+    case "Inactive":
+      return "Employee is inactive";
+
+    case "On Leave":
+      return "Employee is on leave";
+  }
+}
+```
+
+Now imagine someone adds another status:
+
+```
+type EmployeeStatus =
+  | "Active"
+  | "Inactive"
+  | "On Leave"
+  | "Terminated";
+```
+
+Your function doesn't handle `"Terminated"`.
+
+Use `never` to catch this.
+
+```
+function assertNever(value: never): never {
+  throw new Error(`Unexpected value: ${value}`);
+}
+```
+
+Then:
+
+```
+function getStatusMessage(status: EmployeeStatus): string {
+  switch (status) {
+    case "Active":
+      return "Employee is active";
+
+    case "Inactive":
+      return "Employee is inactive";
+
+    case "On Leave":
+      return "Employee is on leave";
+
+    default:
+      return assertNever(status);
+  }
+}
+```
+
+Now TypeScript reports an error if a status is missing.
+
+This is called exhaustive checking.
+
+It is particularly useful when your application has many possible states.
+
+## **Type assertions do not validate data**
+
+You have studied `as` before.
+
+Let's understand its limitation again.
+
+```
+const data: unknown = "Hello";
+
+const employee = data as Employee;
+```
+
+TypeScript accepts this assertion.
+
+But the actual value is still a string.
+
+```
+console.log(employee.name);
+```
+
+At runtime, `employee.name` is `undefined`.
+
+The assertion does not convert or validate the value.
+
+Use runtime validation instead.
+
+## `instanceof`**&#x20;versus&#x20;**`typeof`
+
+Both help narrow types, but they check different things.
+
+### `typeof`
+
+Checks primitive runtime types and a few special categories.
+
+```
+function displayValue(value: string | number): void {
+  if (typeof value === "string") {
+    console.log(value.toUpperCase());
+  } else {
+    console.log(value.toFixed(2));
+  }
+}
+```
+
+### `instanceof`
+
+Checks whether an object belongs to a particular constructor's prototype chain.
+
+```
+class Employee {
+  constructor(public name: string) {}
+}
+
+const value: unknown = new Employee("Ravi");
+
+if (value instanceof Employee) {
+  console.log(value.name);
+}
+```
+
+`instanceof` is useful for class instances, but it is not a general-purpose validator for plain JSON objects.
+
+## **Practical example: Safe employee API function**
+
+Let's combine these concepts.
+
+```
+type Employee = {
+  id: number;
+  name: string;
+  salary: number;
+};
+
+function isEmployee(value: unknown): value is Employee {
+  if (typeof value !== "object" || value === null) {
+    return false;
+  }
+
+  if (
+    !("id" in value) ||
+    !("name" in value) ||
+    !("salary" in value)
+  ) {
+    return false;
+  }
+
+  return (
+    typeof value.id === "number" &&
+    typeof value.name === "string" &&
+    typeof value.salary === "number"
+  );
+}
+
+async function fetchEmployee(id: number): Promise<Employee> {
+  const response = await fetch(`/api/employees/${id}`);
+
+  if (!response.ok) {
+    throw new Error("Failed to fetch employee");
+  }
+
+  const data: unknown = await response.json();
+
+  if (!isEmployee(data)) {
+    throw new Error("Invalid employee response");
+  }
+
+  return data;
+}
+```
+
+What happens here?
+
+- The API request runs.
+- The response status is checked.
+- The JSON is treated as `unknown`.
+- The actual object is validated.
+- Only valid employee data is returned.
+
+This is a safer pattern for production applications.
+
+## **Interview questions with answers**
+
+**What is type erasure?**
+
+Type erasure means TypeScript removes type-only information during compilation to JavaScript.
+
+**Do interfaces exist at runtime?**
+
+No. Interfaces are removed during compilation.
+
+**Does TypeScript validate API responses?**
+
+No. You need runtime validation.
+
+**Why use&#x20;**`unknown`**&#x20;instead of&#x20;**`any`**&#x20;for external data?**
+
+`unknown` forces you to validate or narrow the value before using it. `any` disables that protection.
+
+**What is a branded type?**
+
+A branded type adds a compile-time distinction to an existing type, such as distinguishing employee IDs from department IDs.
+
+**Does a type assertion perform runtime conversion?**
+
+No. It only changes how TypeScript treats the value during type checking.
+
+**What is exhaustive checking?**
+
+It ensures every possible member of a union is handled, often using `never`.
+
+**What is the difference between&#x20;**`typeof`**&#x20;and&#x20;**`instanceof`**?**
+
+`typeof` checks runtime primitive categories. `instanceof` checks an object's relationship to a constructor's prototype chain.
+
+## **Coding problems with solutions**
+
+### **Validate a number received from an API**
+
+```
+function isNumber(value: unknown): value is number {
+  return typeof value === "number" && Number.isFinite(value);
+}
+```
+
+This checks that the value is a finite number.
+
+### **Distinguish employee IDs from department IDs**
+
+```
+type EmployeeId = number & {
+  readonly __brand: "EmployeeId";
+};
+
+type DepartmentId = number & {
+  readonly __brand: "DepartmentId";
+};
+
+const employeeId = 101 as EmployeeId;
+const departmentId = 10 as DepartmentId;
+```
+
+The two types are no longer interchangeable.
+
+In production code, use validated factory functions rather than asserting arbitrary external values.
+
+### **Handle every employee status**
+
+```
+type Status = "Active" | "Inactive";
+
+function displayStatus(status: Status): string {
+  switch (status) {
+    case "Active":
+      return "Working";
+
+    case "Inactive":
+      return "Not working";
+
+    default:
+      return assertNever(status);
+  }
+}
+
+function assertNever(value: never): never {
+  throw new Error(`Unexpected value: ${value}`);
+}
+```
+
+## **Key points to remember**
+
+- TypeScript types are mostly erased during compilation.
+- Interfaces, aliases and generic parameters do not exist at runtime.
+- TypeScript does not validate external API data.
+- Use `unknown` and runtime checks for untrusted data.
+- Branded types distinguish otherwise identical primitive types.
+- Discriminated unions help model application states.
+- `never` supports exhaustive checking.
+- Type assertions do not convert or validate values.
+
+# **Advanced TypeScript: Advanced Function Typing**
+
+You already studied basic functions, optional parameters, default parameters, rest parameters and function return types.
+
+Now let's study how TypeScript handles more complex functions.
+
+These concepts appear in reusable utilities, API clients, Vue composables and large frontend applications.
+
+## **Function type signatures**
+
+A function type describes what arguments a function accepts and what it returns.
+
+Consider:
+
+```
+type AddFunction = (a: number, b: number) => number;
+```
+
+This means:
+
+- The function accepts two numbers.
+- It returns a number.
+
+You can assign a function to this type:
+
+```
+const add: AddFunction = (a, b) => {
+  return a + b;
+};
+
+console.log(add(10, 20));
+```
+
+Output:
+
+```
+30
+```
+
+This function is also valid:
+
+```
+const multiply: AddFunction = (a, b) => a * b;
+```
+
+But this is invalid:
+
+```
+const invalid: AddFunction = (a, b) => {
+  return "Hello";
+};
+```
+
+The function returns a string instead of a number.
+
+### **Function types with object properties**
+
+You can define function types inside an object.
+
+```
+type Employee = {
+  name: string;
+  salary: number;
+  getAnnualSalary: (bonus: number) => number;
+};
+```
+
+Implementation:
+
+```
+const employee: Employee = {
+  name: "Ravi",
+  salary: 50000,
+
+  getAnnualSalary(bonus) {
+    return this.salary * 12 + bonus;
+  }
+};
+```
+
+TypeScript checks the method's parameter and return types.
+
+## **Function overloads**
+
+Sometimes one function needs to accept different combinations of arguments and return different types.
+
+Function overloads describe these combinations.
+
+Consider a function that searches employees.
+
+- If you provide a number, it returns one employee.
+- If you provide a string, it returns an array of employees.
+
+Define the employee type:
+
+```
+type Employee = {
+  id: number;
+  name: string;
+};
+```
+
+Create overload signatures:
+
+```
+function findEmployee(id: number): Employee | undefined;
+
+function findEmployee(name: string): Employee[];
+```
+
+Now write the implementation:
+
+```
+function findEmployee(idOrName: number | string): Employee | Employee[] | undefined {
+  const employees: Employee[] = [
+    { id: 101, name: "Ravi" },
+    { id: 102, name: "Priya" },
+    { id: 103, name: "Arun" }
+  ];
+
+  if (typeof idOrName === "number") {
+    return employees.find(employee => employee.id === idOrName);
+  }
+
+  return employees.filter(employee =>
+    employee.name.toLowerCase().includes(idOrName.toLowerCase())
+  );
+}
+```
+
+Usage:
+
+```
+const employee = findEmployee(101);
+
+const matchingEmployees = findEmployee("a");
+```
+
+Inferred types:
+
+```
+employee;
+// Employee | undefined
+
+matchingEmployees;
+// Employee[]
+```
+
+Notice something important.
+
+The implementation signature is not directly exposed to callers. Callers see the overload signatures.
+
+This gives more precise return types.
+
+### **Why not use a union parameter alone?**
+
+You might write:
+
+```
+function findEmployee(idOrName: number | string):
+  Employee | Employee[] | undefined {
+  // Implementation
+}
+```
+
+This is valid, but every caller receives the broad return type.
+
+The caller must narrow the result before using it.
+
+Overloads give callers more precise types based on their arguments.
+
+## **Generic functions versus overloads**
+
+Suppose you want a function that returns the first element of an array.
+
+A generic function is a good choice.
+
+```
+function getFirst<T>(items: T[]): T | undefined {
+  return items[0];
+}
+```
+
+Usage:
+
+```
+const firstNumber = getFirst([10, 20, 30]);
+
+const firstName = getFirst(["Ravi", "Priya"]);
+```
+
+Inferred types:
+
+```
+firstNumber;
+// number | undefined
+
+firstName;
+// string | undefined
+```
+
+Use generics when the function follows a reusable relationship between input and output types.
+
+Use overloads when different input patterns require different return types or behavior.
+
+## **Type predicates**
+
+A type predicate is a special return type that tells TypeScript what type a function verifies.
+
+You have already seen this syntax:
+
+```
+function isEmployee(value: unknown): value is Employee {
+  // Validation
+}
+```
+
+Let's understand it more carefully.
+
+Suppose you have:
+
+```
+type Employee = {
+  id: number;
+  name: string;
+};
+
+type Manager = {
+  id: number;
+  name: string;
+  teamSize: number;
+};
+```
+
+Both types share `id` and `name`.
+
+A function can check whether a value is a manager.
+
+```
+function isManager(person: Employee | Manager): person is Manager {
+  return "teamSize" in person;
+}
+```
+
+Usage:
+
+```
+function displayPerson(person: Employee | Manager): void {
+  if (isManager(person)) {
+    console.log(person.teamSize);
+  } else {
+    console.log(person.name);
+  }
+}
+```
+
+Inside the `if` block, TypeScript knows `person` is a `Manager`.
+
+Inside the `else` block, it knows the value is an `Employee`.
+
+Important: TypeScript trusts your predicate declaration. It does not prove that your implementation is correct. Your check must genuinely validate the claimed type.
+
+## **Assertion functions**
+
+A type predicate returns `true` or `false`.
+
+An assertion function works differently.
+
+It either:
+
+- Completes successfully and establishes a type.
+- Throws an error when the condition fails.
+
+Consider:
+
+```
+function assertIsString(value: unknown): asserts value is string {
+  if (typeof value !== "string") {
+    throw new Error("Expected a string");
+  }
+}
+```
+
+Usage:
+
+```
+let employeeName: unknown = "Ravi";
+
+assertIsString(employeeName);
+
+console.log(employeeName.toUpperCase());
+```
+
+After the assertion succeeds, TypeScript treats `employeeName` as a string.
+
+If the value is not a string, the function throws an error.
+
+### **Difference between type predicates and assertion functions**
+
+| Type predicate                   | Assertion function                  |
+| -------------------------------- | ----------------------------------- |
+| Returns a boolean                | Returns no useful value             |
+| Uses `value is Type`             | Uses `asserts value is Type`        |
+| Caller checks the result         | Function throws if validation fails |
+| Useful for conditional branching | Useful for enforcing requirements   |
+
+Example:
+
+```
+if (isManager(person)) {
+  // Handle manager
+}
+```
+
+Compared with:
+
+```
+assertIsManager(person);
+
+// TypeScript now treats person as Manager
+```
+
+A matching assertion function:
+
+```
+function assertIsManager(
+  person: Employee | Manager
+): asserts person is Manager {
+  if (!("teamSize" in person)) {
+    throw new Error("Person is not a manager");
+  }
+}
+```
+
+## **The&#x20;**`this`**&#x20;parameter in TypeScript**
+
+JavaScript has a special `this` value inside functions.
+
+Its value depends on how the function is called.
+
+TypeScript lets you explicitly declare the expected type of `this`.
+
+Example:
+
+```
+type Employee = {
+  name: string;
+  salary: number;
+  calculateBonus: (this: Employee, percentage: number) => number;
+};
+```
+
+Implementation:
+
+```
+const employee: Employee = {
+  name: "Ravi",
+  salary: 50000,
+
+  calculateBonus(percentage) {
+    return this.salary * percentage / 100;
+  }
+};
+
+console.log(employee.calculateBonus(10));
+```
+
+Output:
+
+```
+5000
+```
+
+The `this: Employee` declaration tells TypeScript what type `this` should have.
+
+Important:
+
+- It is a TypeScript-only parameter.
+- It does not become a real JavaScript argument.
+- It does not change JavaScript's runtime `this` behavior.
+
+### **What happens when you lose&#x20;**`this`**?**
+
+Consider:
+
+```
+const calculate = employee.calculateBonus;
+
+calculate(10);
+```
+
+The function is now called without its original object receiver.
+
+In strict JavaScript execution, `this` is undefined for this regular function call.
+
+You can preserve the receiver with `bind`:
+
+```
+const calculate = employee.calculateBonus.bind(employee);
+
+console.log(calculate(10));
+```
+
+Output:
+
+```
+5000
+```
+
+## **Callback function typing**
+
+A callback is a function passed into another function.
+
+For example:
+
+```
+function processEmployee(
+  name: string,
+  callback: (employeeName: string) => void
+): void {
+  callback(name);
+}
+```
+
+Usage:
+
+```
+processEmployee("Ravi", (employeeName) => {
+  console.log(`Processing ${employeeName}`);
+});
+```
+
+Output:
+
+```
+Processing Ravi
+```
+
+TypeScript infers the callback parameter as a string.
+
+### **Callback with a return value**
+
+```
+function calculate(
+  a: number,
+  b: number,
+  operation: (x: number, y: number) => number
+): number {
+  return operation(a, b);
+}
+```
+
+Usage:
+
+```
+const result = calculate(10, 5, (x, y) => x + y);
+
+console.log(result);
+```
+
+Output:
+
+```
+15
+```
+
+The callback receives two numbers and must return a number.
+
+## **Optional callback parameters**
+
+Suppose a callback receives an employee and an optional index.
+
+```
+type Employee = {
+  id: number;
+  name: string;
+};
+
+function processEmployees(
+  employees: Employee[],
+  callback: (employee: Employee, index: number) => void
+): void {
+  employees.forEach(callback);
+}
+```
+
+Usage:
+
+```
+processEmployees(
+  [
+    { id: 101, name: "Ravi" },
+    { id: 102, name: "Priya" }
+  ],
+  (employee, index) => {
+    console.log(index, employee.name);
+  }
+);
+```
+
+Output:
+
+```
+0 Ravi
+1 Priya
+```
+
+The callback's second parameter is required in this example.
+
+If you want it to be optional:
+
+```
+type EmployeeCallback = (
+  employee: Employee,
+  index?: number
+) => void;
+```
+
+Remember: An optional callback parameter means the callback must work even when the caller does not provide that argument. It does not mean the callback implementation is allowed to demand an argument the caller might omit.
+
+## **Function compatibility and parameter types**
+
+TypeScript checks whether one function type is compatible with another.
+
+Consider:
+
+```
+type StringHandler = (value: string) => void;
+
+const printValue: StringHandler = (value) => {
+  console.log(value);
+};
+```
+
+This is valid.
+
+But:
+
+```
+const numberHandler: StringHandler = (value: number) => {
+  console.log(value);
+};
+```
+
+This is invalid.
+
+The function expects a number, but the declared type promises that it accepts a string.
+
+### **Strict function checking**
+
+With `strictFunctionTypes` enabled, TypeScript checks function parameter types more carefully.
+
+This prevents unsafe callback assignments.
+
+There are special compatibility rules for method declarations, so don't assume every function and method is checked identically.
+
+## **Practical example: Employee filtering utility**
+
+Let's combine generics, callbacks and type predicates.
+
+```
+type Employee = {
+  id: number;
+  name: string;
+  salary: number;
+  active: boolean;
+};
+
+function filterEmployees<T>(
+  employees: T[],
+  condition: (employee: T) => boolean
+): T[] {
+  return employees.filter(condition);
+}
+```
+
+Create data:
+
+```
+const employees: Employee[] = [
+  {
+    id: 101,
+    name: "Ravi",
+    salary: 50000,
+    active: true
+  },
+  {
+    id: 102,
+    name: "Priya",
+    salary: 60000,
+    active: false
+  },
+  {
+    id: 103,
+    name: "Arun",
+    salary: 70000,
+    active: true
+  }
+];
+```
+
+Get active employees:
+
+```
+const activeEmployees = filterEmployees(
+  employees,
+  employee => employee.active
+);
+```
+
+Get employees earning more than ₹55,000:
+
+```
+const highSalaryEmployees = filterEmployees(
+  employees,
+  employee => employee.salary > 55000
+);
+```
+
+Both results retain the `Employee[]` type.
+
+The same utility works with other data types because it uses a generic parameter.
+
+## **Interview questions with answers**
+
+**What is function overloading?**
+
+It allows one function to have multiple call signatures for different argument combinations and return types.
+
+**What is the difference between overload signatures and implementation signatures?**
+
+Overload signatures describe the calls available to users. The implementation signature contains the actual function body and must support those calls.
+
+**What is a type predicate?**
+
+A return type such as `value is Employee` that tells TypeScript which type a successful check establishes.
+
+**What is an assertion function?**
+
+A function using `asserts condition` or `asserts value is Type` to establish a condition or type when it completes successfully.
+
+**What is the difference between a type predicate and an assertion function?**
+
+A predicate returns a boolean. An assertion function throws when its condition fails and otherwise narrows the type.
+
+**Why do we declare&#x20;**`this`**&#x20;explicitly in TypeScript?**
+
+To describe the expected type of `this` inside a function and catch incorrect usage during type checking.
+
+**What is a callback function?**
+
+A function passed as an argument to another function so it can be executed later or during that function's work.
+
+**When should you use generics instead of overloads?**
+
+Use generics when input and output types have a reusable relationship. Use overloads when distinct input patterns need distinct return types or behavior.
+
+## **Solved coding problems**
+
+### **Find an employee using an overloaded function**
+
+```
+type Employee = {
+  id: number;
+  name: string;
+};
+
+const employees: Employee[] = [
+  { id: 101, name: "Ravi" },
+  { id: 102, name: "Priya" }
+];
+
+function searchEmployee(id: number): Employee | undefined;
+function searchEmployee(name: string): Employee[];
+
+function searchEmployee(idOrName: number | string) {
+  if (typeof idOrName === "number") {
+    return employees.find(employee => employee.id === idOrName);
+  }
+
+  return employees.filter(employee =>
+    employee.name.toLowerCase().includes(idOrName.toLowerCase())
+  );
+}
+
+const resultById = searchEmployee(101);
+const resultByName = searchEmployee("a");
+```
+
+### **Validate a manager using a type predicate**
+
+```
+type Employee = {
+  name: string;
+};
+
+type Manager = Employee & {
+  teamSize: number;
+};
+
+function isManager(value: Employee | Manager): value is Manager {
+  return "teamSize" in value &&
+    typeof value.teamSize === "number";
+}
+```
+
+### **Create a reusable callback utility**
+
+```
+function transform<T, U>(
+  items: T[],
+  callback: (item: T) => U
+): U[] {
+  return items.map(callback);
+}
+
+const names = transform(
+  [101, 102, 103],
+  id => `EMP-${id}`
+);
+
+console.log(names);
+```
+
+Output:
+
+```
+["EMP-101", "EMP-102", "EMP-103"]
+```
+
+## **Key points to remember**
+
+- Function types define accepted parameters and return types.
+- Overloads provide different call signatures.
+- Generics preserve relationships between input and output types.
+- Type predicates narrow types using boolean checks.
+- Assertion functions establish types or throw errors.
+- Explicit `this` parameters improve function safety.
+- Callback types describe functions passed into other functions.
+- `strictFunctionTypes` improves callback parameter checking.
+
+# **Advanced TypeScript: Decorators**
+
+Decorators are a TypeScript feature used to add behavior or metadata to classes and their members.
+
+You will encounter them in frameworks, dependency injection systems, validation libraries and backend applications.
+
+Let's start with the basic idea.
+
+## **What is a decorator?**
+
+Suppose you have a class:
+
+```
+class Employee {
+  name = "Ravi";
+}
+```
+
+A decorator allows you to attach additional behavior to this class.
+
+For example:
+
+```
+@Logger
+class Employee {
+  name = "Ravi";
+}
+```
+
+Here, `@Logger` is a decorator.
+
+The `@` symbol tells TypeScript that a decorator is being applied.
+
+A decorator is a function. TypeScript calls it as part of class or member definition.
+
+## **Understanding the two decorator systems**
+
+TypeScript has two decorator systems.
+
+**Legacy decorators**
+
+Older system
+
+- Enabled using `experimentalDecorators`.
+- Uses the older TypeScript decorator model.
+- Common in older Angular and NestJS projects.
+- Supports parameter decorators.
+
+**Standard decorators**
+
+Modern system
+
+- Supported in TypeScript 5.0 and later.
+- Follows the newer JavaScript decorator proposal.
+- Uses different function signatures.
+- Does not support parameter decorators in the same way as the legacy system.
+
+These systems are not interchangeable. Their syntax looks similar, but their behavior and function signatures differ.
+
+Let's learn the modern system first.
+
+## **Modern class decorators**
+
+A class decorator receives the class constructor and a context object.
+
+Example:
+
+```
+function Logger<T extends new (...args: any[]) => object>(
+  target: T,
+  context: ClassDecoratorContext
+) {
+  console.log("Class decorator applied:", context.name);
+}
+
+@Logger
+class Employee {
+  name = "Ravi";
+}
+```
+
+When the class is defined, the decorator runs.
+
+Output:
+
+```
+Class decorator applied: Employee
+```
+
+Understand the parameters:
+
+- `target` refers to the class constructor.
+- `context` contains information about the decorated class.
+- `context.name` gives the class name.
+
+The decorator can also return a replacement class.
+
+### **Example: Add a constructor log**
+
+```
+function AddLog<T extends new (...args: any[]) => object>(
+  target: T,
+  context: ClassDecoratorContext
+) {
+  return class extends target {
+    constructor(...args: any[]) {
+      super(...args);
+      console.log(`${String(context.name)} created`);
+    }
+  };
+}
+
+@AddLog
+class Employee {
+  constructor(public name: string) {}
+}
+
+const employee = new Employee("Ravi");
+```
+
+Output:
+
+```
+Employee created
+```
+
+The decorated class now logs a message whenever an instance is created.
+
+This example demonstrates how a class decorator can extend class behavior.
+
+## **Modern method decorators**
+
+A method decorator receives:
+
+- The original method.
+- A context object describing the method.
+
+Let's create a decorator that logs method execution.
+
+```
+function LogMethod(
+  originalMethod: Function,
+  context: ClassMethodDecoratorContext
+) {
+  return function (this: unknown, ...args: unknown[]) {
+    console.log(`${String(context.name)} started`);
+
+    const result = originalMethod.apply(this, args);
+
+    console.log(`${String(context.name)} completed`);
+
+    return result;
+  };
+}
+```
+
+Apply it:
+
+```
+class Employee {
+  @LogMethod
+  calculateSalary() {
+    return 50000;
+  }
+}
+
+const employee = new Employee();
+
+employee.calculateSalary();
+```
+
+Output:
+
+```
+calculateSalary started
+calculateSalary completed
+```
+
+The decorator wraps the original method.
+
+It executes extra code before and after the original method.
+
+Note: This simple wrapper handles synchronous methods. An asynchronous version needs to account for promises and rejected operations.
+
+## **Method decorator with asynchronous functions**
+
+Let's improve the previous example.
+
+```
+function LogAsyncMethod(
+  originalMethod: Function,
+  context: ClassMethodDecoratorContext
+) {
+  return async function (this: unknown, ...args: unknown[]) {
+    console.log(`${String(context.name)} started`);
+
+    try {
+      const result = await originalMethod.apply(this, args);
+
+      console.log(`${String(context.name)} completed`);
+
+      return result;
+    } catch (error) {
+      console.log(`${String(context.name)} failed`);
+      throw error;
+    }
+  };
+}
+```
+
+Usage:
+
+```
+class EmployeeService {
+  @LogAsyncMethod
+  async fetchEmployee() {
+    return { id: 101, name: "Ravi" };
+  }
+}
+```
+
+The decorator logs whether the asynchronous method succeeds or fails.
+
+## **Decorator context and&#x20;**`addInitializer`
+
+Modern decorators provide an `addInitializer()` method.
+
+It allows you to register initialization code that runs when the class or instance is initialized.
+
+Example:
+
+```
+function Bound(
+  originalMethod: Function,
+  context: ClassMethodDecoratorContext
+) {
+  if (context.private || context.static) {
+    throw new Error("Bound supports public instance methods only");
+  }
+
+  context.addInitializer(function () {
+    const instance = this as Record<string | symbol, unknown>;
+
+    instance[context.name] =
+      (originalMethod as (...args: unknown[]) => unknown).bind(this);
+  });
+}
+```
+
+Usage:
+
+```
+class Employee {
+  name = "Ravi";
+
+  @Bound
+  displayName() {
+    console.log(this.name);
+  }
+}
+
+const employee = new Employee();
+
+const display = employee.displayName;
+
+display();
+```
+
+Output:
+
+```
+Ravi
+```
+
+Normally, extracting a method like this loses its object receiver.
+
+The decorator binds the method to its instance during initialization.
+
+## **Property and field decorators**
+
+Modern decorators support fields, but their signatures differ from method decorators.
+
+A field decorator receives an initial value and a context object.
+
+Example:
+
+```
+function DefaultSalary(
+  initialValue: number,
+  context: ClassFieldDecoratorContext
+) {
+  return initialValue < 0 ? 0 : initialValue;
+}
+```
+
+Usage:
+
+```
+class Employee {
+  @DefaultSalary
+  salary = 50000;
+}
+
+const employee = new Employee();
+
+console.log(employee.salary);
+```
+
+Output:
+
+```
+50000
+```
+
+The decorator transforms the initial field value.
+
+Important: A field decorator does not receive the instance directly. It receives the initial value and field context.
+
+## **Accessor decorators**
+
+An accessor decorator can replace or modify the getter and setter behavior.
+
+Example:
+
+```
+function Positive(
+  target: ClassAccessorDecoratorTarget<object, number>,
+  context: ClassAccessorDecoratorContext
+) {
+  return {
+    set(value: number) {
+      if (value < 0) {
+        throw new Error("Value must be positive");
+      }
+
+      target.set.call(this, value);
+    }
+  };
+}
+```
+
+Usage:
+
+```
+class Employee {
+  @Positive
+  accessor salary = 50000;
+}
+
+const employee = new Employee();
+
+employee.salary = 60000;
+
+// Throws an error
+employee.salary = -1000;
+```
+
+The decorator validates values before storing them.
+
+## **Legacy decorators**
+
+Older TypeScript projects often use this form:
+
+```
+function Logger(
+  target: Function
+) {
+  console.log("Class created:", target.name);
+}
+
+@Logger
+class Employee {
+  name = "Ravi";
+}
+```
+
+For legacy decorators, enable:
+
+```
+{
+  "compilerOptions": {
+    "experimentalDecorators": true
+  }
+}
+```
+
+The older model uses different arguments.
+
+For example, a legacy method decorator receives:
+
+```
+function LogMethod(
+  target: object,
+  propertyKey: string | symbol,
+  descriptor: PropertyDescriptor
+) {
+  const originalMethod = descriptor.value;
+
+  descriptor.value = function (...args: unknown[]) {
+    console.log("Method called");
+
+    return originalMethod.apply(this, args);
+  };
+}
+```
+
+Here:
+
+- `target` is the class prototype for an instance method.
+- `propertyKey` is the method name.
+- `descriptor` describes the property, including its function.
+
+This differs from the modern method decorator signature.
+
+## **What is decorator metadata?**
+
+Metadata is additional information associated with a class or its members.
+
+For example, a dependency injection framework might need to know which service a constructor expects.
+
+Legacy TypeScript supports metadata generation through:
+
+```
+{
+  "compilerOptions": {
+    "experimentalDecorators": true,
+    "emitDecoratorMetadata": true
+  }
+}
+```
+
+You also need the `reflect-metadata` package and its runtime initialization for the commonly used `Reflect` metadata APIs.
+
+Example:
+
+```
+import "reflect-metadata";
+
+function LogType(target: object, propertyKey: string) {
+  const type = Reflect.getMetadata(
+    "design:type",
+    target,
+    propertyKey
+  );
+
+  console.log(type);
+}
+
+class Employee {
+  @LogType
+  name = "Ravi";
+}
+```
+
+The metadata system can report the property's design type.
+
+However, it has limitations:
+
+- It does not preserve complete TypeScript types.
+- Interfaces and generic type arguments are erased.
+- Metadata often provides only broad runtime constructors such as `String`, `Number` or `Array`.
+
+Modern standard decorators do not use the legacy `emitDecoratorMetadata` mechanism in the same way.
+
+## **Where are decorators used?**
+
+[File:NestJS.svg - Wikimedia Commons](https://images.openai.com/static-rsc-4/nuItvKnIh-rS2vS-QIo6u5shdBt0_bP0op79uuVQses-dtLtHDjmXe5vfKVVwZG6s3G1EBpoYIwlnAeLXC-tjgagShKe4U-HqvFmCQkbfSFUBrVKXCL1WjhGTBSfb1Xbj7Xy1us_bpe9ngIkUgbMrv12Gx5TAWttzEzzQpzDt-k?purpose=inline)
+
+**NestJS**
+
+Uses decorators for controllers, routes, dependency injection and request handling.
+
+Example: `@Controller()` and `@Get()`.
+
+[Angular | Enterprise Front-End Development - Adaca](https://images.openai.com/static-rsc-4/HacVK1FpTUdAEv7Ly5co5gAOnQZncsATcHoUyw2lbLpCi1w5IsPM76cQUN2PkDW6Avzq8BuyhDCHb_kQe4FLnBQnCq1R_qkPKv4ntoBKyeDEK-G8H4WRFYN-RuKYXniX681LFdqxF90uTka_ISaPPwTKJcY4cVAClxLEjCcFjak?purpose=inline)
+
+**Angular**
+
+Uses decorators for components, services and dependency injection.
+
+Example: `@Component()` and `@Injectable()`.
+
+[Typeorm tutorial with code examples - easydevv](https://images.openai.com/static-rsc-4/dPdOMD9Z5r1kLby-YTh8erl7TOWurSl5iCsvtOmDWOLBV_MyU0l13N48cipFTMZrCPxZKgQL2wvl0HX2tNAQNiQujEkt2vvAC16ileSd-GtWKZyslJovOnxrUoAdR112_rkDiDYpdoMuSU8vmA8UjwMa8mr0AQTfWps0iz4UtwA?purpose=inline)
+
+**TypeORM**
+
+Uses decorators to describe entities, columns and relationships.
+
+Example: `@Entity()` and `@Column()`.
+
+These libraries often use legacy decorators or their own specific tooling conventions. Always check the framework's supported TypeScript configuration.
+
+## **When should you use decorators?**
+
+Use them when a framework or architecture benefits from reusable behavior attached to classes or members.
+
+Examples:
+
+- Logging method execution.
+- Validating properties.
+- Registering routes.
+- Injecting dependencies.
+- Attaching metadata.
+
+Avoid decorators when a simple function or composition provides a clearer solution.
+
+Decorators also introduce hidden behavior, so excessive use makes debugging harder.
+
+## **Interview questions with answers**
+
+**What is a decorator in TypeScript?**
+
+A function that modifies or adds behavior to a class or one of its members.
+
+**What is the difference between legacy and standard decorators?**
+
+They use different APIs and signatures. Legacy decorators use the older TypeScript model, while standard decorators follow the newer JavaScript decorator proposal.
+
+**What is&#x20;**`experimentalDecorators`**?**
+
+A compiler option that enables the legacy decorator implementation.
+
+**What does&#x20;**`emitDecoratorMetadata`**&#x20;do?**
+
+It generates limited runtime metadata for legacy decorators when used with the required metadata support.
+
+**Do decorators automatically validate TypeScript types at runtime?**
+
+No. Runtime validation requires actual validation logic.
+
+**What is&#x20;**`addInitializer()`**?**
+
+A method available through modern decorator contexts that registers initialization code.
+
+**Can a modern method decorator replace a method?**
+
+Yes. It can return a replacement method function.
+
+**Do modern decorators support parameter decorators?**
+
+No. The modern standard decorator model does not provide legacy-style parameter decorators.
+
+## **Solved coding problem**
+
+Create a decorator that measures how long a synchronous method takes.
+
+```
+function MeasureTime(
+  originalMethod: Function,
+  context: ClassMethodDecoratorContext
+) {
+  return function (this: unknown, ...args: unknown[]) {
+    const start = performance.now();
+
+    const result = originalMethod.apply(this, args);
+
+    const end = performance.now();
+
+    console.log(
+      `${String(context.name)} took ${end - start} milliseconds`
+    );
+
+    return result;
+  };
+}
+
+class EmployeeService {
+  @MeasureTime
+  calculateSalary() {
+    let total = 0;
+
+    for (let i = 0; i < 100000; i++) {
+      total += i;
+    }
+
+    return total;
+  }
+}
+
+const service = new EmployeeService();
+
+service.calculateSalary();
+```
+
+The decorator measures the execution time of the method.
+
+For asynchronous methods, you must measure until the promise settles, rather than measuring only the time needed to return the promise.
+
+## **Key points to remember**
+
+- Decorators add reusable behavior to classes and their members.
+- TypeScript supports legacy and standard decorator systems.
+- Modern decorators receive context objects.
+- Legacy decorators use arguments such as `target`, `propertyKey` and `descriptor`.
+- `addInitializer()` registers initialization behavior.
+- `emitDecoratorMetadata` belongs to the legacy metadata workflow.
+- Decorators do not automatically validate runtime data.
+
+# **Advanced TypeScript: Type Widening, Structural Typing and Type Compatibility**
+
+These concepts explain how TypeScript decides whether two values are compatible, why some assignments work and why others produce errors.
+
+They are important when designing reusable types, handling API data and building large applications.
+
+## **Type widening**
+
+Type widening happens when TypeScript starts with a specific value type and infers a broader type.
+
+Consider:
+
+```
+let employeeName = "Ravi";
+```
+
+TypeScript infers:
+
+```
+let employeeName: string = "Ravi";
+```
+
+Why `string` instead of the exact value `"Ravi"`?
+
+Because `let` variables can be reassigned.
+
+```
+employeeName = "Priya";
+```
+
+This is valid because both values are strings.
+
+### **Literal types with&#x20;**`const`
+
+Now consider:
+
+```
+const employeeName = "Ravi";
+```
+
+TypeScript infers the literal type:
+
+```
+const employeeName: "Ravi" = "Ravi";
+```
+
+You cannot change it to another string because a `const` variable cannot be reassigned.
+
+Compare:
+
+```
+let status = "Active";
+
+status = "Inactive"; // Valid
+```
+
+But:
+
+```
+const status = "Active";
+
+status = "Inactive"; // Error
+```
+
+### **Type widening in objects**
+
+Consider:
+
+```
+const employee = {
+  name: "Ravi",
+  status: "Active"
+};
+```
+
+Although `employee` is declared with `const`, its properties are mutable.
+
+TypeScript generally infers:
+
+```
+{
+  name: string;
+  status: string;
+}
+```
+
+It does not automatically preserve the literal types of every property.
+
+Therefore:
+
+```
+employee.status = "Inactive";
+```
+
+This is valid.
+
+### **Preventing widening with&#x20;**`as const`
+
+Use `as const` when you want literal types and readonly properties.
+
+```
+const employee = {
+  name: "Ravi",
+  status: "Active"
+} as const;
+```
+
+The inferred type becomes:
+
+```
+{
+  readonly name: "Ravi";
+  readonly status: "Active";
+}
+```
+
+Now:
+
+```
+employee.status = "Inactive";
+```
+
+This produces an error.
+
+`as const` affects TypeScript's type system. It does not freeze the JavaScript object at runtime.
+
+## **Structural typing**
+
+TypeScript uses structural typing.
+
+This means TypeScript checks the structure of a value rather than requiring its declared type name to match.
+
+Consider:
+
+```
+type Employee = {
+  name: string;
+  age: number;
+};
+
+type Person = {
+  name: string;
+  age: number;
+};
+
+const employee: Employee = {
+  name: "Ravi",
+  age: 25
+};
+
+const person: Person = employee;
+```
+
+This assignment is valid.
+
+Why?
+
+Both types have the same required properties with compatible types.
+
+The names `Employee` and `Person` do not need to match.
+
+### **Additional properties**
+
+Consider:
+
+```
+type Employee = {
+  name: string;
+};
+
+const person = {
+  name: "Ravi",
+  age: 25
+};
+
+const employee: Employee = person;
+```
+
+This is valid.
+
+The source object contains everything required by `Employee`.
+
+It also has an additional property, `age`.
+
+TypeScript generally allows additional properties when assigning an existing variable.
+
+This is a key feature of structural typing.
+
+## **Excess property checking**
+
+You might wonder why this example produces an error:
+
+```
+type Employee = {
+  name: string;
+};
+
+const employee: Employee = {
+  name: "Ravi",
+  age: 25
+};
+```
+
+TypeScript reports an error because `age` is an unexpected property in this fresh object literal.
+
+This is called excess property checking.
+
+It helps catch spelling mistakes and accidental extra properties.
+
+Compare the two cases:
+
+```
+type Employee = {
+  name: string;
+};
+
+// Fresh object literal
+const employee1: Employee = {
+  name: "Ravi",
+  age: 25 // Error
+};
+```
+
+And:
+
+```
+type Employee = {
+  name: string;
+};
+
+const person = {
+  name: "Ravi",
+  age: 25
+};
+
+// Existing variable
+const employee2: Employee = person; // Valid
+```
+
+Remember:
+
+Excess property checking is an additional check for fresh object literals. It does not mean TypeScript requires exact object shapes everywhere.
+
+### **How to allow additional properties explicitly**
+
+You can use an index signature.
+
+```
+type Employee = {
+  name: string;
+  [key: string]: string | number;
+};
+```
+
+Now:
+
+```
+const employee: Employee = {
+  name: "Ravi",
+  age: 25,
+  department: "IT"
+};
+```
+
+This is valid.
+
+The index signature says additional properties must have string or number values.
+
+## **Type compatibility**
+
+Type compatibility describes whether one type can be assigned to another.
+
+Consider:
+
+```
+let age: number = 25;
+
+let salary: number = age;
+```
+
+Valid, because both are numbers.
+
+But:
+
+```
+let employeeName: string = "Ravi";
+
+let employeeAge: number = employeeName;
+```
+
+Invalid, because a string is not assignable to a number.
+
+### **Required and optional properties**
+
+Consider:
+
+```
+type Employee = {
+  name: string;
+  age: number;
+};
+
+type BasicEmployee = {
+  name: string;
+};
+```
+
+This is valid:
+
+```
+const employee: Employee = {
+  name: "Ravi",
+  age: 25
+};
+
+const basicEmployee: BasicEmployee = employee;
+```
+
+The source has the required `name` property.
+
+But the reverse assignment is invalid:
+
+```
+const basicEmployee: BasicEmployee = {
+  name: "Ravi"
+};
+
+const employee: Employee = basicEmployee;
+```
+
+Why?
+
+The source is missing the required `age` property.
+
+The general rule is:
+
+The source value must provide the properties required by the destination type.
+
+## **Function type compatibility**
+
+Function compatibility follows additional rules.
+
+Consider:
+
+```
+type EmployeeHandler = (employee: Employee) => void;
+```
+
+Suppose you have:
+
+```
+type Person = {
+  name: string;
+};
+
+type Employee = {
+  name: string;
+  salary: number;
+};
+```
+
+Now:
+
+```
+const handlePerson = (person: Person): void => {
+  console.log(person.name);
+};
+
+const handleEmployee: EmployeeHandler = handlePerson;
+```
+
+This is valid.
+
+Why?
+
+`handlePerson` accepts any `Person`.
+
+An `Employee` also satisfies the `Person` structure.
+
+Therefore, the function is capable of handling an employee.
+
+Now consider the reverse:
+
+```
+const handleEmployeeOnly = (employee: Employee): void => {
+  console.log(employee.salary);
+};
+
+const handlePersonOnly: (person: Person) => void = handleEmployeeOnly;
+```
+
+Under strict function parameter checking, this is rejected.
+
+Why?
+
+The caller promises to pass any `Person`.
+
+But `handleEmployeeOnly` requires an `Employee`, which must contain `salary`.
+
+A normal `Person` might not have that property.
+
+This is why function parameter compatibility matters.
+
+## **Covariance and contravariance**
+
+These terms describe how type compatibility changes when types are related.
+
+Let's understand them using simple examples.
+
+### **Covariance**
+
+Covariance applies to values produced by a type.
+
+Suppose:
+
+```
+type Person = {
+  name: string;
+};
+
+type Employee = {
+  name: string;
+  salary: number;
+};
+```
+
+An employee is also a person.
+
+A function returning an employee can be used where a function returning a person is expected.
+
+```
+type GetPerson = () => Person;
+
+const getEmployee = (): Employee => ({
+  name: "Ravi",
+  salary: 50000
+});
+
+const getPerson: GetPerson = getEmployee;
+```
+
+This is safe because the returned employee has everything required by `Person`.
+
+This is covariance.
+
+### **Contravariance**
+
+Contravariance applies to values consumed by a function.
+
+A function that accepts a general `Person` can safely handle an `Employee`.
+
+```
+type HandleEmployee = (employee: Employee) => void;
+
+const handlePerson = (person: Person): void => {
+  console.log(person.name);
+};
+
+const handler: HandleEmployee = handlePerson;
+```
+
+This is safe because the function accepts a broader range of values than the caller promises to provide.
+
+This is contravariance.
+
+### **A simple way to remember**
+
+| Concept        | Function role   | Example        |
+| -------------- | --------------- | -------------- |
+| Covariance     | Produces values | Return type    |
+| Contravariance | Consumes values | Parameter type |
+
+TypeScript has special compatibility rules for methods. In particular, method parameter declarations are treated more permissively than function-property declarations in some cases. `strictFunctionTypes` checks function parameters more strictly.
+
+## **Readonly and type safety**
+
+You have already seen `readonly` in objects, interfaces and classes.
+
+Let's examine its behavior more carefully.
+
+```
+type Employee = {
+  readonly id: number;
+  name: string;
+};
+
+const employee: Employee = {
+  id: 101,
+  name: "Ravi"
+};
+```
+
+This is allowed:
+
+```
+employee.name = "Priya";
+```
+
+This is rejected:
+
+```
+employee.id = 102;
+```
+
+The `readonly` modifier prevents assignment through that typed property.
+
+### **Readonly is not deep by default**
+
+Consider:
+
+```
+type Employee = {
+  readonly address: {
+    city: string;
+  };
+};
+
+const employee: Employee = {
+  address: {
+    city: "Hyderabad"
+  }
+};
+```
+
+This is invalid:
+
+```
+employee.address = {
+  city: "Bengaluru"
+};
+```
+
+But this is valid:
+
+```
+employee.address.city = "Bengaluru";
+```
+
+Why?
+
+`readonly` protects the `address` property reference. It does not automatically make the nested object readonly.
+
+You can use a recursive readonly type when you need deep compile-time restrictions.
+
+```
+type DeepReadonly<T> = {
+  readonly [K in keyof T]: T[K] extends object
+    ? DeepReadonly<T[K]>
+    : T[K];
+};
+```
+
+This is a simplified version. Production versions often need special handling for arrays, functions, maps, sets and other built-in types.
+
+Also remember that TypeScript's readonly checks disappear at runtime.
+
+## **Type compatibility with classes**
+
+TypeScript also uses structural compatibility for classes.
+
+Consider:
+
+```
+class Employee {
+  name = "Ravi";
+}
+
+class Person {
+  name = "Priya";
+}
+
+const employee: Employee = new Person();
+```
+
+This is valid because both classes have compatible public structures.
+
+However, private and protected members change compatibility rules.
+
+Example:
+
+```
+class Employee {
+  private id = 101;
+}
+
+class Person {
+  private id = 102;
+}
+
+const employee: Employee = new Person();
+```
+
+This is invalid.
+
+Even though both classes have a private property named `id`, those properties originate from different class declarations.
+
+Private and protected members must have compatible origins for class assignment.
+
+## **The&#x20;**`satisfies`**&#x20;operator revisited**
+
+You studied `satisfies` earlier. It is especially useful when checking object compatibility without losing useful inferred types.
+
+Consider:
+
+```
+type Employee = {
+  name: string;
+  status: "Active" | "Inactive";
+};
+```
+
+Using a type annotation:
+
+```
+const employee: Employee = {
+  name: "Ravi",
+  status: "Active"
+};
+```
+
+The variable is treated as `Employee`.
+
+Using `satisfies`:
+
+```
+const employee = {
+  name: "Ravi",
+  status: "Active"
+} satisfies Employee;
+```
+
+TypeScript checks whether the object satisfies `Employee` while retaining its more specific inferred property types.
+
+This is useful for configuration objects, route definitions and lookup tables.
+
+## **Practical Employee Management example**
+
+Let's combine structural typing, optional properties, readonly and excess property checking.
+
+```
+type EmployeeSummary = {
+  readonly id: number;
+  name: string;
+};
+
+type EmployeeDetails = {
+  readonly id: number;
+  name: string;
+  salary: number;
+  department: string;
+};
+
+const employeeDetails: EmployeeDetails = {
+  id: 101,
+  name: "Ravi",
+  salary: 50000,
+  department: "IT"
+};
+
+const summary: EmployeeSummary = employeeDetails;
+
+console.log(summary.name);
+console.log(summary.id);
+```
+
+This is valid because `EmployeeDetails` contains all properties required by `EmployeeSummary`.
+
+The summary variable exposes only the properties described by its type.
+
+It does not remove the other properties from the underlying object.
+
+For example:
+
+```
+console.log(employeeDetails.salary);
+```
+
+This still works.
+
+But:
+
+```
+console.log(summary.salary);
+```
+
+This produces a TypeScript error because `salary` is not part of `EmployeeSummary`.
+
+## **Interview questions with answers**
+
+**What is type widening?**
+
+The process of inferring a broader type from a specific literal value, such as inferring `string` from a mutable variable initialized with `"Ravi"`.
+
+**What is structural typing?**
+
+Type compatibility based on the structure of values rather than their declared type names.
+
+**What is excess property checking?**
+
+An additional check TypeScript performs on fresh object literals to catch unexpected properties.
+
+**Why does assigning an existing variable sometimes allow extra properties?**
+
+Because structural typing checks whether the source contains the required destination properties. It does not generally require exact object shapes.
+
+**What is covariance?**
+
+A compatibility relationship commonly seen in produced values, such as function return types.
+
+**What is contravariance?**
+
+A compatibility relationship commonly seen in consumed values, such as function parameters.
+
+**Does&#x20;**`readonly`**&#x20;freeze an object at runtime?**
+
+No. It provides compile-time restrictions. JavaScript's `Object.freeze()` is a separate runtime operation.
+
+**What is the difference between&#x20;**`as const`**&#x20;and&#x20;**`Object.freeze()`**?**
+
+`as const` creates narrower readonly types at compile time. `Object.freeze()` prevents certain runtime object modifications, but only shallowly unless nested objects are frozen separately.
+
+**Why are private class members important for type compatibility?**
+
+They make compatibility nominal-like for those members. The private or protected members must originate from compatible class declarations.
+
+## **Solved coding problems**
+
+### **Allow a detailed employee to be used as a summary**
+
+```
+type EmployeeSummary = {
+  id: number;
+  name: string;
+};
+
+type EmployeeDetails = {
+  id: number;
+  name: string;
+  salary: number;
+};
+
+const details: EmployeeDetails = {
+  id: 101,
+  name: "Ravi",
+  salary: 50000
+};
+
+const summary: EmployeeSummary = details;
+```
+
+Valid because the detailed object contains the required summary properties.
+
+### **Prevent accidental property changes**
+
+```
+type Employee = {
+  readonly id: number;
+  name: string;
+};
+
+const employee: Employee = {
+  id: 101,
+  name: "Ravi"
+};
+
+employee.name = "Priya";
+
+// Error
+employee.id = 102;
+```
+
+### **Preserve literal values in configuration**
+
+```
+type AppConfig = {
+  environment: "development" | "production";
+  port: number;
+};
+
+const config = {
+  environment: "development",
+  port: 5173
+} satisfies AppConfig;
+```
+
+TypeScript validates the configuration while retaining specific inferred types.
+
+## **Key points to remember**
+
+- Mutable variables often widen literal types.
+- `as const` preserves literal values and adds readonly types.
+- Structural typing checks object structure.
+- Excess property checking catches unexpected properties in fresh object literals.
+- Source values must provide the destination's required properties.
+- Covariance commonly applies to return types.
+- Contravariance commonly applies to function parameters.
+- `readonly` is a compile-time restriction, not a runtime freeze.
+- Private and protected class members affect compatibility.
+- `satisfies` checks compatibility while preserving useful inferred types.
+
+# **Advanced TypeScript: Advanced Type Safety Features**
+
+You've studied the main TypeScript types and how the compiler checks them.
+
+Now let's look at features that make real-world applications safer.
+
+We'll cover strict compiler options, assertion signatures, const type parameters, readonly behavior and resource management.
+
+## `noUncheckedIndexedAccess`
+
+You have seen this compiler option before. Let's understand its practical importance.
+
+Consider an array:
+
+```
+const employees: string[] = ["Ravi", "Priya"];
+
+const employee = employees[5];
+```
+
+Without `noUncheckedIndexedAccess`, TypeScript treats `employee` as a string.
+
+But index `5` does not exist.
+
+With this setting enabled:
+
+```
+{
+  "compilerOptions": {
+    "noUncheckedIndexedAccess": true
+  }
+}
+```
+
+The type becomes:
+
+```
+string | undefined
+```
+
+You must check the value:
+
+```
+if (employee !== undefined) {
+  console.log(employee.toUpperCase());
+}
+```
+
+### **Object index signatures**
+
+The same issue happens with lookup objects.
+
+```
+type EmployeeDirectory = {
+  [id: string]: string;
+};
+
+const employees: EmployeeDirectory = {
+  "101": "Ravi",
+  "102": "Priya"
+};
+
+const employee = employees["105"];
+```
+
+With `noUncheckedIndexedAccess`, the result is:
+
+```
+string | undefined
+```
+
+This prevents your code from assuming a lookup always succeeds.
+
+## `exactOptionalPropertyTypes`
+
+Consider:
+
+```
+type Employee = {
+  name?: string;
+};
+```
+
+An optional property means the property might be absent.
+
+With `exactOptionalPropertyTypes: true`, this is valid:
+
+```
+const employee1: Employee = {};
+```
+
+But this is rejected:
+
+```
+const employee2: Employee = {
+  name: undefined
+};
+```
+
+Why?
+
+An optional property does not automatically mean you are allowed to explicitly assign `undefined`.
+
+If you want both possibilities, write:
+
+```
+type Employee = {
+  name?: string | undefined;
+};
+```
+
+Now both examples are valid.
+
+### **Why does this matter?**
+
+Consider updating an employee.
+
+```
+type EmployeeUpdate = {
+  name?: string;
+};
+```
+
+There is a meaningful difference between:
+
+```
+const update1: EmployeeUpdate = {};
+```
+
+And:
+
+```
+const update2: EmployeeUpdate = {
+  name: "Ravi"
+};
+```
+
+The first means no name update was supplied.
+
+The second means update the name.
+
+Some APIs also distinguish between an omitted field and a field explicitly set to `null` or `undefined`.
+
+This setting helps preserve those distinctions.
+
+## **Assertion signatures**
+
+An assertion signature tells TypeScript that a condition must be true after a function completes successfully.
+
+You have seen `asserts value is Type`.
+
+Let's examine both forms.
+
+### **Asserting a condition**
+
+```
+function assert(condition: unknown): asserts condition {
+  if (!condition) {
+    throw new Error("Assertion failed");
+  }
+}
+```
+
+Usage:
+
+```
+const employeeName: string | undefined = "Ravi";
+
+assert(employeeName !== undefined);
+
+console.log(employeeName.toUpperCase());
+```
+
+After the assertion, TypeScript knows the condition was satisfied.
+
+### **Asserting a specific type**
+
+```
+function assertIsNumber(value: unknown): asserts value is number {
+  if (typeof value !== "number") {
+    throw new Error("Expected a number");
+  }
+}
+```
+
+Usage:
+
+```
+const salary: unknown = 50000;
+
+assertIsNumber(salary);
+
+console.log(salary.toFixed(2));
+```
+
+Output:
+
+```
+50000.00
+```
+
+### **Practical employee validation**
+
+```
+type Employee = {
+  id: number;
+  name: string;
+};
+
+function assertIsEmployee(value: unknown): asserts value is Employee {
+  if (
+    typeof value !== "object" ||
+    value === null ||
+    !("id" in value) ||
+    !("name" in value) ||
+    typeof value.id !== "number" ||
+    typeof value.name !== "string"
+  ) {
+    throw new Error("Invalid employee");
+  }
+}
+
+function displayEmployee(data: unknown): void {
+  assertIsEmployee(data);
+
+  console.log(data.name);
+}
+```
+
+The function validates the actual object.
+
+If validation succeeds, TypeScript treats the value as `Employee`.
+
+Remember that assertion signatures do not perform validation automatically. Your implementation must contain correct checks.
+
+## **Const type parameters**
+
+TypeScript 5.0 introduced const type parameters.
+
+They help preserve literal types when values are passed into generic functions.
+
+Consider:
+
+```
+function getStatus<T>(status: T): T {
+  return status;
+}
+
+const result = getStatus("Active");
+```
+
+TypeScript generally infers the literal type `"Active"` in this simple case.
+
+But consider an object:
+
+```
+function createConfig<T>(config: T): T {
+  return config;
+}
+
+const config = createConfig({
+  status: "Active",
+  roles: ["Admin", "Editor"]
+});
+```
+
+The inferred type generally widens the object properties:
+
+```
+{
+  status: string;
+  roles: string[];
+}
+```
+
+You might want to preserve the literal values and tuple structure.
+
+Use a const type parameter:
+
+```
+function createConfig<const T>(config: T): T {
+  return config;
+}
+
+const config = createConfig({
+  status: "Active",
+  roles: ["Admin", "Editor"]
+});
+```
+
+The inferred type is now approximately:
+
+```
+{
+  readonly status: "Active";
+  readonly roles: readonly ["Admin", "Editor"];
+}
+```
+
+This is useful when building:
+
+- Configuration helpers.
+- Route definitions.
+- Permission maps.
+- Event name registries.
+- Reusable library functions.
+
+Important: Const type parameters influence inference. They do not freeze objects at runtime.
+
+## **The&#x20;**`satisfies`**&#x20;operator with const type parameters**
+
+These features work well together.
+
+Consider:
+
+```
+type EmployeeRole = "Admin" | "Manager" | "Developer";
+
+function defineRoles<const T extends readonly EmployeeRole[]>(
+  roles: T
+): T {
+  return roles;
+}
+
+const roles = defineRoles([
+  "Admin",
+  "Developer"
+]);
+```
+
+TypeScript preserves the tuple:
+
+```
+readonly ["Admin", "Developer"]
+```
+
+Now you have a precise type rather than a general `EmployeeRole[]`.
+
+This is useful when the exact values in a configuration matter.
+
+## `readonly`**&#x20;and immutable data**
+
+You have studied readonly properties and arrays.
+
+Let's distinguish three things.
+
+### **Readonly property**
+
+```
+type Employee = {
+  readonly id: number;
+  name: string;
+};
+```
+
+You cannot reassign `id` through this type.
+
+### **Readonly array**
+
+```
+const employeeNames: readonly string[] = [
+  "Ravi",
+  "Priya"
+];
+```
+
+You cannot push or remove elements through this readonly array reference.
+
+```
+employeeNames.push("Arun"); // Error
+```
+
+### **Runtime freezing**
+
+```
+const employee = {
+  id: 101,
+  name: "Ravi"
+};
+
+Object.freeze(employee);
+```
+
+This freezes the object at runtime.
+
+However, `Object.freeze()` is shallow.
+
+For nested objects:
+
+```
+const employee = Object.freeze({
+  name: "Ravi",
+  address: {
+    city: "Hyderabad"
+  }
+});
+
+employee.address.city = "Bengaluru";
+```
+
+The nested address object is not frozen by this operation.
+
+The distinction:
+
+| Feature                    | When it works | Runtime protection                  |
+| -------------------------- | ------------- | ----------------------------------- |
+| `readonly`                 | Type checking | No                                  |
+| `Readonly<T>`              | Type checking | No                                  |
+| `as const`                 | Type checking | No                                  |
+| `Object.freeze()`          | Runtime       | Shallow                             |
+| Deep freeze implementation | Runtime       | Recursive, if implemented correctly |
+
+## **Explicit resource management with&#x20;**`using`
+
+Modern TypeScript supports JavaScript's explicit resource management features.
+
+These help release resources when a scope ends.
+
+Examples of resources include:
+
+- File handles.
+- Database connections.
+- Network connections.
+- Temporary locks.
+
+The key idea is that a resource should have a cleanup operation.
+
+### **Understanding&#x20;**`Symbol.dispose`
+
+A disposable object provides a cleanup method using `Symbol.dispose`.
+
+```
+class FileResource {
+  [Symbol.dispose]() {
+    console.log("File resource released");
+  }
+}
+```
+
+Use it with `using`:
+
+```
+function processFile() {
+  using file = new FileResource();
+
+  console.log("Processing file");
+}
+
+processFile();
+```
+
+Output:
+
+```
+Processing file
+File resource released
+```
+
+The cleanup method runs automatically when execution leaves the scope.
+
+This also happens when the scope exits because of an exception.
+
+### **Multiple resources**
+
+```
+class Resource {
+  constructor(public name: string) {}
+
+  [Symbol.dispose]() {
+    console.log(`${this.name} released`);
+  }
+}
+
+function processEmployees() {
+  using database = new Resource("Database");
+  using connection = new Resource("Connection");
+
+  console.log("Processing employees");
+}
+
+processEmployees();
+```
+
+Output:
+
+```
+Processing employees
+Connection released
+Database released
+```
+
+Resources are disposed in reverse order of acquisition.
+
+### **Asynchronous cleanup with&#x20;**`await using`
+
+Some resources need asynchronous cleanup.
+
+They use `Symbol.asyncDispose`.
+
+```
+class AsyncResource {
+  async [Symbol.asyncDispose]() {
+    await new Promise(resolve => setTimeout(resolve, 100));
+
+    console.log("Async resource released");
+  }
+}
+```
+
+Usage:
+
+```
+async function processData() {
+  await using resource = new AsyncResource();
+
+  console.log("Processing data");
+}
+```
+
+The function waits for cleanup when the scope exits.
+
+Important details:
+
+- `using` requires a compatible disposable resource.
+- `await using` requires an asynchronous disposable resource.
+- The surrounding code must support the relevant resource-management syntax.
+- Runtime support or an appropriate transformation is required.
+- These features do not automatically close arbitrary resources. The object must implement the relevant disposal method.
+
+For TypeScript projects, check the selected `target`, `lib`, compiler version and runtime support before adopting this feature.
+
+## **Compiler settings for safer code**
+
+Here is a useful collection of strict settings.
+
+```
+{
+  "compilerOptions": {
+    "strict": true,
+
+    "noUncheckedIndexedAccess": true,
+    "exactOptionalPropertyTypes": true,
+
+    "noImplicitReturns": true,
+    "noUnusedLocals": true,
+    "noUnusedParameters": true,
+
+    "useUnknownInCatchVariables": true
+  }
+}
+```
+
+These settings help catch:
+
+- Missing array elements.
+- Incorrect optional property assignments.
+- Missing function return paths.
+- Unused code.
+- Unsafe error handling.
+
+You don't need to enable every strictness option in every existing project immediately. Introduce stricter checks carefully if a large codebase already has many errors.
+
+## **Interview questions with answers**
+
+**What does&#x20;**`noUncheckedIndexedAccess`**&#x20;do?**
+
+It adds `undefined` to the type of indexed values that might not exist.
+
+**What does&#x20;**`exactOptionalPropertyTypes`**&#x20;change?**
+
+It distinguishes an omitted optional property from a property explicitly assigned `undefined`.
+
+**What is an assertion signature?**
+
+A function return signature using `asserts` to establish a condition or type when the function completes successfully.
+
+**What are const type parameters?**
+
+A TypeScript 5.0 feature that preserves literal information during generic type inference.
+
+**Does&#x20;**`as const`**&#x20;freeze an object at runtime?**
+
+No. It creates readonly literal types during type checking.
+
+**What is the difference between&#x20;**`readonly`**&#x20;and&#x20;**`Object.freeze()`**?**
+
+`readonly` provides compile-time restrictions. `Object.freeze()` provides shallow runtime protection.
+
+**What is&#x20;**`Symbol.dispose`**?**
+
+A well-known symbol used to define synchronous cleanup behavior for disposable resources.
+
+**What is the difference between&#x20;**`using`**&#x20;and&#x20;**`await using`**?**
+
+`using` performs synchronous disposal. `await using` waits for asynchronous disposal.
+
+## **Solved coding problems**
+
+### **Safely retrieve an employee from an array**
+
+```
+type Employee = {
+  id: number;
+  name: string;
+};
+
+function findEmployee(
+  employees: Employee[],
+  index: number
+): Employee | undefined {
+  return employees[index];
+}
+```
+
+The return type correctly allows for a missing employee.
+
+### **Create a literal-preserving configuration function**
+
+```
+function defineConfig<const T>(config: T): T {
+  return config;
+}
+
+const config = defineConfig({
+  environment: "production",
+  features: ["search", "reports"]
+});
+```
+
+The literal values and tuple structure are preserved.
+
+### **Assert that an employee exists**
+
+```
+type Employee = {
+  id: number;
+  name: string;
+};
+
+function assertEmployee(
+  employee: Employee | undefined
+): asserts employee is Employee {
+  if (!employee) {
+    throw new Error("Employee not found");
+  }
+}
+
+const employee: Employee | undefined = {
+  id: 101,
+  name: "Ravi"
+};
+
+assertEmployee(employee);
+
+console.log(employee.name);
+```
+
+The assertion function removes `undefined` from the type after successful validation.
+
+## **Key points to remember**
+
+- `noUncheckedIndexedAccess` protects against missing indexed values.
+- `exactOptionalPropertyTypes` distinguishes missing properties from explicit `undefined`.
+- Assertion signatures establish types after successful checks.
+- Const type parameters preserve literal types in generic functions.
+- `readonly` is a compile-time restriction.
+- `Object.freeze()` provides shallow runtime protection.
+- `using` and `await using` manage disposable resources.
+
+# **Advanced TypeScript: DOM and Browser APIs**
+
+TypeScript is widely used in frontend applications. It provides types for browser objects, HTML elements, events, forms, files and network requests.
+
+Let's understand how to use these APIs safely.
+
+We'll use practical examples from an Employee Management application.
+
+## **What is the DOM?**
+
+DOM stands for Document Object Model.
+
+When a browser loads an HTML page, it creates an object representation of the page.
+
+For example:
+
+```
+<h1 id="title">Employee Management</h1>
+<button id="saveButton">Save</button>
+```
+
+JavaScript accesses these elements through the DOM.
+
+```
+const title = document.getElementById("title");
+```
+
+TypeScript provides built-in DOM types so you know what kind of elements and methods you're working with.
+
+## **Understanding&#x20;**`document.getElementById()`
+
+Consider:
+
+```
+const title = document.getElementById("title");
+```
+
+What is the inferred type?
+
+```
+HTMLElement | null
+```
+
+Why `null`?
+
+Because the requested element might not exist in the document.
+
+This is important:
+
+```
+title.textContent = "Employees";
+```
+
+TypeScript reports an error because `title` might be `null`.
+
+### **Safely checking the element**
+
+```
+const title = document.getElementById("title");
+
+if (title !== null) {
+  title.textContent = "Employees";
+}
+```
+
+After the check, TypeScript knows `title` is an `HTMLElement`.
+
+## **Understanding specific HTML element types**
+
+Different HTML elements have different types.
+
+| HTML element | TypeScript type       |
+| ------------ | --------------------- |
+| `<div>`      | `HTMLDivElement`      |
+| `<button>`   | `HTMLButtonElement`   |
+| `<input>`    | `HTMLInputElement`    |
+| `<form>`     | `HTMLFormElement`     |
+| `<textarea>` | `HTMLTextAreaElement` |
+| `<select>`   | `HTMLSelectElement`   |
+| `<img>`      | `HTMLImageElement`    |
+| `<a>`        | `HTMLAnchorElement`   |
+| `<ul>`       | `HTMLUListElement`    |
+
+Why do these types matter?
+
+An input element has a `value` property.
+
+A button has properties such as `disabled`.
+
+An image has properties such as `src` and `naturalWidth`.
+
+TypeScript helps you access the correct properties.
+
+### **Example: Accessing an input**
+
+HTML:
+
+```
+<input id="employeeName" type="text" />
+```
+
+TypeScript:
+
+```
+const input = document.getElementById("employeeName");
+
+if (input instanceof HTMLInputElement) {
+  console.log(input.value);
+}
+```
+
+`instanceof` checks the actual element type at runtime.
+
+This is safer than blindly asserting a type.
+
+## **Using&#x20;**`querySelector()`
+
+Consider:
+
+```
+const input = document.querySelector("#employeeName");
+```
+
+The inferred type is:
+
+```
+Element | null
+```
+
+Why `Element` instead of `HTMLInputElement`?
+
+Because the selector might match different kinds of HTML elements.
+
+You can specify the expected type using a generic:
+
+```
+const input = document.querySelector<HTMLInputElement>(
+  "#employeeName"
+);
+```
+
+Now the inferred type is:
+
+```
+HTMLInputElement | null
+```
+
+Usage:
+
+```
+if (input) {
+  console.log(input.value);
+}
+```
+
+Important: The generic type argument does not verify the actual matched element at runtime. If the selector matches a different element, the declared type might be wrong.
+
+For uncertain selectors, use `instanceof`.
+
+## **Understanding DOM events**
+
+An event occurs when a user interacts with a page.
+
+Examples:
+
+- Clicking a button.
+- Typing into an input.
+- Submitting a form.
+- Moving the mouse.
+- Pressing a keyboard key.
+
+TypeScript provides event types.
+
+Consider:
+
+```
+const button = document.getElementById("saveButton");
+
+if (button instanceof HTMLButtonElement) {
+  button.addEventListener("click", (event) => {
+    console.log("Button clicked");
+  });
+}
+```
+
+TypeScript infers the event as `MouseEvent`.
+
+You can access:
+
+```
+button.addEventListener("click", (event) => {
+  console.log(event.clientX);
+  console.log(event.clientY);
+  console.log(event.button);
+});
+```
+
+These properties describe mouse interaction.
+
+## **Common browser event types**
+
+| Event      | Type            |
+| ---------- | --------------- |
+| `click`    | `MouseEvent`    |
+| `dblclick` | `MouseEvent`    |
+| `keydown`  | `KeyboardEvent` |
+| `keyup`    | `KeyboardEvent` |
+| `input`    | `InputEvent`    |
+| `change`   | `Event`         |
+| `submit`   | `SubmitEvent`   |
+| `focus`    | `FocusEvent`    |
+| `blur`     | `FocusEvent`    |
+| `drag`     | `DragEvent`     |
+| `scroll`   | `Event`         |
+
+The precise event type depends on the event target and API overload.
+
+### **Keyboard events**
+
+HTML:
+
+```
+<input id="search" type="text" />
+```
+
+TypeScript:
+
+```
+const searchInput = document.querySelector<HTMLInputElement>("#search");
+
+searchInput?.addEventListener("keydown", (event) => {
+  if (event.key === "Enter") {
+    console.log("Search submitted");
+  }
+});
+```
+
+`event.key` identifies the key pressed.
+
+Other useful properties include:
+
+- `event.ctrlKey`
+- `event.shiftKey`
+- `event.altKey`
+- `event.repeat`
+
+## `target`**&#x20;versus&#x20;**`currentTarget`
+
+This distinction is important.
+
+Consider:
+
+```
+<button id="saveButton">
+  <span>Save Employee</span>
+</button>
+```
+
+Add an event listener:
+
+```
+const button = document.querySelector<HTMLButtonElement>("#saveButton");
+
+button?.addEventListener("click", (event) => {
+  console.log(event.target);
+  console.log(event.currentTarget);
+});
+```
+
+What is the difference?
+
+`target` is the element where the event originated.
+
+If the user clicks the inner `span`, the target is the span.
+
+`currentTarget` is the element whose event listener is currently executing.
+
+Here, it is the button.
+
+### **Safely accessing&#x20;**`currentTarget`
+
+The event's `currentTarget` is typed as `EventTarget | null`.
+
+You can narrow it:
+
+```
+button?.addEventListener("click", (event) => {
+  const currentButton = event.currentTarget;
+
+  if (currentButton instanceof HTMLButtonElement) {
+    currentButton.disabled = true;
+  }
+});
+```
+
+This avoids unsafe assumptions.
+
+## **Event delegation with TypeScript**
+
+Event delegation means attaching one event listener to a parent instead of attaching separate listeners to every child.
+
+HTML:
+
+```
+<ul id="employeeList">
+  <li data-id="101">Ravi</li>
+  <li data-id="102">Priya</li>
+  <li data-id="103">Arun</li>
+</ul>
+```
+
+TypeScript:
+
+```
+const employeeList = document.querySelector("#employeeList");
+
+employeeList?.addEventListener("click", (event) => {
+  const target = event.target;
+
+  if (!(target instanceof Element)) {
+    return;
+  }
+
+  const employeeItem = target.closest("li[data-id]");
+
+  if (employeeItem) {
+    console.log(employeeItem.getAttribute("data-id"));
+  }
+});
+```
+
+Why use `closest()`?
+
+The user might click a nested element inside the list item.
+
+`closest()` searches upward for the nearest matching element.
+
+This approach is useful for dynamically generated employee rows.
+
+## **Strongly typed event maps**
+
+Browser APIs provide event maps.
+
+For example, `HTMLElementEventMap` describes common HTML element events.
+
+You can create a reusable listener function:
+
+```
+function addButtonListener(
+  button: HTMLButtonElement,
+  eventName: keyof HTMLElementEventMap,
+  callback: (event: Event) => void
+): void {
+  button.addEventListener(eventName, callback);
+}
+```
+
+However, this callback type is broad.
+
+A more precise generic version uses the event map:
+
+```
+function addTypedListener<
+  K extends keyof HTMLElementEventMap
+>(
+  element: HTMLElement,
+  eventName: K,
+  callback: (event: HTMLElementEventMap[K]) => void
+): void {
+  element.addEventListener(eventName, callback);
+}
+```
+
+Usage:
+
+```
+const button = document.querySelector<HTMLButtonElement>("#saveButton");
+
+if (button) {
+  addTypedListener(button, "click", (event) => {
+    console.log(event.clientX);
+  });
+
+  addTypedListener(button, "keydown", (event) => {
+    console.log(event.key);
+  });
+}
+```
+
+TypeScript infers:
+
+- `MouseEvent` for `"click"`.
+- `KeyboardEvent` for `"keydown"`.
+
+This is a practical use of generics, `keyof` and indexed access types.
+
+## **Working with forms**
+
+Forms are common in frontend applications.
+
+HTML:
+
+```
+<form id="employeeForm">
+  <input id="name" type="text" />
+  <input id="salary" type="number" />
+
+  <button type="submit">Save</button>
+</form>
+```
+
+TypeScript:
+
+```
+const form = document.querySelector<HTMLFormElement>("#employeeForm");
+
+form?.addEventListener("submit", (event) => {
+  event.preventDefault();
+
+  console.log("Form submitted");
+});
+```
+
+`preventDefault()` prevents the browser's default form submission behavior.
+
+### **Reading form values**
+
+```
+const nameInput = document.querySelector<HTMLInputElement>("#name");
+
+const salaryInput = document.querySelector<HTMLInputElement>("#salary");
+
+form?.addEventListener("submit", (event) => {
+  event.preventDefault();
+
+  const name = nameInput?.value.trim();
+  const salary = Number(salaryInput?.value);
+
+  if (!name || !Number.isFinite(salary) || salary <= 0) {
+    console.log("Invalid employee details");
+    return;
+  }
+
+  console.log({
+    name,
+    salary
+  });
+});
+```
+
+Notice:
+
+- Input values are strings.
+- `Number()` converts the salary string into a number.
+- Validation checks whether the converted number is valid.
+- TypeScript types do not replace input validation.
+
+## **Using&#x20;**`FormData`
+
+The browser provides the `FormData` API to read form fields.
+
+HTML:
+
+```
+<form id="employeeForm">
+  <input name="name" type="text" />
+  <input name="salary" type="number" />
+
+  <button type="submit">Save</button>
+</form>
+```
+
+TypeScript:
+
+```
+const form = document.querySelector<HTMLFormElement>("#employeeForm");
+
+form?.addEventListener("submit", (event) => {
+  event.preventDefault();
+
+  const formData = new FormData(form);
+
+  const name = formData.get("name");
+  const salary = formData.get("salary");
+
+  console.log(name);
+  console.log(salary);
+});
+```
+
+Important: `FormData.get()` returns:
+
+```
+FormDataEntryValue | null
+```
+
+`FormDataEntryValue` means:
+
+```
+string | File
+```
+
+Therefore, you must check the value before treating it as a string.
+
+```
+if (typeof name === "string") {
+  console.log(name.toUpperCase());
+}
+```
+
+## **File handling with TypeScript**
+
+Suppose an employee can upload a profile picture.
+
+HTML:
+
+```
+<input id="profilePicture" type="file" accept="image/*" />
+```
+
+TypeScript:
+
+```
+const fileInput = document.querySelector<HTMLInputElement>(
+  "#profilePicture"
+);
+
+fileInput?.addEventListener("change", () => {
+  const file = fileInput.files?.[0];
+
+  if (!file) {
+    console.log("No file selected");
+    return;
+  }
+
+  console.log(file.name);
+  console.log(file.size);
+  console.log(file.type);
+});
+```
+
+The `files` property is a `FileList`.
+
+Each selected file is represented by a `File` object.
+
+### **FileReader**
+
+You can read a file using `FileReader`.
+
+```
+function readFile(file: File): Promise<string> {
+  return new Promise((resolve, reject) => {
+    const reader = new FileReader();
+
+    reader.onload = () => {
+      if (typeof reader.result === "string") {
+        resolve(reader.result);
+      } else {
+        reject(new Error("Unable to read file as text"));
+      }
+    };
+
+    reader.onerror = () => {
+      reject(reader.error ?? new Error("File reading failed"));
+    };
+
+    reader.readAsText(file);
+  });
+}
+```
+
+Usage:
+
+```
+const file = new File(["Employee details"], "employee.txt");
+
+const content = await readFile(file);
+
+console.log(content);
+```
+
+For image previews, `URL.createObjectURL(file)` is often a better option than reading a large image into a base64 string. Remember to call `URL.revokeObjectURL()` when the preview is no longer needed.
+
+## **Working with Fetch and browser responses**
+
+You have studied asynchronous TypeScript earlier. Let's connect it with browser APIs.
+
+```
+type Employee = {
+  id: number;
+  name: string;
+  salary: number;
+};
+
+async function fetchEmployees(): Promise<Employee[]> {
+  const response = await fetch("/api/employees");
+
+  if (!response.ok) {
+    throw new Error(`HTTP error: ${response.status}`);
+  }
+
+  const data: unknown = await response.json();
+
+  if (!Array.isArray(data)) {
+    throw new Error("Expected an employee array");
+  }
+
+  return data as Employee[];
+}
+```
+
+There is a problem in this example.
+
+`Array.isArray()` checks only whether the value is an array. It does not validate that each element is an employee.
+
+A safer solution validates every element:
+
+```
+function isEmployee(value: unknown): value is Employee {
+  if (typeof value !== "object" || value === null) {
+    return false;
+  }
+
+  if (
+    !("id" in value) ||
+    !("name" in value) ||
+    !("salary" in value)
+  ) {
+    return false;
+  }
+
+  return (
+    typeof value.id === "number" &&
+    typeof value.name === "string" &&
+    typeof value.salary === "number"
+  );
+}
+
+async function fetchEmployees(): Promise<Employee[]> {
+  const response = await fetch("/api/employees");
+
+  if (!response.ok) {
+    throw new Error(`HTTP error: ${response.status}`);
+  }
+
+  const data: unknown = await response.json();
+
+  if (!Array.isArray(data) || !data.every(isEmployee)) {
+    throw new Error("Invalid employee data");
+  }
+
+  return data;
+}
+```
+
+Now each array element is checked before being returned.
+
+## **AbortController and TypeScript**
+
+Sometimes users start a search and quickly enter another query.
+
+You don't want an older request to keep running unnecessarily.
+
+`AbortController` helps cancel fetch requests.
+
+```
+async function searchEmployees(query: string): Promise<Employee[]> {
+  const controller = new AbortController();
+
+  try {
+    const response = await fetch(
+      `/api/employees?search=${encodeURIComponent(query)}`,
+      {
+        signal: controller.signal
+      }
+    );
+
+    if (!response.ok) {
+      throw new Error("Search failed");
+    }
+
+    const data: unknown = await response.json();
+
+    if (!Array.isArray(data) || !data.every(isEmployee)) {
+      throw new Error("Invalid response");
+    }
+
+    return data;
+  } finally {
+    controller.abort();
+  }
+}
+```
+
+This example demonstrates cancellation, but it aborts the request when the function finishes. It does not let the caller cancel an in-progress request.
+
+A more reusable design accepts an external signal:
+
+```
+async function searchEmployees(
+  query: string,
+  signal?: AbortSignal
+): Promise<Employee[]> {
+  const response = await fetch(
+    `/api/employees?search=${encodeURIComponent(query)}`,
+    { signal }
+  );
+
+  if (!response.ok) {
+    throw new Error("Search failed");
+  }
+
+  const data: unknown = await response.json();
+
+  if (!Array.isArray(data) || !data.every(isEmployee)) {
+    throw new Error("Invalid response");
+  }
+
+  return data;
+}
+```
+
+Usage:
+
+```
+const controller = new AbortController();
+
+const employees = await searchEmployees(
+  "Ravi",
+  controller.signal
+);
+
+// Cancel when needed
+controller.abort();
+```
+
+## **Browser storage types**
+
+The browser provides storage APIs.
+
+### **LocalStorage**
+
+```
+localStorage.setItem("theme", "dark");
+
+const theme = localStorage.getItem("theme");
+```
+
+TypeScript knows `theme` is:
+
+```
+string | null
+```
+
+Because the key might not exist.
+
+### **SessionStorage**
+
+```
+sessionStorage.setItem("employeeId", "101");
+
+const employeeId = sessionStorage.getItem("employeeId");
+```
+
+The returned value is also `string | null`.
+
+Remember, browser storage stores strings. Convert and validate values when reading them.
+
+### **IndexedDB**
+
+IndexedDB stores structured data in the browser.
+
+Its API uses asynchronous requests and event callbacks. Libraries such as Dexie provide a simpler typed interface.
+
+TypeScript helps define the shape of stored records, but it does not automatically validate old or corrupted stored data.
+
+## **Practical Employee Management example**
+
+Let's combine DOM events, forms and typed employee objects.
+
+HTML:
+
+```
+<form id="employeeForm">
+  <input name="name" type="text" required />
+  <input name="salary" type="number" required />
+
+  <button type="submit">Add Employee</button>
+</form>
+
+<ul id="employeeList"></ul>
+```
+
+TypeScript:
+
+```
+type Employee = {
+  id: number;
+  name: string;
+  salary: number;
+};
+
+const employees: Employee[] = [];
+
+const form = document.querySelector<HTMLFormElement>(
+  "#employeeForm"
+);
+
+const employeeList = document.querySelector<HTMLUListElement>(
+  "#employeeList"
+);
+
+form?.addEventListener("submit", (event: SubmitEvent) => {
+  event.preventDefault();
+
+  if (!employeeList) {
+    return;
+  }
+
+  const formData = new FormData(form);
+
+  const name = formData.get("name");
+  const salaryValue = formData.get("salary");
+
+  if (
+    typeof name !== "string" ||
+    typeof salaryValue !== "string"
+  ) {
+    return;
+  }
+
+  const salary = Number(salaryValue);
+
+  if (!name.trim() || !Number.isFinite(salary) || salary <= 0) {
+    return;
+  }
+
+  const employee: Employee = {
+    id: Date.now(),
+    name: name.trim(),
+    salary
+  };
+
+  employees.push(employee);
+
+  const listItem = document.createElement("li");
+
+  listItem.textContent =
+    `${employee.name} - ₹${employee.salary}`;
+
+  employeeList.appendChild(listItem);
+
+  form.reset();
+});
+```
+
+This example demonstrates:
+
+- Typed employee objects.
+- Typed DOM selectors.
+- Form submission events.
+- FormData handling.
+- Runtime input validation.
+- Creating and inserting DOM elements.
+- Resetting a form.
+
+Notice the use of `textContent` instead of `innerHTML`. It avoids interpreting user-provided text as HTML.
+
+## **Interview questions with answers**
+
+**What is the difference between&#x20;**`HTMLElement`**&#x20;and&#x20;**`HTMLInputElement`**?**
+
+`HTMLElement` is a general HTML element type. `HTMLInputElement` represents input elements and includes properties such as `value`, `checked` and `files`.
+
+**Why does&#x20;**`getElementById()`**&#x20;return&#x20;**`HTMLElement | null`**?**
+
+Because the element might not exist.
+
+**What is the difference between&#x20;**`target`**&#x20;and&#x20;**`currentTarget`**?**
+
+`target` is where the event originated. `currentTarget` is where the active event listener is attached.
+
+**What is event delegation?**
+
+Attaching an event listener to a parent so it handles events from matching child elements.
+
+**What does&#x20;**`FormData.get()`**&#x20;return?**
+
+`FormDataEntryValue | null`, which means a string, a file or null.
+
+**Does TypeScript validate an element selected using&#x20;**`querySelector<HTMLInputElement>()`**?**
+
+No. The generic tells TypeScript the expected type. It does not verify the actual element at runtime.
+
+**Why should you validate API data even when you have an interface?**
+
+Interfaces disappear during compilation. They do not validate runtime data.
+
+**What does&#x20;**`AbortController`**&#x20;do?**
+
+It provides a way to cancel supported operations, including fetch requests.
+
+## **Solved coding problems**
+
+### **Safely read an input value**
+
+```
+function getInputValue(selector: string): string | null {
+  const element = document.querySelector(selector);
+
+  if (!(element instanceof HTMLInputElement)) {
+    return null;
+  }
+
+  return element.value;
+}
+```
+
+### **Get a valid salary from an input**
+
+```
+function getSalary(input: HTMLInputElement): number | null {
+  const salary = Number(input.value);
+
+  if (!Number.isFinite(salary) || salary <= 0) {
+    return null;
+  }
+
+  return salary;
+}
+```
+
+### **Handle Enter key in a search box**
+
+```
+const searchInput = document.querySelector<HTMLInputElement>(
+  "#search"
+);
+
+searchInput?.addEventListener("keydown", (event) => {
+  if (event.key === "Enter") {
+    console.log("Search:", searchInput.value);
+  }
+});
+```
+
+## **Key points to remember**
+
+- DOM elements have specific TypeScript types.
+- DOM selectors might return `null`.
+- Use `instanceof` when you need to verify an element's actual type.
+- Browser events have specific event types.
+- `target` and `currentTarget` serve different purposes.
+- Event delegation helps handle dynamic elements.
+- Form values and FormData need runtime validation.
+- File APIs provide typed access to uploaded files.
+- Fetch responses need runtime validation.
+- AbortController supports request cancellation.
+- Browser storage returns strings or null, not automatically validated objects.
+
+# **Advanced TypeScript with Vue 3**
+
+You have studied TypeScript fundamentals and its use with Vue 3.
+
+Now let's go deeper into patterns used in larger Vue applications.
+
+We'll use an Employee Management System throughout.
+
+## **Generic Vue components**
+
+A generic component accepts different data types while preserving type safety.
+
+For example, an employee table and a department table might share the same table component.
+
+Without generics, you might create separate components for each data type.
+
+Generics let you reuse one component.
+
+### **Create a generic component**
+
+Create `DataTable.vue`:
+
+```
+<script setup lang="ts" generic="T">
+defineProps<{
+  items: T[];
+  getKey: (item: T) => number | string;
+}>();
+</script>
+
+<template>
+  <div
+    v-for="item in items"
+    :key="getKey(item)"
+  >
+    <slot :item="item" />
+  </div>
+</template>
+```
+
+Let's understand the code.
+
+`generic="T"` declares a generic type parameter for this component.
+
+`items: T[]` means the component accepts an array of any inferred item type.
+
+`getKey` is a function that receives an item of type `T`.
+
+The slot receives each item, also typed as `T`.
+
+### **Use it with employees**
+
+```
+<script setup lang="ts">
+import DataTable from "./DataTable.vue";
+
+type Employee = {
+  id: number;
+  name: string;
+  salary: number;
+};
+
+const employees: Employee[] = [
+  { id: 101, name: "Ravi", salary: 50000 },
+  { id: 102, name: "Priya", salary: 60000 }
+];
+</script>
+
+<template>
+  <DataTable
+    :items="employees"
+    :get-key="employee => employee.id"
+  >
+    <template #default="{ item }">
+      <p>{{ item.name }} - ₹{{ item.salary }}</p>
+    </template>
+  </DataTable>
+</template>
+```
+
+Vue infers `T` as `Employee`.
+
+Therefore, inside the slot, `item` has the employee type.
+
+You can reuse the same component for departments:
+
+```
+type Department = {
+  id: number;
+  departmentName: string;
+};
+```
+
+The component infers `T` as `Department` when supplied with department data.
+
+## **Typed slots**
+
+Slots allow a parent component to provide template content to a child component.
+
+A normal slot:
+
+```
+<template>
+  <slot />
+</template>
+```
+
+A scoped slot sends data from child to parent.
+
+### **Define a typed slot**
+
+Create `EmployeeCard.vue`:
+
+```
+<script setup lang="ts">
+type Employee = {
+  id: number;
+  name: string;
+  salary: number;
+};
+
+defineProps<{
+  employee: Employee;
+}>();
+</script>
+
+<template>
+  <div>
+    <slot
+      name="details"
+      :employee="employee"
+    />
+  </div>
+</template>
+```
+
+The child sends `employee` through the slot.
+
+Parent component:
+
+```
+<EmployeeCard :employee="employee">
+  <template #details="{ employee }">
+    <h3>{{ employee.name }}</h3>
+    <p>{{ employee.salary }}</p>
+  </template>
+</EmployeeCard>
+```
+
+Vue language tooling infers the slot property from the child's template.
+
+### **Explicitly type slots with&#x20;**`defineSlots`
+
+You can declare the slot contract:
+
+```
+<script setup lang="ts">
+type Employee = {
+  id: number;
+  name: string;
+  salary: number;
+};
+
+defineProps<{
+  employee: Employee;
+}>();
+
+defineSlots<{
+  details(props: {
+    employee: Employee;
+  }): unknown;
+}>();
+</script>
+
+<template>
+  <div>
+    <slot
+      name="details"
+      :employee="employee"
+    />
+  </div>
+</template>
+```
+
+`defineSlots` helps Vue's language tools check the slot name and its properties.
+
+It is a compile-time macro. It does not create a runtime function.
+
+## **Typed component events**
+
+You have studied `defineEmits`.
+
+Let's use it in a practical component.
+
+Create `EmployeeCard.vue`:
+
+```
+<script setup lang="ts">
+type Employee = {
+  id: number;
+  name: string;
+};
+
+defineProps<{
+  employee: Employee;
+}>();
+
+const emit = defineEmits<{
+  deleteEmployee: [id: number];
+  editEmployee: [employee: Employee];
+}>();
+</script>
+
+<template>
+  <div>
+    <h3>{{ employee.name }}</h3>
+
+    <button @click="emit('deleteEmployee', employee.id)">
+      Delete
+    </button>
+
+    <button @click="emit('editEmployee', employee)">
+      Edit
+    </button>
+  </div>
+</template>
+```
+
+The event definitions establish the expected payloads.
+
+For example:
+
+```
+emit("deleteEmployee", 101);
+```
+
+Valid.
+
+But:
+
+```
+emit("deleteEmployee", "101");
+```
+
+Invalid because the ID must be a number.
+
+Parent component:
+
+```
+<EmployeeCard
+  :employee="employee"
+  @delete-employee="deleteEmployee"
+  @edit-employee="editEmployee"
+/>
+```
+
+The parent receives the event payload.
+
+## **Reusable composables with TypeScript**
+
+A composable is a reusable function that uses Vue's Composition API.
+
+Composables usually start with `use`.
+
+Examples:
+
+- `useEmployees`
+- `useEmployeeSearch`
+- `usePagination`
+- `useAuthentication`
+
+Let's build a reusable employee search composable.
+
+Create `useEmployeeSearch.ts`:
+
+```
+import { computed, ref } from "vue";
+
+export type Employee = {
+  id: number;
+  name: string;
+  department: string;
+};
+
+export function useEmployeeSearch(
+  employees: Employee[]
+) {
+  const searchText = ref("");
+
+  const filteredEmployees = computed(() => {
+    return employees.filter(employee =>
+      employee.name
+        .toLowerCase()
+        .includes(searchText.value.toLowerCase())
+    );
+  });
+
+  return {
+    searchText,
+    filteredEmployees
+  };
+}
+```
+
+Component usage:
+
+```
+<script setup lang="ts">
+import { useEmployeeSearch } from "./useEmployeeSearch";
+
+const employees = [
+  { id: 101, name: "Ravi", department: "IT" },
+  { id: 102, name: "Priya", department: "HR" },
+  { id: 103, name: "Arun", department: "IT" }
+];
+
+const {
+  searchText,
+  filteredEmployees
+} = useEmployeeSearch(employees);
+</script>
+
+<template>
+  <input
+    v-model="searchText"
+    placeholder="Search employees"
+  />
+
+  <div
+    v-for="employee in filteredEmployees"
+    :key="employee.id"
+  >
+    {{ employee.name }}
+  </div>
+</template>
+```
+
+There is one important limitation in this version.
+
+The composable receives a plain array. If the caller later replaces that array, the composable will not automatically receive the replacement.
+
+A more flexible version accepts a reactive source.
+
+### **Accepting reactive data**
+
+```
+import {
+  computed,
+  ref,
+  toValue,
+  type MaybeRefOrGetter
+} from "vue";
+
+export type Employee = {
+  id: number;
+  name: string;
+  department: string;
+};
+
+export function useEmployeeSearch(
+  employees: MaybeRefOrGetter<Employee[]>
+) {
+  const searchText = ref("");
+
+  const filteredEmployees = computed(() => {
+    const employeeList = toValue(employees);
+
+    return employeeList.filter(employee =>
+      employee.name
+        .toLowerCase()
+        .includes(searchText.value.toLowerCase())
+    );
+  });
+
+  return {
+    searchText,
+    filteredEmployees
+  };
+}
+```
+
+`MaybeRefOrGetter<T>` accepts:
+
+- A plain value of type `T`.
+- A Vue `Ref<T>`.
+- A getter function returning `T`.
+
+`toValue()` converts the supplied value into its current value.
+
+Usage:
+
+```
+<script setup lang="ts">
+import { ref } from "vue";
+import { useEmployeeSearch } from "./useEmployeeSearch";
+
+const employees = ref([
+  { id: 101, name: "Ravi", department: "IT" },
+  { id: 102, name: "Priya", department: "HR" }
+]);
+
+const {
+  searchText,
+  filteredEmployees
+} = useEmployeeSearch(employees);
+</script>
+```
+
+Now replacing `employees.value` updates the computed result.
+
+## **Typing Pinia stores**
+
+Pinia is a state management library for Vue.
+
+It helps share application state across components.
+
+Install it if your project does not already have it:
+
+```
+npm install pinia
+```
+
+### **Create a typed store**
+
+Create `stores/employeeStore.ts`:
+
+```
+import { defineStore } from "pinia";
+import { ref, computed } from "vue";
+
+export type Employee = {
+  id: number;
+  name: string;
+  department: string;
+};
+
+export const useEmployeeStore = defineStore(
+  "employees",
+  () => {
+    const employees = ref<Employee[]>([]);
+
+    const employeeCount = computed(
+      () => employees.value.length
+    );
+
+    function addEmployee(employee: Employee): void {
+      employees.value.push(employee);
+    }
+
+    function deleteEmployee(id: number): void {
+      employees.value = employees.value.filter(
+        employee => employee.id !== id
+      );
+    }
+
+    return {
+      employees,
+      employeeCount,
+      addEmployee,
+      deleteEmployee
+    };
+  }
+);
+```
+
+This is Pinia's setup-store style.
+
+It uses familiar Vue functions:
+
+- `ref()` for state.
+- `computed()` for derived state.
+- Functions for actions.
+
+Pinia infers the store's types from these declarations.
+
+### **Use the store in a component**
+
+```
+<script setup lang="ts">
+import { useEmployeeStore } from "./stores/employeeStore";
+
+const employeeStore = useEmployeeStore();
+
+employeeStore.addEmployee({
+  id: 101,
+  name: "Ravi",
+  department: "IT"
+});
+
+employeeStore.deleteEmployee(101);
+</script>
+
+<template>
+  <p>Total employees: {{ employeeStore.employeeCount }}</p>
+</template>
+```
+
+TypeScript checks the employee object passed to `addEmployee()`.
+
+This is useful when multiple components need the same employee data.
+
+## **Typing Vue Router**
+
+Vue Router manages navigation between pages.
+
+For example:
+
+- `/employees`
+- `/employees/101`
+- `/employees/102`
+
+Install it if needed:
+
+```
+npm install vue-router
+```
+
+### **Define routes**
+
+Create `router/index.ts`:
+
+```
+import {
+  createRouter,
+  createWebHistory,
+  type RouteRecordRaw
+} from "vue-router";
+
+import EmployeeList from "../views/EmployeeList.vue";
+import EmployeeDetails from "../views/EmployeeDetails.vue";
+
+const routes: RouteRecordRaw[] = [
+  {
+    path: "/employees",
+    name: "employees",
+    component: EmployeeList
+  },
+  {
+    path: "/employees/:id",
+    name: "employee-details",
+    component: EmployeeDetails
+  }
+];
+
+export const router = createRouter({
+  history: createWebHistory(),
+  routes
+});
+```
+
+`RouteRecordRaw` is a Vue Router type for route definitions.
+
+It helps catch invalid route configuration.
+
+### **Read route parameters**
+
+In `EmployeeDetails.vue`:
+
+```
+<script setup lang="ts">
+import { useRoute } from "vue-router";
+
+const route = useRoute();
+
+const employeeId = route.params.id;
+</script>
+
+<template>
+  <h2>Employee ID: {{ employeeId }}</h2>
+</template>
+```
+
+The parameter type is:
+
+```
+string | string[]
+```
+
+Why?
+
+A route parameter can be a string or an array of strings, depending on the route configuration.
+
+If your route expects a single ID, validate it:
+
+```
+const rawId = route.params.id;
+
+const employeeId = Array.isArray(rawId)
+  ? rawId[0]
+  : rawId;
+
+const id = Number(employeeId);
+
+if (!Number.isInteger(id)) {
+  throw new Error("Invalid employee ID");
+}
+```
+
+### **Typed route names**
+
+Vue Router supports typed route maps.
+
+You can use module augmentation to declare your application's routes.
+
+```
+import "vue-router";
+
+declare module "vue-router" {
+  interface TypesConfig {
+    RouteNamedMap: {
+      employees: RouteRecordInfo<
+        "employees",
+        "/employees",
+        Record<never, never>,
+        Record<never, never>,
+        never
+      >;
+
+      "employee-details": RouteRecordInfo<
+        "employee-details",
+        "/employees/:id",
+        { id: string | number },
+        { id: string },
+        never
+      >;
+    };
+  }
+}
+```
+
+This requires importing the relevant type:
+
+```
+import type { RouteRecordInfo } from "vue-router";
+```
+
+With typed routes configured, navigation by route name gets stronger checking.
+
+For example:
+
+```
+router.push({
+  name: "employee-details",
+  params: {
+    id: 101
+  }
+});
+```
+
+The route name and parameter shape are checked against your route map.
+
+The route map must match your actual route configuration.
+
+## **Typed dependency injection**
+
+Vue provides `provide()` and `inject()` to share values between components without passing props through every intermediate component.
+
+Consider an employee service.
+
+Create `employeeKey.ts`:
+
+```
+import type { InjectionKey, Ref } from "vue";
+
+export type Employee = {
+  id: number;
+  name: string;
+};
+
+export const employeeKey: InjectionKey<Ref<Employee[]>> =
+  Symbol("employees");
+```
+
+Parent component:
+
+```
+<script setup lang="ts">
+import { provide, ref } from "vue";
+import { employeeKey, type Employee } from "./employeeKey";
+
+const employees = ref<Employee[]>([
+  { id: 101, name: "Ravi" },
+  { id: 102, name: "Priya" }
+]);
+
+provide(employeeKey, employees);
+</script>
+```
+
+Child component:
+
+```
+<script setup lang="ts">
+import { inject } from "vue";
+import { employeeKey } from "./employeeKey";
+
+const employees = inject(employeeKey);
+</script>
+
+<template>
+  <div v-if="employees">
+    <p
+      v-for="employee in employees"
+      :key="employee.id"
+    >
+      {{ employee.name }}
+    </p>
+  </div>
+</template>
+```
+
+The `InjectionKey` connects the provided value's type to the injected value's type.
+
+Because injection is optional, `inject()` returns a value that might be `undefined`.
+
+You must handle that possibility.
+
+If the value is required, you can use a helper:
+
+```
+import { inject, type InjectionKey } from "vue";
+
+function useRequiredInjection<T>(
+  key: InjectionKey<T>
+): T {
+  const value = inject(key);
+
+  if (value === undefined) {
+    throw new Error("Required dependency was not provided");
+  }
+
+  return value;
+}
+```
+
+Usage:
+
+```
+const employees = useRequiredInjection(employeeKey);
+```
+
+This avoids repeating the same missing-dependency check.
+
+## **Typing template references**
+
+A template ref gives access to a DOM element or child component instance.
+
+Example:
+
+```
+<script setup lang="ts">
+import { ref, onMounted } from "vue";
+
+const searchInput = ref<HTMLInputElement | null>(null);
+
+onMounted(() => {
+  searchInput.value?.focus();
+});
+</script>
+
+<template>
+  <input ref="searchInput" type="text" />
+</template>
+```
+
+Why `HTMLInputElement | null`?
+
+- Before Vue mounts the element, the ref is `null`.
+- After mounting, it points to the input element.
+
+For a child component, the type is different.
+
+You generally expose only the child methods or properties the parent needs using `defineExpose()`.
+
+Child component:
+
+```
+<script setup lang="ts">
+function clearSearch(): void {
+  console.log("Search cleared");
+}
+
+defineExpose({
+  clearSearch
+});
+</script>
+```
+
+Parent component:
+
+```
+<script setup lang="ts">
+import { ref } from "vue";
+import SearchBox from "./SearchBox.vue";
+
+type SearchBoxInstance = {
+  clearSearch: () => void;
+};
+
+const searchBox = ref<SearchBoxInstance | null>(null);
+
+function resetSearch(): void {
+  searchBox.value?.clearSearch();
+}
+</script>
+
+<template>
+  <SearchBox ref="searchBox" />
+  <button @click="resetSearch">Reset</button>
+</template>
+```
+
+This creates a typed interface for the child component's exposed methods.
+
+## **Practical architecture: Employee Management**
+
+A larger Vue application should keep responsibilities separate.
+
+One possible structure:
+
+```
+src/
+  components/
+    EmployeeCard.vue
+    EmployeeTable.vue
+    EmployeeForm.vue
+
+  composables/
+    useEmployeeSearch.ts
+    useEmployeeApi.ts
+
+  stores/
+    employeeStore.ts
+
+  router/
+    index.ts
+
+  types/
+    employee.ts
+    employeeKey.ts
+
+  views/
+    EmployeeList.vue
+    EmployeeDetails.vue
+
+  App.vue
+  main.ts
+```
+
+A useful separation:
+
+| Layer        | Responsibility                |
+| ------------ | ----------------------------- |
+| Components   | Display and user interaction  |
+| Composables  | Reusable Vue logic            |
+| Stores       | Shared application state      |
+| Router       | Navigation                    |
+| Types        | Shared TypeScript definitions |
+| API services | Backend communication         |
+
+This structure helps prevent components from becoming too large.
+
+## **Interview questions with answers**
+
+**What is a generic Vue component?**
+
+A reusable component that accepts different data types while preserving type information.
+
+**What does&#x20;**`defineSlots()`**&#x20;do?**
+
+It declares the names and property types of a component's slots for type checking.
+
+**What is a composable?**
+
+A reusable function that uses Vue's Composition API to share reactive logic.
+
+**What is the difference between a composable and a Pinia store?**
+
+A composable shares reusable logic. A Pinia store manages shared application state with a centralized store interface.
+
+**Why use&#x20;**`InjectionKey<T>`**?**
+
+It connects a provide/inject key with the expected value type.
+
+**Why does&#x20;**`inject()`**&#x20;return&#x20;**`T | undefined`**?**
+
+Because the component might not have an ancestor that provides the requested value.
+
+**Why should route parameters be validated?**
+
+Route parameters are external input. Their values might not match the format your application expects.
+
+**What does&#x20;**`defineExpose()`**&#x20;do?**
+
+It controls which child component properties and methods are exposed to a parent using a template ref.
+
+## **Solved coding problems**
+
+### **Create a generic composable for toggling a boolean**
+
+```
+import { ref } from "vue";
+
+export function useToggle(initialValue = false) {
+  const value = ref(initialValue);
+
+  function toggle(): void {
+    value.value = !value.value;
+  }
+
+  function setValue(newValue: boolean): void {
+    value.value = newValue;
+  }
+
+  return {
+    value,
+    toggle,
+    setValue
+  };
+}
+```
+
+Usage:
+
+```
+const { value, toggle } = useToggle();
+
+toggle();
+
+console.log(value.value);
+```
+
+### **Create a typed employee lookup composable**
+
+```
+import { computed, type Ref } from "vue";
+
+type Employee = {
+  id: number;
+  name: string;
+};
+
+export function useEmployeeLookup(
+  employees: Ref<Employee[]>,
+  employeeId: Ref<number>
+) {
+  const employee = computed(() => {
+    return employees.value.find(
+      item => item.id === employeeId.value
+    );
+  });
+
+  return {
+    employee
+  };
+}
+```
+
+The computed result has the type:
+
+```
+ComputedRef<Employee | undefined>
+```
+
+It accounts for the possibility that no employee matches the ID.
+
+## **Key points to remember**
+
+- Generic components support reusable, type-safe templates.
+- `defineSlots()` declares typed slot contracts.
+- `defineEmits()` checks event payloads.
+- Composables share reusable reactive logic.
+- Pinia stores manage shared application state.
+- Vue Router supports typed route definitions.
+- `InjectionKey<T>` provides type-safe dependency injection.
+- Template refs need types matching the referenced element or component.
+- Separate components, composables, stores, services and types to keep application code maintainable.
+
+# **Advanced TypeScript: Testing, Mocks and Declaration Files**
+
+In real projects, writing TypeScript code is only part of the work.
+
+You also need to:
+
+- Test your functions and components.
+- Mock API responses and dependencies.
+- Understand third-party package types.
+- Work with declaration files.
+- Handle JavaScript libraries that don't provide TypeScript definitions.
+
+Let's cover these using the Employee Management System.
+
+## **Unit testing with TypeScript**
+
+A unit test checks one small piece of code independently.
+
+For example, consider an employee salary calculation function.
+
+Create `salary.ts`:
+
+```
+export function calculateAnnualSalary(
+  monthlySalary: number
+): number {
+  return monthlySalary * 12;
+}
+```
+
+Expected result:
+
+```
+calculateAnnualSalary(50000); // 600000
+```
+
+You should test:
+
+- Normal input.
+- Zero salary.
+- Invalid input, if your function is designed to handle it.
+
+### **Install Vitest**
+
+Vitest is a testing framework commonly used with Vite and Vue projects.
+
+Run:
+
+```
+npm install -D vitest
+```
+
+Add a test script to `package.json`:
+
+```
+{
+  "scripts": {
+    "test": "vitest"
+  }
+}
+```
+
+### **Write your first test**
+
+Create `salary.test.ts`:
+
+```
+import { describe, it, expect } from "vitest";
+import { calculateAnnualSalary } from "./salary";
+
+describe("calculateAnnualSalary", () => {
+  it("calculates annual salary", () => {
+    const result = calculateAnnualSalary(50000);
+
+    expect(result).toBe(600000);
+  });
+
+  it("returns zero for zero monthly salary", () => {
+    const result = calculateAnnualSalary(0);
+
+    expect(result).toBe(0);
+  });
+});
+```
+
+Run:
+
+```
+npm test
+```
+
+### **Understand the testing functions**
+
+| Function     | Purpose                             |
+| ------------ | ----------------------------------- |
+| `describe()` | Groups related tests                |
+| `it()`       | Defines an individual test          |
+| `expect()`   | Checks an actual result             |
+| `toBe()`     | Checks strict equality              |
+| `toEqual()`  | Checks deep equality                |
+| `toThrow()`  | Checks whether code throws an error |
+
+For example:
+
+```
+expect(10 + 5).toBe(15);
+expect({ name: "Ravi" }).toEqual({ name: "Ravi" });
+```
+
+`toBe()` is commonly used for primitive values and reference identity.
+
+`toEqual()` compares object and array contents recursively.
+
+## **Testing TypeScript with mocks**
+
+A mock replaces a real dependency with a controlled test version.
+
+Suppose your employee service calls a backend API.
+
+Create `employeeService.ts`:
+
+```
+export type Employee = {
+  id: number;
+  name: string;
+};
+
+export async function fetchEmployee(
+  id: number
+): Promise<Employee> {
+  const response = await fetch(`/api/employees/${id}`);
+
+  if (!response.ok) {
+    throw new Error("Employee not found");
+  }
+
+  return response.json() as Promise<Employee>;
+}
+```
+
+In a test, you don't want to depend on a real backend.
+
+You can mock `fetch`.
+
+Create `employeeService.test.ts`:
+
+```
+import { describe, it, expect, vi, afterEach } from "vitest";
+import { fetchEmployee } from "./employeeService";
+
+afterEach(() => {
+  vi.restoreAllMocks();
+});
+
+describe("fetchEmployee", () => {
+  it("returns employee data", async () => {
+    const mockEmployee = {
+      id: 101,
+      name: "Ravi"
+    };
+
+    vi.spyOn(globalThis, "fetch").mockResolvedValue(
+      new Response(JSON.stringify(mockEmployee), {
+        status: 200,
+        headers: {
+          "Content-Type": "application/json"
+        }
+      })
+    );
+
+    const result = await fetchEmployee(101);
+
+    expect(result).toEqual(mockEmployee);
+  });
+});
+```
+
+What happens here?
+
+- `vi.spyOn()` watches an existing function.
+- `mockResolvedValue()` controls the result of the asynchronous function.
+- `Response` creates a browser-style HTTP response.
+- `expect()` verifies the returned data.
+
+Important: This test checks the service's behavior. The service still has a type-safety gap because `response.json()` is not runtime-validated. A mock does not fix that gap.
+
+## **Mocking functions with&#x20;**`vi.fn()`
+
+Sometimes you want to create a fake function.
+
+```
+import { it, expect, vi } from "vitest";
+
+it("calls the delete callback", () => {
+  const deleteEmployee = vi.fn();
+
+  deleteEmployee(101);
+
+  expect(deleteEmployee).toHaveBeenCalledWith(101);
+});
+```
+
+A mock function records:
+
+- Whether it was called.
+- How many times it was called.
+- Which arguments it received.
+- What it returned.
+
+### **Type a mock function**
+
+```
+type DeleteEmployee = (id: number) => void;
+
+const deleteEmployee = vi.fn<DeleteEmployee>();
+
+deleteEmployee(101);
+```
+
+This preserves the function signature.
+
+Passing a string produces a TypeScript error:
+
+```
+deleteEmployee("101");
+```
+
+## **Mocking API failures**
+
+Successful requests are only one part of testing.
+
+You should also test failures.
+
+```
+import { it, expect, vi } from "vitest";
+import { fetchEmployee } from "./employeeService";
+
+it("throws when the API returns an error", async () => {
+  vi.spyOn(globalThis, "fetch").mockResolvedValue(
+    new Response(null, {
+      status: 404
+    })
+  );
+
+  await expect(fetchEmployee(101))
+    .rejects
+    .toThrow("Employee not found");
+});
+```
+
+This checks your error-handling behavior.
+
+## **Testing Vue components**
+
+Vue Test Utils helps mount Vue components and interact with them in tests.
+
+Install:
+
+```
+npm install -D @vue/test-utils jsdom
+```
+
+For Vitest, configure the browser-like test environment.
+
+In `vite.config.ts`:
+
+```
+import { defineConfig } from "vite";
+import vue from "@vitejs/plugin-vue";
+
+export default defineConfig({
+  plugins: [vue()],
+  test: {
+    environment: "jsdom"
+  }
+});
+```
+
+If your current Vite configuration uses a different setup, merge the `test` option into it. Some project configurations require the `vitest/config` import instead.
+
+### **Example component**
+
+`EmployeeCard.vue`:
+
+```
+<script setup lang="ts">
+defineProps<{
+  name: string;
+  salary: number;
+}>();
+
+const emit = defineEmits<{
+  delete: [];
+}>();
+</script>
+
+<template>
+  <div>
+    <h3>{{ name }}</h3>
+    <p>{{ salary }}</p>
+
+    <button @click="emit('delete')">
+      Delete
+    </button>
+  </div>
+</template>
+```
+
+Test:
+
+```
+import { describe, it, expect } from "vitest";
+import { mount } from "@vue/test-utils";
+import EmployeeCard from "./EmployeeCard.vue";
+
+describe("EmployeeCard", () => {
+  it("displays employee details", () => {
+    const wrapper = mount(EmployeeCard, {
+      props: {
+        name: "Ravi",
+        salary: 50000
+      }
+    });
+
+    expect(wrapper.text()).toContain("Ravi");
+    expect(wrapper.text()).toContain("50000");
+  });
+
+  it("emits delete event when clicked", async () => {
+    const wrapper = mount(EmployeeCard, {
+      props: {
+        name: "Ravi",
+        salary: 50000
+      }
+    });
+
+    await wrapper.find("button").trigger("click");
+
+    expect(wrapper.emitted("delete")).toHaveLength(1);
+  });
+});
+```
+
+The test verifies both rendering and user interaction.
+
+## **Type declarations for JavaScript libraries**
+
+Not every JavaScript library includes TypeScript types.
+
+Suppose you install a JavaScript package:
+
+```
+npm install some-library
+```
+
+When importing it:
+
+```
+import something from "some-library";
+```
+
+TypeScript might report:
+
+```
+Could not find a declaration file for module 'some-library'.
+```
+
+This means TypeScript doesn't know the library's type definitions.
+
+There are several ways to solve this.
+
+## **What is&#x20;**`@types`**?**
+
+The DefinitelyTyped project maintains type definitions for many JavaScript libraries.
+
+These packages commonly use the naming pattern:
+
+```
+@types/package-name
+```
+
+For example, to install Lodash types:
+
+```
+npm install lodash
+npm install -D @types/lodash
+```
+
+Now TypeScript has type information for Lodash.
+
+Example:
+
+```
+import _ from "lodash";
+
+const employees = [
+  { id: 101, name: "Ravi" },
+  { id: 102, name: "Priya" }
+];
+
+const result = _.find(employees, { id: 101 });
+
+console.log(result?.name);
+```
+
+The type definitions help TypeScript understand the function arguments and return values.
+
+Important: Some libraries include their own types. Check the package documentation before installing a separate `@types` package.
+
+## **What is a declaration file?**
+
+A declaration file ends with:
+
+```
+.d.ts
+```
+
+It describes the types of JavaScript code.
+
+It does not normally contain the actual implementation.
+
+For example, create `math.d.ts`:
+
+```
+export declare function add(
+  a: number,
+  b: number
+): number;
+```
+
+This tells TypeScript:
+
+- There is an exported function named `add`.
+- It accepts two numbers.
+- It returns a number.
+
+The implementation must exist separately.
+
+For example, `math.js`:
+
+```
+export function add(a, b) {
+  return a + b;
+}
+```
+
+Now TypeScript can use the declaration to type-check calls to the JavaScript implementation.
+
+```
+import { add } from "./math.js";
+
+const result = add(10, 20);
+```
+
+The compiler understands the function signature.
+
+A declaration file does not create the function at runtime.
+
+## **Declaring an untyped JavaScript module**
+
+Suppose you have an external JavaScript library called `legacy-library`.
+
+It doesn't provide types.
+
+You can create `legacy-library.d.ts`:
+
+```
+declare module "legacy-library" {
+  export function formatName(name: string): string;
+
+  export function calculateSalary(
+    monthlySalary: number
+  ): number;
+}
+```
+
+Now TypeScript understands these exports.
+
+Usage:
+
+```
+import {
+  formatName,
+  calculateSalary
+} from "legacy-library";
+
+const name = formatName("ravi");
+const salary = calculateSalary(50000);
+```
+
+This works only if the actual JavaScript library provides those functions with matching behavior.
+
+Your declaration must accurately describe the runtime implementation.
+
+## **Declaring global variables**
+
+Sometimes an external script adds a global variable.
+
+For example:
+
+```
+window.applicationVersion = "2.0";
+```
+
+TypeScript might not know about this property.
+
+Create `global.d.ts`:
+
+```
+export {};
+
+declare global {
+  interface Window {
+    applicationVersion: string;
+  }
+}
+```
+
+Now you can write:
+
+```
+console.log(window.applicationVersion);
+```
+
+The `export {}` makes the declaration file a module, allowing the `declare global` block to augment global types.
+
+Again, this declaration does not create the property. The JavaScript code must create it.
+
+## **The difference between&#x20;**`.ts`**&#x20;and&#x20;**`.d.ts`
+
+| File    | Purpose                             |
+| ------- | ----------------------------------- |
+| `.ts`   | TypeScript implementation and types |
+| `.tsx`  | TypeScript with JSX                 |
+| `.js`   | JavaScript implementation           |
+| `.d.ts` | Type declarations only              |
+
+A `.d.ts` file helps TypeScript understand code implemented elsewhere.
+
+## **Type-only imports and exports**
+
+Sometimes you need to import a type without importing a runtime value.
+
+Consider:
+
+`employee.ts`:
+
+```
+export type Employee = {
+  id: number;
+  name: string;
+};
+
+export function getEmployee(): Employee {
+  return {
+    id: 101,
+    name: "Ravi"
+  };
+}
+```
+
+In another file:
+
+```
+import { getEmployee } from "./employee";
+import type { Employee } from "./employee";
+
+const employee: Employee = getEmployee();
+```
+
+`import type` clearly identifies a type-only import.
+
+It is removed from the emitted JavaScript.
+
+You can also use:
+
+```
+export type { Employee };
+```
+
+This exports a type without creating a runtime export.
+
+### **Why does this matter?**
+
+JavaScript has runtime values.
+
+TypeScript also has types.
+
+For example:
+
+```
+class Employee {}
+```
+
+The class exists at runtime and also creates an instance type.
+
+But:
+
+```
+interface Employee {
+  id: number;
+}
+```
+
+The interface exists only during type checking.
+
+You cannot use an interface as a runtime value.
+
+This distinction matters when using `import type`.
+
+## `verbatimModuleSyntax`
+
+This TypeScript compiler option controls how imports and exports are preserved or removed.
+
+Example:
+
+```
+{
+  "compilerOptions": {
+    "verbatimModuleSyntax": true
+  }
+}
+```
+
+With this option, use `import type` when importing something only for its type.
+
+```
+import type { Employee } from "./employee";
+import { getEmployee } from "./employee";
+```
+
+This makes your intention explicit and helps avoid confusion between runtime imports and type-only imports.
+
+## **Testing and type checking are different**
+
+This is an important interview topic.
+
+| Type checking                           | Runtime testing                  |
+| --------------------------------------- | -------------------------------- |
+| Checks TypeScript types                 | Executes code                    |
+| Finds incompatible types                | Finds incorrect behavior         |
+| Runs through TypeScript tooling         | Runs through a test runner       |
+| Does not guarantee correct runtime data | Can test actual runtime behavior |
+
+For example:
+
+```
+const salary: number = 50000;
+```
+
+TypeScript checks the declared type.
+
+But it does not prove that the backend will send a valid salary.
+
+A runtime test or validation function checks actual behavior and data.
+
+## **Practical project structure**
+
+A test-friendly Vue + TypeScript project might look like this:
+
+```
+src/
+  components/
+    EmployeeCard.vue
+    EmployeeCard.test.ts
+
+  services/
+    employeeService.ts
+    employeeService.test.ts
+
+  composables/
+    useEmployeeSearch.ts
+
+  stores/
+    employeeStore.ts
+
+  types/
+    employee.ts
+    global.d.ts
+
+  views/
+    EmployeeList.vue
+
+  App.vue
+  main.ts
+```
+
+Keep tests close to the code they test or group them under a dedicated test directory. Either approach works if your project follows a consistent convention.
+
+## **Interview questions with answers**
+
+**What is a mock in testing?**
+
+A controlled replacement for a dependency. It lets you test code without relying on the real dependency.
+
+**What is the difference between&#x20;**`vi.fn()`**&#x20;and&#x20;**`vi.spyOn()`**?**
+
+`vi.fn()` creates a mock function. `vi.spyOn()` observes an existing method and allows you to replace its behavior.
+
+**What is DefinitelyTyped?**
+
+A community project that maintains TypeScript declaration packages for JavaScript libraries.
+
+**What is an&#x20;**`@types`**&#x20;package?**
+
+A package containing type declarations for a JavaScript library.
+
+**What is a&#x20;**`.d.ts`**&#x20;file?**
+
+A declaration file that describes types for code implemented elsewhere.
+
+**Does a declaration file create JavaScript functions?**
+
+No. It describes existing runtime code.
+
+**What is&#x20;**`import type`**?**
+
+A syntax for importing something only for type checking.
+
+**Does TypeScript testing replace runtime testing?**
+
+No. Type checking and runtime tests catch different categories of problems.
+
+**Why mock API calls?**
+
+To test success and failure behavior without depending on a real backend.
+
+## **Solved coding problems**
+
+### **Test a function that finds an employee**
+
+Implementation:
+
+```
+type Employee = {
+  id: number;
+  name: string;
+};
+
+export function findEmployee(
+  employees: Employee[],
+  id: number
+): Employee | undefined {
+  return employees.find(employee => employee.id === id);
+}
+```
+
+Test:
+
+```
+import { it, expect } from "vitest";
+import { findEmployee } from "./findEmployee";
+
+it("finds an employee by ID", () => {
+  const employees = [
+    { id: 101, name: "Ravi" },
+    { id: 102, name: "Priya" }
+  ];
+
+  expect(findEmployee(employees, 102)).toEqual({
+    id: 102,
+    name: "Priya"
+  });
+});
+
+it("returns undefined when employee is missing", () => {
+  const employees = [
+    { id: 101, name: "Ravi" }
+  ];
+
+  expect(findEmployee(employees, 999)).toBeUndefined();
+});
+```
+
+### **Create a declaration for a JavaScript function**
+
+JavaScript implementation:
+
+```
+export function formatEmployeeName(name) {
+  return name.trim().toUpperCase();
+}
+```
+
+Declaration file:
+
+```
+export declare function formatEmployeeName(
+  name: string
+): string;
+```
+
+TypeScript usage:
+
+```
+import { formatEmployeeName } from "./legacy.js";
+
+const result = formatEmployeeName(" ravi ");
+```
+
+The declaration tells TypeScript the function signature. The JavaScript file provides the actual behavior.
+
+## **Key points to remember**
+
+- Vitest tests TypeScript and Vue application behavior.
+- Mocks replace dependencies with controlled implementations.
+- Vue Test Utils helps test components.
+- `@types` packages provide declarations for many JavaScript libraries.
+- `.d.ts` files describe runtime code.
+- Declaration files do not create runtime implementations.
+- `import type` separates type imports from runtime imports.
+- Type checking and runtime testing solve different problems.
+
+# **Advanced TypeScript: Project References, Monorepos and Build Systems**
+
+So far, you've worked with TypeScript inside individual files and applications.
+
+Large software projects often contain multiple applications and shared libraries.
+
+For example, an organization might maintain:
+
+- An employee management frontend.
+- An administration dashboard.
+- A shared UI component library.
+- A shared TypeScript types library.
+- An API client library.
+
+Maintaining all of these in one large TypeScript project becomes difficult.
+
+Let's understand how teams organize them.
+
+## **What is a TypeScript project?**
+
+A TypeScript project is generally a collection of source files governed by a `tsconfig.json` file.
+
+Example:
+
+```
+employee-management/
+  src/
+    main.ts
+    employee.ts
+    salary.ts
+
+  tsconfig.json
+  package.json
+```
+
+The compiler reads the configuration and checks the project.
+
+Run:
+
+```
+npx tsc --noEmit
+```
+
+This checks the project without generating JavaScript files.
+
+## **What is a monorepo?**
+
+A monorepo stores multiple related projects in one Git repository.
+
+Instead of maintaining separate repositories for every application and library, a company keeps them together.
+
+Example:
+
+```
+company-platform/
+  apps/
+    employee-dashboard/
+    admin-dashboard/
+
+  packages/
+    ui-components/
+    shared-types/
+    api-client/
+
+  package.json
+```
+
+Conceptual monorepo structure
+
+Each application can use shared packages.
+
+For example:
+
+- Both dashboards use `ui-components`.
+- Both applications import employee types from `shared-types`.
+- Both applications use `api-client` for backend requests.
+
+### **Why use a monorepo?**
+
+- Share code between applications.
+- Maintain consistent types.
+- Make coordinated changes across projects.
+- Manage dependencies centrally.
+- Reuse build and testing configurations.
+
+A monorepo does not automatically make code reusable. You still need clear package boundaries and dependency rules.
+
+## **What are project references?**
+
+TypeScript project references let one TypeScript project depend on another TypeScript project.
+
+They help divide a large codebase into smaller projects.
+
+Consider:
+
+```
+company-platform/
+  packages/
+    shared-types/
+      src/
+        employee.ts
+      tsconfig.json
+
+    api-client/
+      src/
+        employeeApi.ts
+      tsconfig.json
+
+  apps/
+    employee-dashboard/
+      src/
+        main.ts
+      tsconfig.json
+
+  tsconfig.json
+```
+
+The dependency relationship might be:
+
+**Employee Dashboard**
+
+**API Client**
+
+**Shared Types**
+
+The dashboard depends on the API client, which depends on shared types.
+
+## **Configure a referenced project**
+
+Let's build a simple example.
+
+### **Shared types project**
+
+Create `packages/shared-types/src/employee.ts`:
+
+```
+export interface Employee {
+  id: number;
+  name: string;
+  salary: number;
+}
+```
+
+Create `packages/shared-types/tsconfig.json`:
+
+```
+{
+  "compilerOptions": {
+    "target": "ES2022",
+    "module": "ESNext",
+    "strict": true,
+    "composite": true,
+    "declaration": true,
+    "declarationMap": true,
+    "rootDir": "src",
+    "outDir": "dist"
+  },
+  "include": ["src"]
+}
+```
+
+Important settings:
+
+| Option           | Purpose                          |
+| ---------------- | -------------------------------- |
+| `composite`      | Enables project references       |
+| `declaration`    | Generates `.d.ts` files          |
+| `declarationMap` | Maps declarations back to source |
+| `rootDir`        | Defines source directory         |
+| `outDir`         | Defines output directory         |
+
+### **API client project**
+
+Create `packages/api-client/src/employeeApi.ts`:
+
+```
+import type { Employee } from "../../shared-types/src/employee";
+
+export function getEmployeeName(
+  employee: Employee
+): string {
+  return employee.name;
+}
+```
+
+For a production monorepo, prefer importing through the shared package's public entry point rather than reaching into another package's source directory.
+
+Create `packages/api-client/tsconfig.json`:
+
+```
+{
+  "compilerOptions": {
+    "target": "ES2022",
+    "module": "ESNext",
+    "strict": true,
+    "composite": true,
+    "declaration": true,
+    "declarationMap": true,
+    "rootDir": "src",
+    "outDir": "dist"
+  },
+  "references": [
+    {
+      "path": "../shared-types"
+    }
+  ],
+  "include": ["src"]
+}
+```
+
+The reference tells TypeScript this project depends on the shared-types project.
+
+The actual package import and project reference configuration should agree. In a real workspace, use package exports and workspace dependencies to expose the compiled package correctly.
+
+## **Create a solution-level tsconfig**
+
+At the repository root, create `tsconfig.json`:
+
+```
+{
+  "files": [],
+  "references": [
+    {
+      "path": "./packages/shared-types"
+    },
+    {
+      "path": "./packages/api-client"
+    }
+  ]
+}
+```
+
+This root configuration coordinates the referenced projects.
+
+It does not compile all source files directly.
+
+## **What is TypeScript build mode?**
+
+Build mode uses the `--build` or `-b` command.
+
+Run:
+
+```
+npx tsc -b
+```
+
+TypeScript builds referenced projects in dependency order.
+
+For this example:
+
+- It builds `shared-types`.
+- It then builds `api-client`.
+
+It also tracks project build information.
+
+Other useful commands:
+
+```
+npx tsc -b --verbose
+```
+
+Displays build steps.
+
+```
+npx tsc -b --clean
+```
+
+Removes generated build outputs.
+
+```
+npx tsc -b --force
+```
+
+Forces a rebuild.
+
+```
+npx tsc -b --dry
+```
+
+Shows what build mode would do without performing the build.
+
+## **What is incremental compilation?**
+
+Consider a project with 2,000 TypeScript files.
+
+You change one small function.
+
+Rechecking every file from scratch wastes time.
+
+Incremental compilation helps TypeScript reuse information from previous checks.
+
+Enable it:
+
+```
+{
+  "compilerOptions": {
+    "incremental": true
+  }
+}
+```
+
+TypeScript stores build information, usually in a `.tsbuildinfo` file.
+
+This helps speed up subsequent builds.
+
+Project references and incremental compilation work well together in larger codebases.
+
+## **TypeScript compilation versus bundling**
+
+This distinction is important in frontend development.
+
+These tools have different responsibilities.
+
+| Tool               | Main responsibility                                    |
+| ------------------ | ------------------------------------------------------ |
+| TypeScript (`tsc`) | Type checking and compilation                          |
+| Vite               | Development server and production build                |
+| esbuild            | Fast JavaScript/TypeScript transformation and bundling |
+| Rollup             | Module bundling                                        |
+| webpack            | Module bundling                                        |
+| SWC                | Fast JavaScript/TypeScript transformation              |
+| Babel              | JavaScript transformation                              |
+
+### **What happens in a Vue + Vite project?**
+
+A simplified workflow:
+
+**Vue and TypeScript source files**
+
+.vue, .ts, .tsx
+
+**Vite transformation and bundling**
+
+Transforms source and builds assets
+
+**Browser-ready JavaScript and assets**
+
+Vite does not perform complete TypeScript type checking by default.
+
+That means code with type errors might still be transformed and bundled.
+
+### **How do you type-check Vue files?**
+
+Install Vue's TypeScript checker if your project does not already have it:
+
+```
+npm install -D vue-tsc
+```
+
+Add scripts:
+
+```
+{
+  "scripts": {
+    "dev": "vite",
+    "build": "vite build",
+    "type-check": "vue-tsc --noEmit"
+  }
+}
+```
+
+Run:
+
+```
+npm run type-check
+```
+
+This checks TypeScript and Vue Single File Components.
+
+For production, you should ensure type checking runs as part of your build or CI pipeline.
+
+## **What is CI/CD?**
+
+CI means Continuous Integration.
+
+CD commonly means Continuous Delivery or Continuous Deployment.
+
+When developers push code, an automated pipeline runs checks.
+
+For a Vue + TypeScript application, the pipeline might execute:
+
+```
+npm ci
+npm run type-check
+npm test
+npm run build
+```
+
+Each command checks a different part:
+
+- `npm ci` installs dependencies from the lockfile.
+- `npm run type-check` checks TypeScript and Vue types.
+- `npm test` executes automated tests.
+- `npm run build` creates production assets.
+
+If a command fails, the pipeline reports a failure.
+
+This helps prevent broken code from reaching production.
+
+## **Managing TypeScript performance**
+
+Large TypeScript projects sometimes become slow.
+
+Common reasons include:
+
+- Too many deeply nested generic types.
+- Huge union types.
+- Complex conditional types.
+- Circular dependencies.
+- Large declaration files.
+- Excessive imports between unrelated modules.
+- Checking unnecessary files.
+
+Practical improvements:
+
+- Split large projects into smaller referenced projects when appropriate.
+- Use project references for clear dependency boundaries.
+- Exclude generated files and unnecessary directories.
+- Avoid unnecessarily complicated generic types.
+- Keep package interfaces focused.
+- Use incremental builds.
+- Check compiler performance with diagnostic options.
+
+Useful commands:
+
+```
+npx tsc --noEmit --extendedDiagnostics
+```
+
+Displays compiler performance statistics.
+
+```
+npx tsc --noEmit --generateTrace trace
+```
+
+Generates a trace for deeper compiler performance investigation.
+
+## **Common project configuration mistakes**
+
+| Mistake                                                | Better approach                              |
+| ------------------------------------------------------ | -------------------------------------------- |
+| Assuming Vite checks all types                         | Run `vue-tsc`                                |
+| Importing another package's internal source everywhere | Use package exports                          |
+| Forgetting project references                          | Declare dependencies explicitly              |
+| Committing generated build artifacts unnecessarily     | Follow project output conventions            |
+| Running only the production bundler                    | Include type checking and tests              |
+| Using `skipLibCheck` to hide application errors        | Understand which declaration checks it skips |
+
+One important detail: `skipLibCheck` skips checking declaration files. It does not disable type checking in your own `.ts` files.
+
+## **Interview questions with answers**
+
+**What is a monorepo?**
+
+A repository that contains multiple related applications and packages.
+
+**What are TypeScript project references?**
+
+A feature that allows TypeScript projects to depend on other TypeScript projects.
+
+**What does&#x20;**`composite: true`**&#x20;do?**
+
+It enables a project to participate in TypeScript project references and imposes additional project configuration requirements.
+
+**What is build mode?**
+
+A TypeScript compiler mode that builds referenced projects in dependency order and tracks their build state.
+
+**What is incremental compilation?**
+
+A process that reuses previous compilation information to reduce repeated work.
+
+**Does Vite type-check TypeScript by default?**
+
+No. Vite transforms TypeScript, but complete type checking requires a separate checker such as `vue-tsc`.
+
+**What is the difference between&#x20;**`tsc`**&#x20;and esbuild?**
+
+`tsc` performs TypeScript type checking and compilation. esbuild focuses on fast transformation and bundling, not full TypeScript type checking.
+
+**Why run type checking in CI?**
+
+To catch type errors before code is merged or deployed.
+
+## **Practical exercise with solution**
+
+Suppose your company has:
+
+- An employee dashboard.
+- An admin dashboard.
+- Shared employee types.
+
+How should you organize them?
+
+A suitable structure:
+
+```
+company-platform/
+  apps/
+    employee-dashboard/
+    admin-dashboard/
+
+  packages/
+    shared-types/
+      src/
+        employee.ts
+        department.ts
+
+    api-client/
+      src/
+        employeeApi.ts
+        departmentApi.ts
+
+    ui-components/
+      src/
+        EmployeeCard.vue
+        DataTable.vue
+```
+
+Shared employee type:
+
+```
+export interface Employee {
+  id: number;
+  name: string;
+  departmentId: number;
+}
+```
+
+Both applications import the shared type through the shared package's public API.
+
+This prevents each application from defining its own potentially inconsistent employee structure.
+
+## **Key points to remember**
+
+- A monorepo contains multiple related projects in one repository.
+- Project references connect separate TypeScript projects.
+- Build mode builds referenced projects in dependency order.
+- Incremental compilation reuses previous build information.
+- Vite transforms and bundles code, but does not fully type-check it by default.
+- `vue-tsc` checks Vue components and TypeScript.
+- CI pipelines should run type checks, tests and production builds.
+- Compiler diagnostics help investigate slow builds.
+
+# **Advanced TypeScript: Type-System Soundness and Control-Flow Analysis**
+
+TypeScript helps prevent many programming errors. However, it does not guarantee that every program is safe.
+
+To understand why, you need to understand two concepts:
+
+- Type-system soundness.
+- Control-flow analysis.
+
+These concepts matter when you work with API data, complex objects, function parameters and large frontend applications.
+
+## **What is type-system soundness?**
+
+A type system is called sound when its guarantees ensure that well-typed programs do not violate the type rules at runtime.
+
+In simple terms:
+
+If TypeScript says a value is a number, a fully sound system would guarantee that the value behaves as a number whenever you use it.
+
+TypeScript intentionally allows some operations that are not completely sound.
+
+It prioritizes practical JavaScript compatibility and developer productivity.
+
+### **Example: Type assertions**
+
+```
+const value: unknown = "Hello";
+
+const salary = value as number;
+
+console.log(salary.toFixed(2));
+```
+
+TypeScript accepts the assertion.
+
+But at runtime, `salary` is still a string.
+
+The program throws an error because strings don't have the number method `toFixed()`.
+
+Why did TypeScript allow it?
+
+Because `as number` tells the compiler to trust your claim. It does not convert or validate the value.
+
+### **Example:&#x20;**`any`
+
+```
+let employee: any = {
+  name: "Ravi"
+};
+
+employee.salary.toFixed(2);
+```
+
+TypeScript accepts this code.
+
+At runtime, `salary` is `undefined`, so the method call fails.
+
+`any` disables important type checks.
+
+### **Example: Incorrect external data**
+
+```
+type Employee = {
+  id: number;
+  name: string;
+};
+
+const employee: Employee = JSON.parse(
+  '{"id":"101","name":"Ravi"}'
+);
+```
+
+TypeScript accepts the assignment because `JSON.parse()` returns `any`.
+
+But the actual `id` is a string.
+
+A better approach:
+
+```
+const data: unknown = JSON.parse(
+  '{"id":"101","name":"Ravi"}'
+);
+```
+
+Now validate it before treating it as an employee.
+
+```
+function isEmployee(value: unknown): value is Employee {
+  if (typeof value !== "object" || value === null) {
+    return false;
+  }
+
+  if (!("id" in value) || !("name" in value)) {
+    return false;
+  }
+
+  return (
+    typeof value.id === "number" &&
+    typeof value.name === "string"
+  );
+}
+```
+
+Usage:
+
+```
+if (isEmployee(data)) {
+  console.log(data.name);
+} else {
+  console.log("Invalid employee data");
+}
+```
+
+The important lesson: TypeScript checks your code based on declared types. It does not automatically verify data coming from outside your application.
+
+## **Why TypeScript is intentionally not fully sound**
+
+There are several design choices that make TypeScript more practical for JavaScript projects.
+
+### **Structural typing**
+
+Consider:
+
+```
+type Employee = {
+  id: number;
+};
+
+type Department = {
+  id: number;
+};
+
+const employee: Employee = {
+  id: 101
+};
+
+const department: Department = employee;
+```
+
+This is valid.
+
+Both types have the same structure.
+
+TypeScript does not treat their names as separate identities.
+
+This is useful for reusable code, but it also means semantically different values might be interchangeable.
+
+### **Function parameter compatibility**
+
+Consider:
+
+```
+type Animal = {
+  name: string;
+};
+
+type Dog = Animal & {
+  bark(): void;
+};
+
+let handleAnimal = (animal: Animal): void => {
+  console.log(animal.name);
+};
+
+let handleDog = (dog: Dog): void => {
+  dog.bark();
+};
+```
+
+Under strict function checking, assigning a function that accepts only `Dog` to a location that promises to accept any `Animal` is unsafe.
+
+```
+handleAnimal = handleDog; // Error with strictFunctionTypes
+```
+
+Why?
+
+The caller might pass an animal that is not a dog.
+
+But the assigned function requires a dog.
+
+TypeScript catches this for function property types under `strictFunctionTypes`.
+
+Method declarations have a historical bivariance exception, so don't assume every function-like declaration receives identical variance checking.
+
+### **Array covariance**
+
+Consider:
+
+```
+class Animal {
+  name = "Animal";
+}
+
+class Dog extends Animal {
+  bark() {
+    console.log("Woof");
+  }
+}
+
+const dogs: Dog[] = [new Dog()];
+
+const animals: Animal[] = dogs;
+
+animals.push(new Animal());
+```
+
+TypeScript permits this assignment.
+
+But now `dogs` contains an ordinary `Animal`, not a `Dog`.
+
+```
+dogs[1].bark();
+```
+
+This can fail at runtime.
+
+This is one example of TypeScript's intentionally practical assignability rules.
+
+## **Control-flow analysis**
+
+Control-flow analysis is how TypeScript tracks possible types as your code executes through different branches.
+
+It uses conditions, assignments, returns and other control-flow statements to narrow types.
+
+Consider:
+
+```
+function printValue(value: string | number): void {
+  if (typeof value === "string") {
+    console.log(value.toUpperCase());
+  } else {
+    console.log(value.toFixed(2));
+  }
+}
+```
+
+Before the condition:
+
+```
+string | number
+```
+
+Inside the first branch:
+
+```
+string
+```
+
+Inside the second branch:
+
+```
+number
+```
+
+TypeScript understands which type is possible in each branch.
+
+This process is called control-flow narrowing.
+
+### **Narrowing through early returns**
+
+```
+function getEmployeeName(
+  employee: Employee | null
+): string {
+  if (employee === null) {
+    return "Employee not found";
+  }
+
+  return employee.name;
+}
+```
+
+After the `if` block, TypeScript knows `employee` is an `Employee`.
+
+This is why early returns often make code easier to understand.
+
+### **Narrowing through assignments**
+
+```
+function processValue(value: string | number): void {
+  console.log(value);
+
+  value = "Employee";
+
+  console.log(value.toUpperCase());
+}
+```
+
+After assigning a string, TypeScript knows the current value is a string.
+
+Control-flow analysis follows the assignment.
+
+### **Narrowing can be invalidated**
+
+Consider an object with a union property:
+
+```
+type Employee = {
+  name: string | null;
+};
+
+function displayEmployee(employee: Employee): void {
+  if (employee.name !== null) {
+    console.log(employee.name.toUpperCase());
+  }
+}
+```
+
+This is safe in the simple example.
+
+But be careful when working with mutable objects, callbacks and aliases. TypeScript's narrowing is based on its analysis of possible assignments. It does not provide a universal guarantee against every runtime mutation.
+
+## **Discriminated unions and control flow**
+
+A discriminated union uses a shared property with different literal values.
+
+```
+type ApiResult =
+  | {
+      status: "success";
+      data: Employee[];
+    }
+  | {
+      status: "error";
+      message: string;
+    }
+  | {
+      status: "loading";
+    };
+```
+
+Now write:
+
+```
+function handleResult(result: ApiResult): void {
+  if (result.status === "success") {
+    console.log(result.data.length);
+  } else if (result.status === "error") {
+    console.log(result.message);
+  } else {
+    console.log("Loading...");
+  }
+}
+```
+
+TypeScript checks the `status` property and narrows the result.
+
+In the success branch, `data` exists.
+
+In the error branch, `message` exists.
+
+In the loading branch, neither property is required.
+
+This is safer than using one object with several optional properties.
+
+## **Exhaustiveness checking**
+
+Suppose you add a new state:
+
+```
+type ApiResult =
+  | { status: "success"; data: Employee[] }
+  | { status: "error"; message: string }
+  | { status: "loading" }
+  | { status: "empty" };
+```
+
+Your existing function does not explicitly handle `"empty"`.
+
+Use `never` to catch missing cases.
+
+```
+function assertNever(value: never): never {
+  throw new Error(`Unexpected value: ${value}`);
+}
+
+function handleResult(result: ApiResult): void {
+  switch (result.status) {
+    case "success":
+      console.log(result.data.length);
+      break;
+
+    case "error":
+      console.log(result.message);
+      break;
+
+    case "loading":
+      console.log("Loading...");
+      break;
+
+    case "empty":
+      console.log("No employees found");
+      break;
+
+    default:
+      assertNever(result);
+  }
+}
+```
+
+If you later add another state but forget to handle it, TypeScript reports an error at `assertNever(result)`.
+
+This is called exhaustive checking.
+
+## **Type narrowing with&#x20;**`in`
+
+The `in` operator checks whether an object contains a property.
+
+```
+type Admin = {
+  role: "admin";
+  permissions: string[];
+};
+
+type EmployeeUser = {
+  role: "employee";
+  employeeId: number;
+};
+
+function displayUser(user: Admin | EmployeeUser): void {
+  if ("permissions" in user) {
+    console.log(user.permissions);
+  } else {
+    console.log(user.employeeId);
+  }
+}
+```
+
+TypeScript narrows the type based on the property.
+
+## **Type narrowing with&#x20;**`instanceof`
+
+`instanceof` checks an object's runtime prototype relationship.
+
+```
+class Manager {
+  approveLeave(): void {
+    console.log("Leave approved");
+  }
+}
+
+class Developer {
+  writeCode(): void {
+    console.log("Writing code");
+  }
+}
+
+function performTask(person: Manager | Developer): void {
+  if (person instanceof Manager) {
+    person.approveLeave();
+  } else {
+    person.writeCode();
+  }
+}
+```
+
+This is useful when working with class instances.
+
+It does not work as a runtime check for interfaces or type aliases because those disappear during compilation.
+
+## **Branded types: Preventing accidental mixing**
+
+Structural typing allows values with the same primitive type to be mixed.
+
+Consider:
+
+```
+type EmployeeId = number;
+type DepartmentId = number;
+
+function getEmployee(id: EmployeeId): void {
+  console.log(id);
+}
+
+const departmentId: DepartmentId = 20;
+
+getEmployee(departmentId);
+```
+
+TypeScript accepts this.
+
+But an employee ID and a department ID represent different concepts.
+
+Branded types help distinguish them.
+
+```
+type EmployeeId = number & {
+  readonly __brand: "EmployeeId";
+};
+
+type DepartmentId = number & {
+  readonly __brand: "DepartmentId";
+};
+```
+
+Create conversion functions:
+
+```
+function createEmployeeId(id: number): EmployeeId {
+  return id as EmployeeId;
+}
+
+function createDepartmentId(id: number): DepartmentId {
+  return id as DepartmentId;
+}
+```
+
+Usage:
+
+```
+const employeeId = createEmployeeId(101);
+const departmentId = createDepartmentId(20);
+
+function getEmployee(id: EmployeeId): void {
+  console.log(id);
+}
+
+getEmployee(employeeId); // Valid
+
+getEmployee(departmentId); // Error
+```
+
+Why does this work?
+
+Both types contain a different brand property in their type definitions.
+
+The actual runtime values remain ordinary numbers.
+
+Branded types are compile-time distinctions. Validate external IDs before branding them.
+
+## **Assertion versus validation**
+
+These two operations are different.
+
+Assertion:
+
+```
+const employee = data as Employee;
+```
+
+You tell TypeScript to trust you.
+
+Validation:
+
+```
+if (isEmployee(data)) {
+  // TypeScript now knows data is Employee
+}
+```
+
+You check the actual value.
+
+For external data, validation is the safer approach.
+
+## **Practical example: Safe employee API result handling**
+
+Let's combine control-flow analysis, discriminated unions and runtime validation.
+
+```
+type Employee = {
+  id: number;
+  name: string;
+};
+
+type EmployeeState =
+  | {
+      status: "loading";
+    }
+  | {
+      status: "success";
+      employees: Employee[];
+    }
+  | {
+      status: "error";
+      message: string;
+    };
+
+function isEmployee(value: unknown): value is Employee {
+  if (typeof value !== "object" || value === null) {
+    return false;
+  }
+
+  if (!("id" in value) || !("name" in value)) {
+    return false;
+  }
+
+  return (
+    typeof value.id === "number" &&
+    typeof value.name === "string"
+  );
+}
+
+function createEmployeeState(
+  data: unknown
+): EmployeeState {
+  if (!Array.isArray(data) || !data.every(isEmployee)) {
+    return {
+      status: "error",
+      message: "Invalid employee data"
+    };
+  }
+
+  return {
+    status: "success",
+    employees: data
+  };
+}
+```
+
+The result is always one of the declared states.
+
+A UI component can then render each state safely:
+
+```
+function displayState(state: EmployeeState): void {
+  switch (state.status) {
+    case "loading":
+      console.log("Loading employees...");
+      break;
+
+    case "success":
+      console.log(state.employees.length);
+      break;
+
+    case "error":
+      console.log(state.message);
+      break;
+  }
+}
+```
+
+## **Interview questions with answers**
+
+**Is TypeScript completely sound?**
+
+No. TypeScript intentionally permits some potentially unsafe operations to maintain compatibility with JavaScript and support practical development.
+
+**What is control-flow analysis?**
+
+The compiler tracks possible types based on conditions, assignments, returns and other execution paths.
+
+**What is narrowing?**
+
+Reducing a union type to a more specific type based on available checks.
+
+**Why is&#x20;**`any`**&#x20;dangerous?**
+
+It disables many type checks and allows unsafe operations.
+
+**What is a discriminated union?**
+
+A union of object types that share a property with different literal values.
+
+**What is exhaustive checking?**
+
+Ensuring every possible union case is handled, often using `never`.
+
+**What is a branded type?**
+
+A type that adds a compile-time identity to an existing type, such as distinguishing employee IDs from department IDs.
+
+**Does a type assertion validate external data?**
+
+No. It changes the compiler's understanding without checking the actual value.
+
+**What is the difference between&#x20;**`instanceof`**&#x20;and&#x20;**`in`**?**
+
+`instanceof` checks an object's prototype relationship. `in` checks whether a property exists on an object or its prototype chain.
+
+## **Solved coding problems**
+
+### **Safely calculate a value from a union**
+
+```
+function calculate(value: string | number): number {
+  if (typeof value === "number") {
+    return value * 2;
+  }
+
+  return value.length;
+}
+```
+
+For `10`, the result is `20`.
+
+For `"Hello"`, the result is `5`.
+
+### **Handle every employee status**
+
+```
+type EmployeeStatus =
+  | "active"
+  | "inactive"
+  | "on-leave";
+
+function getStatusMessage(
+  status: EmployeeStatus
+): string {
+  switch (status) {
+    case "active":
+      return "Employee is active";
+
+    case "inactive":
+      return "Employee is inactive";
+
+    case "on-leave":
+      return "Employee is on leave";
+
+    default: {
+      const impossible: never = status;
+      return impossible;
+    }
+  }
+}
+```
+
+Adding a new status without handling it produces a compiler error.
+
+### **Prevent employee ID and department ID mixing**
+
+```
+type Brand<T, Name extends string> =
+  T & { readonly __brand: Name };
+
+type EmployeeId = Brand<number, "EmployeeId">;
+type DepartmentId = Brand<number, "DepartmentId">;
+
+const employeeId = 101 as EmployeeId;
+const departmentId = 20 as DepartmentId;
+
+function getEmployee(id: EmployeeId): void {
+  console.log(id);
+}
+
+getEmployee(employeeId);
+
+// getEmployee(departmentId); // Type error
+```
+
+## **Key points to remember**
+
+- TypeScript is practical, but not completely sound.
+- `any` and type assertions bypass important checks.
+- External data needs runtime validation.
+- Control-flow analysis tracks possible types.
+- Conditions and early returns help narrow types.
+- Discriminated unions model application states safely.
+- `never` supports exhaustive checking.
+- Branded types distinguish values with the same underlying primitive type.
+
+# **Advanced TypeScript: Variance, Overloads and Type-System Edge Cases**
+
+These concepts appear in advanced TypeScript interviews and library development.
+
+We'll revisit them with more precise examples and focus on how TypeScript decides whether one type is compatible with another.
+
+## **Understanding variance**
+
+Variance describes how a relationship between two types affects a relationship between generic types or function types.
+
+Consider these types:
+
+```
+type Animal = {
+  name: string;
+};
+
+type Dog = Animal & {
+  bark(): void;
+};
+```
+
+A `Dog` is an `Animal` with an additional method.
+
+```
+const dog: Dog = {
+  name: "Tommy",
+  bark() {
+    console.log("Woof");
+  }
+};
+
+const animal: Animal = dog;
+```
+
+This assignment is valid.
+
+Every dog has the properties required by `Animal`.
+
+Now let's understand variance.
+
+## **Covariance**
+
+Covariance allows a more specific type to be used where a more general type is expected.
+
+Consider a function that produces a value.
+
+```
+type Producer<T> = () => T;
+```
+
+Create two producers:
+
+```
+const produceDog: Producer<Dog> = () => ({
+  name: "Tommy",
+  bark() {
+    console.log("Woof");
+  }
+});
+
+const produceAnimal: Producer<Animal> = produceDog;
+```
+
+This is valid.
+
+Why?
+
+- `produceDog` returns a `Dog`.
+- A `Dog` is also an `Animal`.
+- Therefore, a function returning a `Dog` satisfies a function expected to return an `Animal`.
+
+This is covariance.
+
+**Covariance**
+
+`Producer<Dog>`
+
+`Producer<Animal>`
+
+A producer of dogs can be used as a producer of animals.
+
+## **Contravariance**
+
+Contravariance is commonly seen in function parameters.
+
+Consider a consumer:
+
+```
+type Consumer<T> = (value: T) => void;
+```
+
+Create two consumers:
+
+```
+const consumeAnimal: Consumer<Animal> = (animal) => {
+  console.log(animal.name);
+};
+
+const consumeDog: Consumer<Dog> = (dog) => {
+  dog.bark();
+};
+```
+
+Now:
+
+```
+const dogConsumer: Consumer<Dog> = consumeAnimal;
+```
+
+This is safe.
+
+Why?
+
+A function that accepts any animal can certainly accept a dog.
+
+But the reverse is unsafe:
+
+```
+const animalConsumer: Consumer<Animal> = consumeDog;
+```
+
+Under `strictFunctionTypes`, TypeScript rejects this assignment.
+
+Why?
+
+Someone might pass a cat or another animal to `animalConsumer`.
+
+But `consumeDog` expects a dog and calls `bark()`.
+
+**Contravariance**
+
+`Consumer<Animal>`
+
+`Consumer<Dog>`
+
+A consumer that accepts any animal can be used where a dog consumer is expected.
+
+## **Invariance**
+
+Invariance means types must match without allowing either direction of substitution.
+
+For example, consider a mutable storage container:
+
+```
+type MutableBox<T> = {
+  value: T;
+};
+```
+
+Suppose you have:
+
+```
+const dogBox: MutableBox<Dog> = {
+  value: {
+    name: "Tommy",
+    bark() {}
+  }
+};
+```
+
+If TypeScript allowed you to treat this as a mutable box of animals, you could insert a non-dog animal.
+
+```
+const animalBox: MutableBox<Animal> = dogBox;
+
+animalBox.value = {
+  name: "Cat"
+};
+
+dogBox.value.bark();
+```
+
+The final call would fail because the box now contains an ordinary animal.
+
+This is why mutable containers have variance complications.
+
+In TypeScript, the exact assignability behavior depends on how a generic type uses its parameter. TypeScript does not enforce strict mathematical invariance for every mutable generic type.
+
+## **Bivariance in TypeScript**
+
+Bivariance allows function parameters to be compared in either direction.
+
+TypeScript has a historical exception for method and constructor parameter checking.
+
+Compare these declarations:
+
+```
+interface AnimalHandler {
+  handle(animal: Animal): void;
+}
+
+interface DogHandler {
+  handle(dog: Dog): void;
+}
+```
+
+Method parameter compatibility receives special bivariance treatment.
+
+Function properties are checked more strictly when `strictFunctionTypes` is enabled.
+
+```
+type AnimalCallback = {
+  handle: (animal: Animal) => void;
+};
+
+type DogCallback = {
+  handle: (dog: Dog) => void;
+};
+```
+
+This distinction matters when designing callback APIs.
+
+For safer function contracts, prefer function-property syntax when strict parameter checking is important.
+
+## **Variance summary**
+
+| Variance       | Meaning                                | Common example                        |
+| -------------- | -------------------------------------- | ------------------------------------- |
+| Covariance     | Specific type can replace general type | Producer, return value                |
+| Contravariance | General type can replace specific type | Consumer, function parameter          |
+| Invariance     | Neither substitution is allowed        | Some mutable containers               |
+| Bivariance     | Either direction is accepted           | TypeScript method parameter exception |
+
+Remember: These are type compatibility concepts, not runtime transformations.
+
+## **Function overloads in depth**
+
+Overloads let one function support multiple call signatures.
+
+Consider an employee search function.
+
+Searching by ID returns one employee or `undefined`.
+
+Searching by department returns multiple employees.
+
+```
+type Employee = {
+  id: number;
+  name: string;
+  department: string;
+};
+
+function findEmployee(id: number): Employee | undefined;
+
+function findEmployee(
+  department: string
+): Employee[];
+
+function findEmployee(
+  value: number | string
+): Employee | Employee[] | undefined {
+  const employees: Employee[] = [
+    { id: 101, name: "Ravi", department: "IT" },
+    { id: 102, name: "Priya", department: "HR" },
+    { id: 103, name: "Arun", department: "IT" }
+  ];
+
+  if (typeof value === "number") {
+    return employees.find(employee => employee.id === value);
+  }
+
+  return employees.filter(
+    employee => employee.department === value
+  );
+}
+```
+
+Usage:
+
+```
+const employee = findEmployee(101);
+const itEmployees = findEmployee("IT");
+```
+
+Inferred types:
+
+```
+// Employee | undefined
+employee;
+
+// Employee[]
+itEmployees;
+```
+
+### **Understand the three parts**
+
+The overload signatures:
+
+```
+function findEmployee(id: number): Employee | undefined;
+
+function findEmployee(department: string): Employee[];
+```
+
+These define the supported calls.
+
+The implementation signature:
+
+```
+function findEmployee(
+  value: number | string
+): Employee | Employee[] | undefined
+```
+
+This defines the actual implementation.
+
+The implementation signature is not directly available as an additional public overload.
+
+For example, a call with `number | string` might need its own overload declaration.
+
+### **Overloads versus union parameters**
+
+A union parameter is simpler when the return type is the same regardless of input type.
+
+```
+function printValue(value: string | number): void {
+  console.log(value);
+}
+```
+
+Use overloads when different input forms have different return types or behavior.
+
+### **Overloads versus generics**
+
+A generic function is better when the input and output types have a direct relationship.
+
+```
+function identity<T>(value: T): T {
+  return value;
+}
+```
+
+The output type matches the input type.
+
+Overloads are useful when the function supports distinct input patterns.
+
+## **Declaration merging in depth**
+
+TypeScript allows certain declarations with the same name to combine.
+
+This is called declaration merging.
+
+### **Interface merging**
+
+```
+interface Employee {
+  id: number;
+}
+
+interface Employee {
+  name: string;
+}
+```
+
+The resulting interface is equivalent to:
+
+```
+interface Employee {
+  id: number;
+  name: string;
+}
+```
+
+Usage:
+
+```
+const employee: Employee = {
+  id: 101,
+  name: "Ravi"
+};
+```
+
+This is useful for extending types, especially third-party library types.
+
+However, duplicate properties must have compatible declarations.
+
+### **Module augmentation**
+
+Suppose a third-party library exports an interface:
+
+```
+export interface User {
+  id: number;
+  name: string;
+}
+```
+
+You want to add an employee role.
+
+Create an augmentation file:
+
+```
+import "some-library";
+
+declare module "some-library" {
+  interface User {
+    employeeRole?: "admin" | "staff";
+  }
+}
+```
+
+Now TypeScript recognizes the additional property.
+
+Important:
+
+- The original package must expose an augmentable declaration.
+- The augmentation changes TypeScript's understanding.
+- It does not add the property at runtime.
+- Your runtime code must still create and populate it.
+
+## **Declaration merging versus type aliases**
+
+Interfaces can merge:
+
+```
+interface Employee {
+  id: number;
+}
+
+interface Employee {
+  name: string;
+}
+```
+
+Type aliases cannot be redeclared with the same name:
+
+```
+type Employee = {
+  id: number;
+};
+
+// Error: Duplicate identifier
+type Employee = {
+  name: string;
+};
+```
+
+You can extend a type alias using intersections:
+
+```
+type EmployeeIdentity = {
+  id: number;
+};
+
+type EmployeeDetails = {
+  name: string;
+};
+
+type Employee = EmployeeIdentity & EmployeeDetails;
+```
+
+## **Advanced type-system edge cases**
+
+Let's review several situations that often cause confusion.
+
+### `never`**&#x20;versus&#x20;**`void`
+
+```
+function logMessage(): void {
+  console.log("Hello");
+}
+```
+
+`void` means the function does not provide a useful return value.
+
+Now:
+
+```
+function throwError(): never {
+  throw new Error("Something went wrong");
+}
+```
+
+`never` means the function does not complete normally.
+
+A function returning `never` can also contain an infinite loop.
+
+### `unknown`**&#x20;versus&#x20;**`any`
+
+```
+let first: any = "Hello";
+
+first.toFixed();
+```
+
+TypeScript allows the operation.
+
+But:
+
+```
+let second: unknown = "Hello";
+
+second.toFixed();
+```
+
+TypeScript reports an error.
+
+You must narrow the value:
+
+```
+if (typeof second === "number") {
+  second.toFixed();
+}
+```
+
+Use `unknown` when you don't know what data you received.
+
+### **Optional properties versus&#x20;**`undefined`
+
+```
+type Employee = {
+  name?: string;
+};
+```
+
+The property might be absent.
+
+With `exactOptionalPropertyTypes` enabled, explicitly assigning `undefined` requires:
+
+```
+type Employee = {
+  name?: string | undefined;
+};
+```
+
+### `readonly`**&#x20;is shallow**
+
+```
+type Employee = {
+  readonly address: {
+    city: string;
+  };
+};
+
+const employee: Employee = {
+  address: {
+    city: "Hyderabad"
+  }
+};
+```
+
+This is rejected:
+
+```
+employee.address = {
+  city: "Mumbai"
+};
+```
+
+But this is permitted:
+
+```
+employee.address.city = "Mumbai";
+```
+
+The property reference is readonly. The nested object's properties are not.
+
+### `satisfies`**&#x20;versus type assertion**
+
+```
+type Role = "admin" | "employee";
+
+const user = {
+  role: "admin",
+  name: "Ravi"
+} satisfies {
+  role: Role;
+  name: string;
+};
+```
+
+`satisfies` checks compatibility while retaining useful inferred information.
+
+Compare:
+
+```
+const user = {
+  role: "admin",
+  name: "Ravi"
+} as {
+  role: Role;
+  name: string;
+};
+```
+
+The assertion tells TypeScript to trust the declared type. It is not a validation operation.
+
+## **Practical employee callback example**
+
+Suppose an application supports different employee event handlers.
+
+```
+type Employee = {
+  id: number;
+  name: string;
+};
+
+type EmployeeListener = (employee: Employee) => void;
+
+function registerEmployeeListener(
+  listener: EmployeeListener
+): void {
+  const employee: Employee = {
+    id: 101,
+    name: "Ravi"
+  };
+
+  listener(employee);
+}
+```
+
+A callback accepting an employee or a broader object is suitable.
+
+```
+registerEmployeeListener((employee) => {
+  console.log(employee.name);
+});
+```
+
+A callback requiring an additional property is unsafe:
+
+```
+type Manager = Employee & {
+  approveLeave(): void;
+};
+
+const managerListener = (manager: Manager): void => {
+  manager.approveLeave();
+};
+
+// Error under strictFunctionTypes
+registerEmployeeListener(managerListener);
+```
+
+The application promises to provide an `Employee`, not necessarily a `Manager`.
+
+## **Interview questions with answers**
+
+**What is the difference between covariance and contravariance?**
+
+Covariance concerns substituting more specific return types. Contravariance concerns accepting broader parameter types.
+
+**Why does TypeScript have bivariance for some method parameters?**
+
+It preserves compatibility with established JavaScript and TypeScript patterns. This is a deliberate exception to stricter function parameter checking.
+
+**When should you use overloads?**
+
+When one function supports different input signatures with different return types or behavior.
+
+**What is the difference between overload signatures and implementation signatures?**
+
+Overload signatures describe supported calls. The implementation signature defines the function body and must support those calls.
+
+**What is declaration merging?**
+
+Combining multiple declarations with the same mergeable name into one declaration.
+
+**Can type aliases merge?**
+
+No. Interfaces support declaration merging, while type aliases do not.
+
+**What is module augmentation?**
+
+Extending an existing module's declared types without editing its original source.
+
+**Does module augmentation change runtime behavior?**
+
+No. It changes type information only.
+
+**Why is&#x20;**`never`**&#x20;useful?**
+
+It represents impossible values and helps detect unhandled union cases.
+
+**What is the difference between&#x20;**`unknown`**&#x20;and&#x20;**`any`**?**
+
+`unknown` requires checks before use. `any` disables many checks.
+
+## **Solved coding problems**
+
+### **Create a generic producer**
+
+```
+type Producer<T> = () => T;
+
+type Employee = {
+  id: number;
+  name: string;
+};
+
+const employeeProducer: Producer<Employee> = () => ({
+  id: 101,
+  name: "Ravi"
+});
+
+const employee: Employee = employeeProducer();
+```
+
+### **Create overloaded employee lookup**
+
+```
+type Employee = {
+  id: number;
+  name: string;
+};
+
+const employees: Employee[] = [
+  { id: 101, name: "Ravi" },
+  { id: 102, name: "Priya" }
+];
+
+function findEmployee(id: number): Employee | undefined;
+
+function findEmployee(name: string): Employee | undefined;
+
+function findEmployee(
+  value: number | string
+): Employee | undefined {
+  return employees.find(employee =>
+    typeof value === "number"
+      ? employee.id === value
+      : employee.name === value
+  );
+}
+```
+
+### **Extend a shared interface**
+
+```
+interface Employee {
+  id: number;
+}
+
+interface Employee {
+  name: string;
+  department: string;
+}
+
+const employee: Employee = {
+  id: 101,
+  name: "Ravi",
+  department: "IT"
+};
+```
+
+## **Key points to remember**
+
+- Covariance commonly appears in return types.
+- Contravariance commonly appears in function parameters.
+- TypeScript has a method-parameter bivariance exception.
+- Mutable generic types require careful variance reasoning.
+- Overloads describe different supported function calls.
+- Declaration merging combines compatible declarations.
+- Module augmentation extends existing library types.
+- `unknown` is safer than `any`.
+- `never` helps with exhaustive checking.
+- Type assertions do not validate runtime values.
+
+
+# **TypeScript Comprehensive Assessment**
+
+## **Part: Fundamentals and basic types**
+
+### **Variables and type inference**
+
+**Question: What happens in this code?**
+
+```
+let age = 25;
+
+age = 30;
+age = "thirty";
+
+console.log(age);
+```
+
+**Answer:** TypeScript reports an error on the third assignment.
+
+**Explanation:**
+
+- `age` is initialized with `25`.
+- TypeScript infers its type as `number`.
+- Assigning another number is valid.
+- Assigning a string is invalid.
+
+The JavaScript runtime would accept the assignment, but TypeScript catches the type mismatch during checking.
+
+**Question: What is the difference between these declarations?**
+
+```
+let status = "active";
+const role = "admin";
+```
+
+**Answer:**
+
+- `status` is inferred as `string`.
+- `role` is inferred as the literal type `"admin"`.
+
+`let` variables can be reassigned, so TypeScript generally widens their inferred types. A primitive `const` cannot be reassigned, so TypeScript preserves its specific literal type.
+
+### **Arrays and tuples**
+
+**Question: Identify the error.**
+
+```
+let scores: number[] = [80, 90, 95];
+
+scores.push(85);
+scores.push("100");
+
+console.log(scores);
+```
+
+**Answer:** `scores.push("100")` produces a TypeScript error.
+
+The array accepts only numbers.
+
+Correct version:
+
+```
+scores.push(100);
+```
+
+**Question: What is the difference between an array and a tuple?**
+
+**Answer:**
+
+An array stores multiple values of the same declared element type.
+
+```
+let names: string[] = ["Ravi", "Priya"];
+```
+
+A tuple defines the types and positions of its elements.
+
+```
+let employee: [number, string] = [101, "Ravi"];
+```
+
+The first position requires a number. The second requires a string.
+
+### **Special types**
+
+**Question: Which type is safer,&#x20;**`any`**&#x20;or&#x20;**`unknown`**?**
+
+**Answer:** `unknown`.
+
+```
+let value: unknown = "Hello";
+
+// Error
+// console.log(value.toUpperCase());
+
+if (typeof value === "string") {
+  console.log(value.toUpperCase());
+}
+```
+
+`unknown` requires you to check the type before using type-specific operations.
+
+`any` bypasses those checks.
+
+**Question: What is the difference between&#x20;**`void`**&#x20;and&#x20;**`never`**?**
+
+**Answer:**
+
+`void` means a function does not return a useful value.
+
+```
+function logMessage(): void {
+  console.log("Hello");
+}
+```
+
+`never` means a function does not complete normally.
+
+```
+function fail(): never {
+  throw new Error("Failed");
+}
+```
+
+## **Part: Functions and objects**
+
+### **Function typing**
+
+**Question: What does this function return?**
+
+```
+function calculate(
+  price: number,
+  quantity: number
+): number {
+  return price * quantity;
+}
+
+const total = calculate(100, 3);
+```
+
+**Answer:** `300`.
+
+The function accepts two numbers and returns a number.
+
+TypeScript also infers `total` as `number`.
+
+**Question: Find the problem.**
+
+```
+function greet(name?: string): string {
+  return "Hello " + name.toUpperCase();
+}
+```
+
+**Answer:** TypeScript reports an error because `name` might be `undefined`.
+
+Correct version:
+
+```
+function greet(name?: string): string {
+  return "Hello " + (name ?? "Guest").toUpperCase();
+}
+```
+
+The nullish coalescing operator `??` supplies `"Guest"` when `name` is `null` or `undefined`.
+
+### **Objects, aliases and interfaces**
+
+**Question: What is the purpose of an interface?**
+
+**Answer:** An interface defines the expected structure of an object.
+
+```
+interface Employee {
+  id: number;
+  name: string;
+  department?: string;
+}
+
+const employee: Employee = {
+  id: 101,
+  name: "Ravi"
+};
+```
+
+The `department` property is optional because it has `?`.
+
+**Question: Can an interface extend another interface?**
+
+**Answer:** Yes.
+
+```
+interface Person {
+  name: string;
+}
+
+interface Employee extends Person {
+  id: number;
+}
+
+const employee: Employee = {
+  name: "Ravi",
+  id: 101
+};
+```
+
+`Employee` inherits the `name` property from `Person`.
+
+### **Union types and narrowing**
+
+**Question: What does this function print?**
+
+```
+function display(value: string | number): void {
+  if (typeof value === "string") {
+    console.log(value.toUpperCase());
+  } else {
+    console.log(value.toFixed(2));
+  }
+}
+
+display("hello");
+display(25);
+```
+
+**Answer:**
+
+```
+HELLO
+25.00
+```
+
+TypeScript narrows the union based on the `typeof` condition.
+
+**Question: What is a discriminated union?**
+
+**Answer:** It is a union of object types that share a property with different literal values.
+
+```
+type Result =
+  | { status: "success"; data: string }
+  | { status: "error"; message: string };
+
+function handleResult(result: Result): void {
+  if (result.status === "success") {
+    console.log(result.data);
+  } else {
+    console.log(result.message);
+  }
+}
+```
+
+The `status` property tells TypeScript which object structure is available.
+
+## **Part: Classes and generics**
+
+### **Classes**
+
+**Question: What is the output?**
+
+```
+class Employee {
+  constructor(
+    public name: string,
+    private salary: number
+  ) {}
+
+  getSalary(): number {
+    return this.salary;
+  }
+}
+
+const employee = new Employee("Ravi", 50000);
+
+console.log(employee.name);
+console.log(employee.getSalary());
+```
+
+**Answer:**
+
+```
+Ravi
+50000
+```
+
+`public` allows access from outside the class.
+
+`private` restricts direct access to the property from outside the class.
+
+**Question: What does&#x20;**`implements`**&#x20;do?**
+
+**Answer:** It checks whether a class satisfies an interface contract.
+
+```
+interface Printable {
+  print(): void;
+}
+
+class Invoice implements Printable {
+  print(): void {
+    console.log("Printing invoice");
+  }
+}
+```
+
+The class must provide the required `print()` method.
+
+### **Generics**
+
+**Question: What does this function return?**
+
+```
+function identity<T>(value: T): T {
+  return value;
+}
+
+const result = identity<number>(100);
+```
+
+**Answer:** `100`, with the inferred type `number`.
+
+`T` is a generic type parameter. It allows the function to work with different types while preserving the relationship between input and output.
+
+**Question: Explain this constraint.**
+
+```
+function getProperty<T, K extends keyof T>(
+  object: T,
+  key: K
+): T[K] {
+  return object[key];
+}
+```
+
+**Answer:**
+
+- `T` represents the object type.
+- `keyof T` represents its valid property keys.
+- `K extends keyof T` restricts the key to a property of that object.
+- `T[K]` represents the type of the selected property.
+
+Example:
+
+```
+const employee = {
+  id: 101,
+  name: "Ravi"
+};
+
+const name = getProperty(employee, "name");
+```
+
+`name` is inferred as `string`.
+
+Passing `"salary"` would produce an error because the object has no such property.
+
+## **Part: Advanced TypeScript**
+
+### **Utility types**
+
+**Question: What does&#x20;**`Partial<Employee>`**&#x20;do?**
+
+```
+interface Employee {
+  id: number;
+  name: string;
+  department: string;
+}
+
+type EmployeeUpdate = Partial<Employee>;
+```
+
+**Answer:** It makes every property optional.
+
+```
+const update: EmployeeUpdate = {
+  department: "IT"
+};
+```
+
+Other important utility types:
+
+| Utility          | Purpose                                 |
+| ---------------- | --------------------------------------- |
+| `Required<T>`    | Makes properties required               |
+| `Readonly<T>`    | Makes properties readonly               |
+| `Pick<T, K>`     | Selects properties                      |
+| `Omit<T, K>`     | Removes properties                      |
+| `Record<K, V>`   | Creates a key-value object type         |
+| `Exclude<T, U>`  | Removes union members                   |
+| `Extract<T, U>`  | Keeps matching union members            |
+| `NonNullable<T>` | Removes `null` and `undefined`          |
+| `ReturnType<T>`  | Extracts a function's return type       |
+| `Awaited<T>`     | Extracts the resolved type of a promise |
+
+### **Conditional types**
+
+**Question: What is the resulting type?**
+
+```
+type IsString<T> =
+  T extends string ? true : false;
+
+type Result = IsString<"Hello">;
+```
+
+**Answer:** `true`.
+
+The type `"Hello"` extends `string`, so TypeScript selects the first branch.
+
+### **Mapped types**
+
+**Question: What does this create?**
+
+```
+type ReadonlyEmployee<T> = {
+  readonly [K in keyof T]: T[K];
+};
+```
+
+**Answer:** A new type with all properties of `T` marked readonly.
+
+### **Type assertions**
+
+**Question: Does this convert the value into a number?**
+
+```
+const value: unknown = "100";
+
+const result = value as number;
+```
+
+**Answer:** No.
+
+The assertion changes only TypeScript's understanding of the value. At runtime, `result` is still a string.
+
+Use `Number(value)` when you need an actual conversion, and validate the result when the input is untrusted.
+
+### **Type-system safety**
+
+**Question: Why is this unsafe?**
+
+```
+const data: any = {
+  name: "Ravi"
+};
+
+console.log(data.salary.toFixed(2));
+```
+
+**Answer:** `any` disables type checking. The code compiles, but `salary` is `undefined`, so calling `toFixed()` fails at runtime.
+
+Use `unknown` and validate the object before accessing its properties.
+
+## **Part: Real-world debugging**
+
+### **Find and fix the errors**
+
+Consider this employee update function:
+
+```
+interface Employee {
+  id: number;
+  name: string;
+  salary: number;
+}
+
+function updateEmployee(
+  employee: Employee,
+  newSalary: number
+): Employee {
+  employee.salary = newSalary;
+
+  return {
+    id: employee.id,
+    name: employee.name,
+    salary: "60000"
+  };
+}
+```
+
+**Answer:** The returned object has a string for `salary`, but the interface requires a number.
+
+Correct version:
+
+```
+function updateEmployee(
+  employee: Employee,
+  newSalary: number
+): Employee {
+  return {
+    ...employee,
+    salary: newSalary
+  };
+}
+```
+
+This also avoids directly mutating the original employee object.
+
+### **Handle API data safely**
+
+**Question: Why is this unsafe?**
+
+```
+async function getEmployees(): Promise<Employee[]> {
+  const response = await fetch("/api/employees");
+
+  return response.json();
+}
+```
+
+**Answer:** The function claims the response contains `Employee[]`, but `response.json()` does not validate the actual data.
+
+A safer approach is to receive the data as `unknown`, validate it, and return it only after validation.
+
+```
+async function getEmployees(): Promise<Employee[]> {
+  const response = await fetch("/api/employees");
+
+  if (!response.ok) {
+    throw new Error("Failed to fetch employees");
+  }
+
+  const data: unknown = await response.json();
+
+  if (!Array.isArray(data) || !data.every(isEmployee)) {
+    throw new Error("Invalid employee data");
+  }
+
+  return data;
+}
+```
+
+This assumes the `isEmployee` type guard has been defined.
+
+## **Part: TypeScript with Vue 3**
+
+### **Typed refs**
+
+**Question: What is the type of&#x20;**`employee`**?**
+
+```
+interface Employee {
+  id: number;
+  name: string;
+}
+
+const employee = ref<Employee | null>(null);
+```
+
+**Answer:** `Ref<Employee | null>`.
+
+The ref initially contains `null`. Later, it can contain an `Employee`.
+
+Usage:
+
+```
+employee.value = {
+  id: 101,
+  name: "Ravi"
+};
+
+employee.value = null;
+```
+
+This is invalid:
+
+```
+employee.value = {
+  id: "101",
+  name: "Ravi"
+};
+```
+
+The ID must be a number.
+
+### **Reactive objects**
+
+**Question: What is the difference between&#x20;**`ref()`**&#x20;and&#x20;**`reactive()`**?**
+
+**Answer:**
+
+`ref()` creates a reactive reference. You access its value through `.value` in JavaScript.
+
+```
+const count = ref<number>(0);
+
+count.value++;
+```
+
+`reactive()` creates a reactive object.
+
+```
+const employee = reactive({
+  id: 101,
+  name: "Ravi"
+});
+
+employee.name = "Priya";
+```
+
+In Vue templates, refs are automatically unwrapped in common template expressions.
+
+### **Computed properties**
+
+**Question: What does this computed property return?**
+
+```
+const employees = ref<Employee[]>([
+  { id: 101, name: "Ravi" },
+  { id: 102, name: "Priya" }
+]);
+
+const employeeCount = computed(() => {
+  return employees.value.length;
+});
+```
+
+**Answer:** `2`.
+
+The computed property updates when the employee array changes.
+
+Its inferred type is `ComputedRef<number>`.
+
+### **Typed props**
+
+**Question: What is wrong with this component?**
+
+```
+<script setup lang="ts">
+const props = defineProps<{
+  employeeId: number;
+}>();
+
+console.log(props.employeeId.toUpperCase());
+</script>
+```
+
+**Answer:** `employeeId` is a number. It does not have the string method `toUpperCase()`.
+
+Correct usage:
+
+```
+console.log(props.employeeId.toFixed(0));
+```
+
+### **Optional props and defaults**
+
+```
+<script setup lang="ts">
+interface Props {
+  title?: string;
+}
+
+const props = withDefaults(defineProps<Props>(), {
+  title: "Employees"
+});
+</script>
+```
+
+**Question: What happens if the parent does not pass&#x20;**`title`**?**
+
+**Answer:** The component receives the default value `"Employees"`.
+
+### **Typed emits**
+
+**Question: Explain this declaration.**
+
+```
+const emit = defineEmits<{
+  delete: [id: number];
+  update: [id: number, name: string];
+}>();
+```
+
+**Answer:**
+
+It defines two events:
+
+- `delete` requires one numeric argument.
+- `update` requires a numeric ID and a string name.
+
+Usage:
+
+```
+emit("delete", 101);
+
+emit("update", 101, "Priya");
+```
+
+This produces a type error:
+
+```
+emit("delete", "101");
+```
+
+### **Template refs**
+
+**Question: Why does this need&#x20;**`null`**&#x20;in its type?**
+
+```
+const input = ref<HTMLInputElement | null>(null);
+```
+
+**Answer:** The element does not exist when the component's setup code initially runs. Vue assigns the actual element after rendering.
+
+Safe usage:
+
+```
+function focusInput(): void {
+  input.value?.focus();
+}
+```
+
+The optional chaining operator prevents an error when the element is still unavailable.
+
+### **Typed composables**
+
+**Question: What is the benefit of a composable?**
+
+**Answer:** It lets you reuse stateful logic across Vue components.
+
+Example:
+
+```
+function useEmployeeSearch(employees: Ref<Employee[]>) {
+  const searchText = ref("");
+
+  const filteredEmployees = computed(() => {
+    return employees.value.filter(employee =>
+      employee.name
+        .toLowerCase()
+        .includes(searchText.value.toLowerCase())
+    );
+  });
+
+  return {
+    searchText,
+    filteredEmployees
+  };
+}
+```
+
+The composable provides reusable search logic with inferred types.
+
+## **Part: TypeScript compiler and configuration**
+
+### **TypeScript compilation**
+
+**Question: Do browsers execute&#x20;**`.ts`**&#x20;files directly?**
+
+**Answer:** No. Browsers execute JavaScript.
+
+TypeScript code is transformed into JavaScript by a suitable tool.
+
+For example:
+
+```
+const age: number = 25;
+```
+
+Becomes:
+
+```
+const age = 25;
+```
+
+The type annotation disappears.
+
+### **Type checking versus transpilation**
+
+**Question: What is the difference?**
+
+**Answer:**
+
+- Type checking verifies whether your code follows TypeScript's type rules.
+- Transpilation transforms TypeScript syntax into JavaScript.
+
+These are separate processes.
+
+For example, Vite uses fast transformation tools to process TypeScript, but it does not perform full TypeScript type checking by default.
+
+You should run a separate type-checking command.
+
+### `tsc`**&#x20;commands**
+
+| Command            | Purpose                                    |
+| ------------------ | ------------------------------------------ |
+| `npx tsc`          | Checks and compiles the configured project |
+| `npx tsc --noEmit` | Type-checks without generating JavaScript  |
+| `npx tsc --init`   | Creates a TypeScript configuration         |
+| `npx tsc -v`       | Displays compiler version                  |
+| `npx tsc -b`       | Builds referenced projects                 |
+| `npx tsc --watch`  | Watches and recompiles project changes     |
+
+### **Important&#x20;**`tsconfig.json`**&#x20;options**
+
+**Question: What does&#x20;**`strict`**&#x20;do?**
+
+**Answer:** It enables a group of stricter type-checking options.
+
+It includes checks such as:
+
+- `noImplicitAny`
+- `strictNullChecks`
+- `strictFunctionTypes`
+- `strictPropertyInitialization`
+
+You should generally enable strict mode in new TypeScript projects.
+
+**Question: What does&#x20;**`noUncheckedIndexedAccess`**&#x20;do?**
+
+Consider:
+
+```
+const names: string[] = ["Ravi", "Priya"];
+
+const name = names[5];
+```
+
+Without this option, TypeScript generally treats the result as `string`.
+
+With this option enabled, it treats the result as `string | undefined`.
+
+This encourages you to handle missing array elements.
+
+**Question: What does&#x20;**`exactOptionalPropertyTypes`**&#x20;do?**
+
+It distinguishes an omitted optional property from a property explicitly assigned `undefined`.
+
+```
+interface Employee {
+  name?: string;
+}
+```
+
+With this option enabled, `name: undefined` is not accepted unless `undefined` is explicitly included in the property's type.
+
+### **Vite and Vue type checking**
+
+A typical Vue project might contain:
+
+```
+{
+  "scripts": {
+    "dev": "vite",
+    "type-check": "vue-tsc --noEmit",
+    "build": "npm run type-check && vite build"
+  }
+}
+```
+
+What happens when you run:
+
+```
+npm run build
+```
+
+**Answer:**
+
+- `vue-tsc --noEmit` checks TypeScript and Vue component types.
+- `vite build` creates the production bundle.
+
+This keeps type checking separate from bundling.
+
+## **Part: Modules and project architecture**
+
+### **Named and default exports**
+
+**Question: What is the difference?**
+
+Named export:
+
+```
+export const employeeName = "Ravi";
+```
+
+Import:
+
+```
+import { employeeName } from "./employee";
+```
+
+Default export:
+
+```
+export default class EmployeeService {}
+```
+
+Import:
+
+```
+import EmployeeService from "./EmployeeService";
+```
+
+Named exports use their exported names unless you rename them. Default exports allow the importer to choose the local name.
+
+### **Type-only imports**
+
+**Question: Why use&#x20;**`import type`**?**
+
+```
+import type { Employee } from "./types";
+```
+
+**Answer:** It clearly marks an import used only for TypeScript types.
+
+This helps keep runtime JavaScript imports separate from type dependencies.
+
+### **Project references**
+
+**Question: Why use project references?**
+
+**Answer:** They let you divide a large TypeScript codebase into smaller, separately configured projects.
+
+For example:
+
+```
+project/
+  packages/
+    shared-types/
+    api-client/
+  apps/
+    dashboard/
+```
+
+The dashboard can reference the shared types and API client projects.
+
+Build them using:
+
+```
+npx tsc -b
+```
+
+Project references support better organization and incremental builds.
+
+## **Part: Testing and type safety**
+
+### **Type checking versus testing**
+
+**Question: Does successful TypeScript compilation guarantee that the program works correctly?**
+
+**Answer:** No.
+
+Type checking catches certain classes of errors.
+
+Testing checks actual program behavior.
+
+For example:
+
+```
+function calculateTotal(price: number, quantity: number): number {
+  return price + quantity;
+}
+```
+
+This code is type-correct but logically wrong if you intended multiplication.
+
+A test helps catch the behavior error:
+
+```
+expect(calculateTotal(100, 3)).toBe(300);
+```
+
+The test fails because the function returns `103`.
+
+### **Mocking API requests**
+
+**Question: Why mock&#x20;**`fetch()`**&#x20;in unit tests?**
+
+**Answer:** To test application logic without depending on a real server or network.
+
+With Vitest:
+
+```
+import { vi, expect, it } from "vitest";
+
+it("fetches employees", async () => {
+  const mockEmployees = [
+    { id: 101, name: "Ravi" }
+  ];
+
+  vi.spyOn(globalThis, "fetch").mockResolvedValue(
+    new Response(JSON.stringify(mockEmployees), {
+      status: 200,
+      headers: {
+        "Content-Type": "application/json"
+      }
+    })
+  );
+
+  const response = await fetch("/api/employees");
+
+  expect(response.ok).toBe(true);
+
+  vi.restoreAllMocks();
+});
+```
+
+This controls the response and makes the test predictable.
+
+### **Declaration files**
+
+**Question: What is a&#x20;**`.d.ts`**&#x20;file?**
+
+**Answer:** It contains type declarations.
+
+It describes the types of JavaScript code without providing its runtime implementation.
+
+Example:
+
+```
+declare function calculateTotal(
+  price: number,
+  quantity: number
+): number;
+```
+
+The declaration tells TypeScript how the function should be called. It does not implement the function.
+
+## **Part: Real-world interview scenarios**
+
+### **Scenario: A developer uses&#x20;**`any`**&#x20;for every API response**
+
+**Question: What would you recommend?**
+
+**Answer:**
+
+- Receive external data as `unknown`.
+- Validate the data at the application boundary.
+- Define interfaces or types for valid data.
+- Return properly typed values from API service functions.
+
+This prevents unsafe values from spreading through the application.
+
+### **Scenario: A Vue application builds successfully despite TypeScript errors**
+
+**Question: Why might this happen?**
+
+**Answer:** Vite's normal transformation and bundling process does not perform full TypeScript type checking by default.
+
+Add a separate `vue-tsc --noEmit` step to your build or CI pipeline.
+
+### **Scenario: A developer uses&#x20;**`as Employee`**&#x20;on API data**
+
+**Question: Is this sufficient?**
+
+**Answer:** No. It only tells TypeScript to trust the developer's claim.
+
+Validate the actual data before treating it as an employee.
+
+### **Scenario: A component has too many responsibilities**
+
+**Question: How would you improve its structure?**
+
+**Answer:**
+
+- Move reusable business logic into composables.
+- Move API communication into service modules.
+- Define shared interfaces and types.
+- Keep components focused on rendering and user interaction.
+- Use typed props and emits for component communication.
+
+# **TypeScript Final Interview Assessment**
+
+## **Code-reading and output questions**
+
+### **Type inference**
+
+What happens here?
+
+```
+const employee = {
+  id: 101,
+  name: "Ravi",
+  active: true
+};
+
+employee.name = "Priya";
+employee.id = "102";
+```
+
+**Answer:**
+
+- Changing `name` to `"Priya"` is valid.
+- Assigning `"102"` to `id` produces a type error.
+
+TypeScript infers `id` as `number`, `name` as `string`, and `active` as `boolean`.
+
+Although `employee` uses `const`, its properties remain mutable unless you declare them readonly.
+
+### **Optional chaining**
+
+What does this return?
+
+```
+type Employee = {
+  address?: {
+    city?: string;
+  };
+};
+
+const employee: Employee = {};
+
+const city = employee.address?.city;
+console.log(city);
+```
+
+**Answer:** `undefined`.
+
+Optional chaining stops property access when the value before `?.` is `null` or `undefined`.
+
+### **Nullish coalescing**
+
+What is the output?
+
+```
+const salary = 0;
+
+console.log(salary || 50000);
+console.log(salary ?? 50000);
+```
+
+**Answer:**
+
+```
+50000
+0
+```
+
+`||` uses the fallback for any falsy value, including `0`.
+
+`??` uses the fallback only for `null` or `undefined`.
+
+### **Generic inference**
+
+What are the types of these variables?
+
+```
+function wrap<T>(value: T): T[] {
+  return [value];
+}
+
+const first = wrap("Hello");
+const second = wrap(100);
+```
+
+**Answer:**
+
+- `first` is `string[]`.
+- `second` is `number[]`.
+
+TypeScript infers `T` from the supplied argument.
+
+## **Debugging questions**
+
+### **Fix the generic function**
+
+```
+function getFirst<T>(items: T): T {
+  return items[0];
+}
+```
+
+**Problem:** `T` represents an arbitrary type. TypeScript does not know it supports array indexing.
+
+**Correct version:**
+
+```
+function getFirst<T>(items: T[]): T | undefined {
+  return items[0];
+}
+```
+
+The return type includes `undefined` because the array might be empty.
+
+With `noUncheckedIndexedAccess`, TypeScript also recognizes the possibility of a missing element.
+
+### **Fix the function overload**
+
+```
+function getValue(value: string): string;
+function getValue(value: number): number;
+
+function getValue(value: string | number) {
+  return value;
+}
+
+const result = getValue(true);
+```
+
+**Problem:** No overload accepts a boolean.
+
+**Correct usage:**
+
+```
+const first = getValue("Hello");
+const second = getValue(100);
+```
+
+The first result is a string. The second is a number.
+
+### **Fix the unsafe object access**
+
+```
+interface Employee {
+  id: number;
+  name: string;
+}
+
+function displayEmployee(employee: Employee | null): void {
+  console.log(employee.name);
+}
+```
+
+**Problem:** `employee` might be `null`.
+
+**Correct version:**
+
+```
+function displayEmployee(employee: Employee | null): void {
+  if (employee === null) {
+    console.log("Employee not found");
+    return;
+  }
+
+  console.log(employee.name);
+}
+```
+
+The early return narrows the type to `Employee`.
+
+## **Design questions**
+
+### **Design a reusable API response type**
+
+**Question:** You have multiple API endpoints. Each returns either successful data or an error message. How would you model the response?
+
+**Answer:**
+
+```
+type ApiResponse<T> =
+  | {
+      success: true;
+      data: T;
+    }
+  | {
+      success: false;
+      error: string;
+    };
+```
+
+Usage:
+
+```
+interface Employee {
+  id: number;
+  name: string;
+}
+
+const response: ApiResponse<Employee[]> = {
+  success: true,
+  data: [
+    { id: 101, name: "Ravi" }
+  ]
+};
+```
+
+Handle it safely:
+
+```
+function handleResponse(
+  response: ApiResponse<Employee[]>
+): void {
+  if (response.success) {
+    console.log(response.data.length);
+  } else {
+    console.log(response.error);
+  }
+}
+```
+
+This uses generics and discriminated unions together.
+
+### **Design a type-safe update function**
+
+**Question:** How would you allow updates to selected employee properties without requiring the complete employee object?
+
+**Answer:**
+
+```
+interface Employee {
+  id: number;
+  name: string;
+  salary: number;
+  department: string;
+}
+
+function updateEmployee(
+  employee: Employee,
+  changes: Partial<Omit<Employee, "id">>
+): Employee {
+  return {
+    ...employee,
+    ...changes
+  };
+}
+```
+
+Usage:
+
+```
+const employee: Employee = {
+  id: 101,
+  name: "Ravi",
+  salary: 50000,
+  department: "IT"
+};
+
+const updated = updateEmployee(employee, {
+  salary: 60000,
+  department: "Engineering"
+});
+```
+
+Why use these utilities?
+
+- `Omit<Employee, "id">` prevents the ID from being updated.
+- `Partial<...>` makes the remaining properties optional.
+
+This is a practical example of combining utility types.
+
+### **Design a type-safe event system**
+
+**Question:** How would you ensure each event receives the correct payload?
+
+**Answer:**
+
+```
+interface EventMap {
+  employeeCreated: {
+    id: number;
+    name: string;
+  };
+
+  employeeDeleted: {
+    id: number;
+  };
+}
+
+function emitEvent<K extends keyof EventMap>(
+  event: K,
+  payload: EventMap[K]
+): void {
+  console.log(event, payload);
+}
+```
+
+Valid:
+
+```
+emitEvent("employeeCreated", {
+  id: 101,
+  name: "Ravi"
+});
+
+emitEvent("employeeDeleted", {
+  id: 101
+});
+```
+
+Invalid:
+
+```
+// Type error: name is required
+emitEvent("employeeCreated", {
+  id: 101
+});
+```
+
+The generic key connects the event name to its payload type.
+
+## **Advanced interview questions**
+
+### **What is the difference between&#x20;**`type`**&#x20;and&#x20;**`interface`**?**
+
+**Answer:**
+
+Both describe types.
+
+Use interfaces when defining object contracts that benefit from extension and declaration merging.
+
+Use type aliases when defining unions, intersections, primitives, tuples, conditional types and other complex type expressions.
+
+Neither is universally better.
+
+### **What is the difference between&#x20;**`as const`**&#x20;and&#x20;**`satisfies`**?**
+
+**Answer:**
+
+`as const` preserves literal values and adds readonly modifiers to the inferred structure.
+
+```
+const roles = ["admin", "employee"] as const;
+```
+
+The inferred type is a readonly tuple containing those two literals.
+
+`satisfies` checks whether an expression meets a required type while retaining its useful inferred type.
+
+```
+type Role = "admin" | "employee";
+
+const config = {
+  role: "admin"
+} satisfies {
+  role: Role;
+};
+```
+
+### **What is type erasure?**
+
+**Answer:**
+
+TypeScript removes type-only information during compilation.
+
+For example:
+
+```
+interface Employee {
+  id: number;
+}
+
+const employee: Employee = {
+  id: 101
+};
+```
+
+The generated JavaScript does not contain the interface or its type annotation.
+
+### **What is the difference between a type guard and an assertion function?**
+
+**Answer:**
+
+A type guard returns a boolean and uses a type predicate.
+
+```
+function isString(value: unknown): value is string {
+  return typeof value === "string";
+}
+```
+
+An assertion function throws or otherwise fails when its condition is not met. Its signature tells TypeScript that execution can continue only after the assertion succeeds.
+
+```
+function assertString(value: unknown): asserts value is string {
+  if (typeof value !== "string") {
+    throw new Error("Expected a string");
+  }
+}
+```
+
+### **What is the difference between&#x20;**`tsc`**&#x20;and Vite?**
+
+**Answer:**
+
+- `tsc` performs TypeScript type checking and can compile TypeScript.
+- Vite handles development serving and production bundling.
+- Vite transforms TypeScript but does not perform full type checking by default.
+- `vue-tsc` checks TypeScript inside Vue single-file components.
+
+### **How do you improve TypeScript safety in a large application?**
+
+**Answer:**
+
+- Enable `strict`.
+- Avoid unnecessary `any`.
+- Validate external data.
+- Use discriminated unions for application states.
+- Type API requests and responses.
+- Use `unknown` at untrusted boundaries.
+- Use type-safe component props and events.
+- Add automated tests.
+- Run type checking in CI.
+- Keep shared types in well-defined modules.
+
+# **Practical TypeScript Coding Assessment**
+
+We'll use your Employee Management System project as the assessment environment.
+
+## **Task: Build the employee data model**
+
+Create a file named `employee.ts`.
+
+### **Requirements**
+
+Define an `Employee` interface with these properties:
+
+| Property     | Type      | Requirement |
+| ------------ | --------- | ----------- |
+| `id`         | `number`  | Required    |
+| `name`       | `string`  | Required    |
+| `email`      | `string`  | Required    |
+| `department` | `string`  | Required    |
+| `salary`     | `number`  | Required    |
+| `isActive`   | `boolean` | Required    |
+| `phone`      | `string`  | Optional    |
+
+Create an array containing three employees.
+
+### **Solution**
+
+```
+// employee.ts
+
+export interface Employee {
+  id: number;
+  name: string;
+  email: string;
+  department: string;
+  salary: number;
+  isActive: boolean;
+  phone?: string;
+}
+
+export const employees: Employee[] = [
+  {
+    id: 101,
+    name: "Ravi",
+    email: "ravi@example.com",
+    department: "IT",
+    salary: 50000,
+    isActive: true
+  },
+  {
+    id: 102,
+    name: "Priya",
+    email: "priya@example.com",
+    department: "HR",
+    salary: 45000,
+    isActive: true,
+    phone: "9876543210"
+  },
+  {
+    id: 103,
+    name: "Arun",
+    email: "arun@example.com",
+    department: "Finance",
+    salary: 55000,
+    isActive: false
+  }
+];
+```
+
+### **Understand the code**
+
+`interface Employee` defines the structure every employee must follow.
+
+`phone?: string` means the phone property is optional.
+
+`Employee[]` means the array contains Employee objects.
+
+`export` allows other files to import these declarations.
+
+### **Task: Write employee utility functions**
+
+Create `employeeUtils.ts`.
+
+Requirements:
+
+- `getEmployeeById()` returns an employee or `undefined`.
+- `getEmployeesByDepartment()` returns all employees in a department.
+- `getActiveEmployees()` returns only active employees.
+- `calculateAverageSalary()` returns the average salary. Return `0` when the array is empty.
+
+### **Solution**
+
+```
+import type { Employee } from "./employee";
+
+export function getEmployeeById(
+  employees: Employee[],
+  id: number
+): Employee | undefined {
+  return employees.find(employee => employee.id === id);
+}
+
+export function getEmployeesByDepartment(
+  employees: Employee[],
+  department: string
+): Employee[] {
+  return employees.filter(
+    employee =>
+      employee.department.toLowerCase() === department.toLowerCase()
+  );
+}
+
+export function getActiveEmployees(
+  employees: Employee[]
+): Employee[] {
+  return employees.filter(employee => employee.isActive);
+}
+
+export function calculateAverageSalary(
+  employees: Employee[]
+): number {
+  if (employees.length === 0) {
+    return 0;
+  }
+
+  const totalSalary = employees.reduce(
+    (total, employee) => total + employee.salary,
+    0
+  );
+
+  return totalSalary / employees.length;
+}
+```
+
+### **Understand the important methods**
+
+`find()` returns the first matching element or `undefined`.
+
+`filter()` returns a new array containing every matching element.
+
+`reduce()` combines array elements into one result. Here, it calculates total salary.
+
+`toLowerCase()` makes the department comparison case-insensitive.
+
+### **Example usage**
+
+```
+import { employees } from "./employee";
+
+import {
+  getEmployeeById,
+  getEmployeesByDepartment,
+  getActiveEmployees,
+  calculateAverageSalary
+} from "./employeeUtils";
+
+console.log(getEmployeeById(employees, 101));
+
+console.log(getEmployeesByDepartment(employees, "IT"));
+
+console.log(getActiveEmployees(employees));
+
+console.log(calculateAverageSalary(employees));
+```
+
+Expected average salary:
+
+₹50,000
+
+## **Employee Management System: Employee Service**
+
+In this task, we'll build the service layer for your Employee Management System.
+
+Your previous task created the employee model and utility functions. Now we'll add operations to manage employee records.
+
+You'll learn how to:
+
+- Build a reusable generic repository.
+- Add and delete employees.
+- Update selected employee fields safely.
+- Handle errors with custom error classes.
+- Return consistently typed API responses.
+
+### **What is a service layer?**
+
+A service layer contains the business logic of an application.
+
+For example, when a user clicks "Delete Employee":
+
+- The Vue component receives the click.
+- The service checks whether the employee exists.
+- The repository removes the employee from its data store.
+- The service returns a result or throws an error.
+
+The component should not contain all this business logic.
+
+**Application flow**
+
+Vue component
+
+Handles user interaction
+
+Employee service
+
+Handles business rules
+
+Generic repository
+
+Stores and manages data
+
+### **Generic repository**
+
+A repository handles basic data operations. We want to reuse the same repository logic for employees, departments, or other records.
+
+Generics help us do this.
+
+For example:
+
+```
+interface Repository<T, Id> {
+  getAll(): T[];
+  getById(id: Id): T | undefined;
+  create(item: T): T;
+  update(id: Id, changes: Partial<T>): T | undefined;
+  delete(id: Id): boolean;
+}
+```
+
+Understand the generic types:
+
+- `T` represents the data type, such as `Employee`.
+- `Id` represents the ID type, such as `number`.
+- `T[]` means an array of records.
+- `T | undefined` means the record might not exist.
+- `Partial<T>` means every property in `T` becomes optional.
+- `boolean` tells us whether deletion succeeded.
+
+The interface defines what a repository must do. It does not provide the implementation.
+
+### **Create&#x20;**`employeeRepository.ts`
+
+```
+import type { Employee } from "./employee";
+
+interface Repository<T, Id> {
+  getAll(): T[];
+  getById(id: Id): T | undefined;
+  create(item: T): T;
+  update(id: Id, changes: Partial<T>): T | undefined;
+  delete(id: Id): boolean;
+}
+
+export class InMemoryRepository<
+  T extends { id: Id },
+  Id
+> implements Repository<T, Id> {
+
+  constructor(private items: T[] = []) {}
+
+  getAll(): T[] {
+    return [...this.items];
+  }
+
+  getById(id: Id): T | undefined {
+    return this.items.find(item => item.id === id);
+  }
+
+  create(item: T): T {
+    const alreadyExists = this.getById(item.id);
+
+    if (alreadyExists) {
+      throw new Error("Record with this ID already exists");
+    }
+
+    this.items.push(item);
+    return item;
+  }
+
+  update(
+    id: Id,
+    changes: Partial<T>
+  ): T | undefined {
+    const index = this.items.findIndex(
+      item => item.id === id
+    );
+
+    if (index === -1) {
+      return undefined;
+    }
+
+    const existingItem = this.items[index];
+
+    const updatedItem = {
+      ...existingItem,
+      ...changes,
+      id
+    };
+
+    this.items[index] = updatedItem;
+
+    return updatedItem;
+  }
+
+  delete(id: Id): boolean {
+    const initialLength = this.items.length;
+
+    this.items = this.items.filter(
+      item => item.id !== id
+    );
+
+    return this.items.length < initialLength;
+  }
+}
+```
+
+### **Understand the important parts**
+
+`T extends { id: Id }`
+
+This is a generic constraint.
+
+It tells TypeScript:
+
+"Whatever type is passed as `T` must contain an `id` property of type `Id`."
+
+So this works:
+
+```
+InMemoryRepository<Employee, number>
+```
+
+An employee has a numeric ID.
+
+But a type without an `id` property would not satisfy this constraint.
+
+`constructor(private items: T[] = [])`
+
+- The constructor receives an array of records.
+- It defaults to an empty array.
+- `private` creates a class property and assigns the constructor argument to it.
+
+`getAll()`
+
+```
+return [...this.items];
+```
+
+This returns a new array instead of exposing the repository's original array.
+
+`update()`
+
+```
+const updatedItem = {
+  ...existingItem,
+  ...changes,
+  id
+};
+```
+
+This uses the spread operator.
+
+- Copy all existing properties.
+- Replace properties supplied in `changes`.
+- Set the original ID again.
+
+Setting `id` last prevents an update from changing the employee's ID.
+
+`delete()`
+
+```
+this.items = this.items.filter(
+  item => item.id !== id
+);
+```
+
+This keeps every record except the one with the matching ID.
+
+The method returns `true` if an item was removed, otherwise `false`.
+
+### **Create&#x20;**`employeeService.ts`
+
+Now we'll connect the repository to the employee-specific business logic.
+
+First, define the input types and API response type.
+
+```
+import type { Employee } from "./employee";
+import { InMemoryRepository } from "./employeeRepository";
+
+type CreateEmployeeInput = Omit<Employee, "id">;
+
+type UpdateEmployeeInput = Partial<
+  Omit<Employee, "id">
+>;
+
+type ApiResponse<T> =
+  | {
+      success: true;
+      data: T;
+      message?: string;
+    }
+  | {
+      success: false;
+      error: {
+        code: string;
+        message: string;
+      };
+    };
+```
+
+Understand these types:
+
+`CreateEmployeeInput`
+
+```
+type CreateEmployeeInput = Omit<Employee, "id">;
+```
+
+`Omit` removes a property from a type.
+
+An employee normally has an `id`, but when creating a new employee, the service will generate the ID.
+
+So the input needs every employee property except `id`.
+
+`UpdateEmployeeInput`
+
+```
+type UpdateEmployeeInput = Partial<
+  Omit<Employee, "id">
+>;
+```
+
+This means:
+
+- Remove `id` from the employee type.
+- Make all remaining properties optional.
+
+For example, this is valid:
+
+```
+const changes: UpdateEmployeeInput = {
+  salary: 60000
+};
+```
+
+You don't need to provide the employee's name, email, or department when changing only the salary.
+
+`ApiResponse<T>`
+
+This is a discriminated union.
+
+A successful response contains `success: true` and `data`.
+
+A failed response contains `success: false` and an error.
+
+The generic `T` determines the data type.
+
+For example:
+
+```
+ApiResponse<Employee>
+```
+
+means the response contains an employee when successful.
+
+### **Add a custom error class**
+
+```
+export class NotFoundError extends Error {
+  constructor(message: string) {
+    super(message);
+    this.name = "NotFoundError";
+  }
+}
+```
+
+Why create a custom error?
+
+A normal `Error` does not tell us what kind of problem occurred.
+
+A `NotFoundError` identifies a missing employee or record.
+
+For example:
+
+```
+throw new NotFoundError("Employee not found");
+```
+
+We can catch this specific error and return an appropriate API error code.
+
+### **Implement the EmployeeService**
+
+Add this below the types and error class in `employeeService.ts`.
+
+```
+export class EmployeeService {
+  private repository: InMemoryRepository<Employee, number>;
+
+  constructor(initialEmployees: Employee[] = []) {
+    this.repository = new InMemoryRepository<Employee, number>(
+      initialEmployees
+    );
+  }
+
+  getAllEmployees(): ApiResponse<Employee[]> {
+    return {
+      success: true,
+      data: this.repository.getAll()
+    };
+  }
+
+  getEmployeeById(id: number): ApiResponse<Employee> {
+    if (!Number.isSafeInteger(id) || id <= 0) {
+      return {
+        success: false,
+        error: {
+          code: "INVALID_ID",
+          message: "Employee ID must be a positive safe integer"
+        }
+      };
+    }
+
+    const employee = this.repository.getById(id);
+
+    if (!employee) {
+      return {
+        success: false,
+        error: {
+          code: "NOT_FOUND",
+          message: "Employee not found"
+        }
+      };
+    }
+
+    return {
+      success: true,
+      data: employee
+    };
+  }
+
+  createEmployee(
+    input: CreateEmployeeInput
+  ): ApiResponse<Employee> {
+    if (!input.name.trim() || !input.email.trim()) {
+      return {
+        success: false,
+        error: {
+          code: "INVALID_INPUT",
+          message: "Name and email are required"
+        }
+      };
+    }
+
+    if (!Number.isFinite(input.salary) || input.salary < 0) {
+      return {
+        success: false,
+        error: {
+          code: "INVALID_SALARY",
+          message: "Salary must be a valid non-negative number"
+        }
+      };
+    }
+
+    const employees = this.repository.getAll();
+
+    const nextId = employees.length === 0
+      ? 1
+      : Math.max(...employees.map(employee => employee.id)) + 1;
+
+    if (!Number.isSafeInteger(nextId)) {
+      return {
+        success: false,
+        error: {
+          code: "ID_LIMIT_REACHED",
+          message: "Unable to generate a safe employee ID"
+        }
+      };
+    }
+
+    const newEmployee: Employee = {
+      id: nextId,
+      ...input
+    };
+
+    this.repository.create(newEmployee);
+
+    return {
+      success: true,
+      data: newEmployee,
+      message: "Employee created successfully"
+    };
+  }
+
+  updateEmployee(
+    id: number,
+    changes: UpdateEmployeeInput
+  ): ApiResponse<Employee> {
+    if (!Number.isSafeInteger(id) || id <= 0) {
+      return {
+        success: false,
+        error: {
+          code: "INVALID_ID",
+          message: "Employee ID must be a positive safe integer"
+        }
+      };
+    }
+
+    if (
+      changes.name !== undefined &&
+      !changes.name.trim()
+    ) {
+      return {
+        success: false,
+        error: {
+          code: "INVALID_NAME",
+          message: "Employee name cannot be empty"
+        }
+      };
+    }
+
+    if (
+      changes.email !== undefined &&
+      !changes.email.trim()
+    ) {
+      return {
+        success: false,
+        error: {
+          code: "INVALID_EMAIL",
+          message: "Employee email cannot be empty"
+        }
+      };
+    }
+
+    if (
+      changes.salary !== undefined &&
+      (!Number.isFinite(changes.salary) || changes.salary < 0)
+    ) {
+      return {
+        success: false,
+        error: {
+          code: "INVALID_SALARY",
+          message: "Salary must be a valid non-negative number"
+        }
+      };
+    }
+
+    const updatedEmployee = this.repository.update(id, changes);
+
+    if (!updatedEmployee) {
+      return {
+        success: false,
+        error: {
+          code: "NOT_FOUND",
+          message: "Employee not found"
+        }
+      };
+    }
+
+    return {
+      success: true,
+      data: updatedEmployee,
+      message: "Employee updated successfully"
+    };
+  }
+
+  deleteEmployee(id: number): ApiResponse<{ id: number }> {
+    if (!Number.isSafeInteger(id) || id <= 0) {
+      return {
+        success: false,
+        error: {
+          code: "INVALID_ID",
+          message: "Employee ID must be a positive safe integer"
+        }
+      };
+    }
+
+    const deleted = this.repository.delete(id);
+
+    if (!deleted) {
+      return {
+        success: false,
+        error: {
+          code: "NOT_FOUND",
+          message: "Employee not found"
+        }
+      };
+    }
+
+    return {
+      success: true,
+      data: { id },
+      message: "Employee deleted successfully"
+    };
+  }
+}
+```
+
+### **Use the custom error in the service**
+
+We defined `NotFoundError`. Let's use it instead of leaving it unused.
+
+Add this private method inside `EmployeeService`:
+
+```
+private getEmployeeOrThrow(id: number): Employee {
+  const employee = this.repository.getById(id);
+
+  if (!employee) {
+    throw new NotFoundError("Employee not found");
+  }
+
+  return employee;
+}
+```
+
+Now replace the lookup inside `getEmployeeById` with:
+
+```
+try {
+  const employee = this.getEmployeeOrThrow(id);
+
+  return {
+    success: true,
+    data: employee
+  };
+} catch (error: unknown) {
+  if (error instanceof NotFoundError) {
+    return {
+      success: false,
+      error: {
+        code: "NOT_FOUND",
+        message: error.message
+      }
+    };
+  }
+
+  throw error;
+}
+```
+
+You can use the same pattern in `updateEmployee` and `deleteEmployee` if you want those operations to use the custom error too. The current implementations already return a typed `NOT_FOUND` response when the repository reports a missing record.
+
+The important distinction:
+
+- `throw` raises an error.
+- `try` runs code that might throw.
+- `catch` handles the error.
+- `instanceof` checks whether the error belongs to a particular class.
+- `unknown` forces you to check the error's type before accessing its properties.
+
+### **Use the service**
+
+Create a file named `main.ts`:
+
+```
+import { employees } from "./employee";
+import { EmployeeService } from "./employeeService";
+
+const employeeService = new EmployeeService(employees);
+
+// Get all employees
+console.log(employeeService.getAllEmployees());
+
+// Get one employee
+console.log(employeeService.getEmployeeById(101));
+
+// Create an employee
+const created = employeeService.createEmployee({
+  name: "Kiran",
+  email: "kiran@example.com",
+  department: "IT",
+  salary: 60000,
+  isActive: true
+});
+
+console.log(created);
+
+// Update an employee
+console.log(
+  employeeService.updateEmployee(101, {
+    salary: 65000,
+    department: "Engineering"
+  })
+);
+
+// Delete an employee
+console.log(employeeService.deleteEmployee(102));
+
+// Try to get a deleted employee
+console.log(employeeService.getEmployeeById(102));
+```
+
+### **Expected results**
+
+| Operation          | Expected result        |
+| ------------------ | ---------------------- |
+| Get all            | Three employees        |
+| Get ID 101         | Ravi's record          |
+| Create             | Kiran with ID 104      |
+| Update ID 101      | Salary becomes ₹65,000 |
+| Delete ID 102      | Success                |
+| Get deleted ID 102 | `NOT_FOUND` error      |
+
+The ID `104` is generated because the existing IDs are `101`, `102`, and `103`.
+
+### **Important TypeScript concepts used here**
+
+| Concept                | How we used it                         |
+| ---------------------- | -------------------------------------- |
+| Generics               | `InMemoryRepository<Employee, number>` |
+| Generic constraints    | `T extends { id: Id }`                 |
+| `Omit`                 | Exclude `id` during creation           |
+| `Partial`              | Update selected fields                 |
+| Union types            | Success or error response              |
+| `unknown`              | Safely handle caught errors            |
+| `instanceof`           | Identify custom errors                 |
+| `Number.isSafeInteger` | Validate numeric IDs                   |
+| Spread operator        | Merge existing and updated data        |
+
+### **What you have built**
+
+Your Employee Management System now has:
+
+- An employee data model.
+- Reusable employee utility functions.
+- A generic repository for CRUD operations.
+- An employee service for business logic.
+- Custom error handling.
+- Typed success and failure responses.
+- Input validation and safe ID generation.
+
+One practical note: this repository stores data in memory. Restarting the application resets changes. A real application would connect the repository to a backend API or database.
+
+### **Your project structure**
+
+```
+src/
+├── employee.ts
+├── employeeUtils.ts
+├── employeeRepository.ts
+├── employeeService.ts
+└── main.ts
+```
+
+### **Interview questions with answers**
+
+**Why do we use a service layer?**
+
+To separate business logic from UI components and data access. This makes the application easier to test and maintain.
+
+**Why use generics in a repository?**
+
+To reuse the same CRUD implementation for different data types without losing type safety.
+
+**What is the difference between&#x20;**`Partial<T>`**&#x20;and&#x20;**`Omit<T, "id">`**?**
+
+`Partial<T>` makes all properties optional. `Omit<T, "id">` removes the `id` property entirely.
+
+**Why use&#x20;**`unknown`**&#x20;instead of&#x20;**`any`**&#x20;in a catch block?**
+
+`unknown` requires type checking before accessing properties. `any` skips those checks.
+
+**Why return an API response union?**
+
+It gives callers a consistent structure for both successful and failed operations. TypeScript narrows the response based on the `success` property.
+
+## **Task 3: Connect the Employee Service to Vue 3**
+
+Now we'll connect your TypeScript service to Vue components.
+
+You'll build:
+
+- An employee list using typed reactive state.
+- An employee creation form.
+- Form validation.
+- Employee update and delete actions.
+- Typed component props and events.
+
+### **How Vue connects to the service**
+
+Your service already handles employee operations. Vue handles displaying the data and responding to user actions.
+
+EmployeeList.vue
+
+Displays employees and handles clicks
+
+EmployeeService
+
+Creates, updates, deletes and retrieves employees
+
+EmployeeRepository
+
+Manages employee records
+
+### **Create&#x20;**`employeeStore.ts`
+
+We'll start with a composable that holds employee state and exposes operations to Vue components.
+
+A composable is a reusable function that uses Vue's Composition API.
+
+```
+import { ref, computed } from "vue";
+import type { Employee } from "./employee";
+import { employees } from "./employee";
+import { EmployeeService } from "./employeeService";
+
+const employeeService = new EmployeeService(employees);
+
+export function useEmployees() {
+  const employeeList = ref<Employee[]>(
+    employeeService.getAllEmployees().success
+      ? employeeService.getAllEmployees().data
+      : []
+  );
+
+  const activeEmployees = computed(() =>
+    employeeList.value.filter(employee => employee.isActive)
+  );
+
+  function refreshEmployees(): void {
+    const response = employeeService.getAllEmployees();
+
+    if (response.success) {
+      employeeList.value = response.data;
+    }
+  }
+
+  function addEmployee(
+    input: Omit<Employee, "id">
+  ): string | null {
+    const response = employeeService.createEmployee(input);
+
+    if (!response.success) {
+      return response.error.message;
+    }
+
+    refreshEmployees();
+    return null;
+  }
+
+  function updateEmployee(
+    id: number,
+    changes: Partial<Omit<Employee, "id">>
+  ): string | null {
+    const response = employeeService.updateEmployee(id, changes);
+
+    if (!response.success) {
+      return response.error.message;
+    }
+
+    refreshEmployees();
+    return null;
+  }
+
+  function removeEmployee(id: number): string | null {
+    const response = employeeService.deleteEmployee(id);
+
+    if (!response.success) {
+      return response.error.message;
+    }
+
+    refreshEmployees();
+    return null;
+  }
+
+  return {
+    employeeList,
+    activeEmployees,
+    addEmployee,
+    updateEmployee,
+    removeEmployee
+  };
+}
+```
+
+### **Understand the Vue and TypeScript parts**
+
+`ref<Employee[]>`
+
+```
+const employeeList = ref<Employee[]>([]);
+```
+
+This tells Vue and TypeScript that the ref contains an array of employees.
+
+When accessing it inside TypeScript code, use:
+
+```
+employeeList.value
+```
+
+`computed()`
+
+```
+const activeEmployees = computed(() =>
+  employeeList.value.filter(employee => employee.isActive)
+);
+```
+
+This creates a derived value. Vue recalculates it when the employee list changes.
+
+`string | null`
+
+```
+function addEmployee(...): string | null
+```
+
+The function returns:
+
+- An error message when creation fails.
+- `null` when creation succeeds.
+
+This gives the component a simple way to display errors.
+
+`return { ... }`
+
+The composable exposes the state and functions to any component that calls `useEmployees()`.
+
+### **Create&#x20;**`EmployeeList.vue`
+
+```
+<script setup lang="ts">
+import { useEmployees } from "./employeeStore";
+
+const {
+  employeeList,
+  activeEmployees,
+  removeEmployee
+} = useEmployees();
+
+function handleDelete(id: number): void {
+  const error = removeEmployee(id);
+
+  if (error) {
+    alert(error);
+  }
+}
+</script>
+
+<template>
+  <section>
+    <h2>Employee Management</h2>
+
+    <p>Total employees: {{ employeeList.length }}</p>
+    <p>Active employees: {{ activeEmployees.length }}</p>
+
+    <table>
+      <thead>
+        <tr>
+          <th>ID</th>
+          <th>Name</th>
+          <th>Email</th>
+          <th>Department</th>
+          <th>Salary</th>
+          <th>Status</th>
+          <th>Action</th>
+        </tr>
+      </thead>
+
+      <tbody>
+        <tr
+          v-for="employee in employeeList"
+          :key="employee.id"
+        >
+          <td>{{ employee.id }}</td>
+          <td>{{ employee.name }}</td>
+          <td>{{ employee.email }}</td>
+          <td>{{ employee.department }}</td>
+          <td>{{ employee.salary }}</td>
+          <td>
+            {{ employee.isActive ? "Active" : "Inactive" }}
+          </td>
+          <td>
+            <button @click="handleDelete(employee.id)">
+              Delete
+            </button>
+          </td>
+        </tr>
+      </tbody>
+    </table>
+  </section>
+</template>
+```
+
+Notice the type-safe event handler:
+
+```
+function handleDelete(id: number): void
+```
+
+The employee ID must be a number. Passing a string causes a TypeScript error during type checking.
+
+Also notice:
+
+```
+@click="handleDelete(employee.id)"
+```
+
+Vue passes the current employee's ID to the function.
+
+### **One important issue with this first version**
+
+Every call to `useEmployees()` creates a new `ref`, but all calls share the same service instance. If separate components use this composable, their reactive lists won't automatically stay in sync.
+
+For a small application, we can fix this by moving the reactive state outside the function so every component shares it:
+
+```
+const employeeList = ref<Employee[]>(employees);
+
+export function useEmployees() {
+  // Keep the same operations here.
+  // All components now share employeeList.
+}
+```
+
+For this version, use that shared-state approach and remove the initial `getAllEmployees()` expression.
+
+This is a useful distinction between a composable with local state and one with shared module-level state.
+
+## **Typed forms in Vue 3 with TypeScript**
+
+We'll cover the remaining essential concepts without adding unnecessary project features.
+
+### **Understanding&#x20;**`v-model`
+
+In Vue, `v-model` creates two-way data binding between a form input and a reactive variable.
+
+Example:
+
+```
+<script setup lang="ts">
+import { ref } from "vue";
+
+const employeeName = ref<string>("");
+</script>
+
+<template>
+  <input v-model="employeeName" />
+  <p>Employee name: {{ employeeName }}</p>
+</template>
+```
+
+What happens?
+
+- Initially, `employeeName` contains an empty string.
+- You type "Ravi" into the input.
+- Vue updates `employeeName.value` to `"Ravi"`.
+- The template displays the updated value.
+
+TypeScript ensures `employeeName` is a string.
+
+### **Create a typed employee form**
+
+```
+<script setup lang="ts">
+import { reactive, ref } from "vue";
+import type { Employee } from "./employee";
+import { useEmployees } from "./employeeStore";
+
+const { addEmployee } = useEmployees();
+
+type EmployeeForm = Omit<Employee, "id">;
+
+const form = reactive<EmployeeForm>({
+  name: "",
+  email: "",
+  department: "",
+  salary: 0,
+  isActive: true
+});
+
+const errorMessage = ref<string>("");
+const successMessage = ref<string>("");
+
+function submitForm(): void {
+  errorMessage.value = "";
+  successMessage.value = "";
+
+  if (!form.name.trim()) {
+    errorMessage.value = "Name is required";
+    return;
+  }
+
+  if (!form.email.trim()) {
+    errorMessage.value = "Email is required";
+    return;
+  }
+
+  if (!Number.isFinite(form.salary) || form.salary < 0) {
+    errorMessage.value = "Enter a valid salary";
+    return;
+  }
+
+  const error = addEmployee({ ...form });
+
+  if (error) {
+    errorMessage.value = error;
+    return;
+  }
+
+  successMessage.value = "Employee created successfully";
+
+  Object.assign(form, {
+    name: "",
+    email: "",
+    department: "",
+    salary: 0,
+    isActive: true
+  });
+}
+</script>
+
+<template>
+  <form @submit.prevent="submitForm">
+    <input
+      v-model="form.name"
+      type="text"
+      placeholder="Employee name"
+    />
+
+    <input
+      v-model="form.email"
+      type="email"
+      placeholder="Email"
+    />
+
+    <input
+      v-model="form.department"
+      type="text"
+      placeholder="Department"
+    />
+
+    <input
+      v-model.number="form.salary"
+      type="number"
+      placeholder="Salary"
+    />
+
+    <label>
+      <input
+        v-model="form.isActive"
+        type="checkbox"
+      />
+      Active employee
+    </label>
+
+    <button type="submit">Add Employee</button>
+
+    <p v-if="errorMessage">{{ errorMessage }}</p>
+    <p v-if="successMessage">{{ successMessage }}</p>
+  </form>
+</template>
+```
+
+### **Understand the important concepts**
+
+`reactive<EmployeeForm>()`
+
+```
+const form = reactive<EmployeeForm>({
+  name: "",
+  email: "",
+  department: "",
+  salary: 0,
+  isActive: true
+});
+```
+
+- `reactive()` makes an object reactive.
+- `EmployeeForm` defines the object's structure.
+- TypeScript checks the properties and their values.
+
+Unlike `ref()`, you access reactive object properties directly.
+
+```
+form.name
+form.salary
+```
+
+`v-model.number`
+
+```
+<input v-model.number="form.salary" type="number" />
+```
+
+HTML input values are strings by default.
+
+The `.number` modifier asks Vue to convert the input value to a number when possible.
+
+`@submit.prevent`
+
+```
+<form @submit.prevent="submitForm">
+```
+
+- `@submit` listens for form submission.
+- `.prevent` prevents the browser's default form submission and page reload.
+- `submitForm` executes your validation and creation logic.
+
+`Object.assign()`
+
+```
+Object.assign(form, {
+  name: "",
+  email: "",
+  department: "",
+  salary: 0,
+  isActive: true
+});
+```
+
+This resets the form's properties without replacing the reactive object itself.
+
+### **TypeScript interview questions**
+
+**Why use&#x20;**`reactive()`**&#x20;instead of&#x20;**`ref()`**&#x20;for this form?**
+
+`reactive()` works directly with object properties. `ref()` wraps the object inside a ref, so you access it through `.value` in script code.
+
+**Why use&#x20;**`Omit<Employee, "id">`**&#x20;for the form?**
+
+The user does not enter an ID. The service generates it.
+
+**Why use&#x20;**`form.name.trim()`**?**
+
+It removes whitespace from the beginning and end. It also prevents a name containing only spaces from passing validation.
+
+**Does TypeScript validate the input at runtime?**
+
+No. TypeScript checks types during development and compilation. Runtime validation is still necessary for user input and external API data.
+
+## **TypeScript final coding and debugging assessment**
+
+This assessment checks whether you understand TypeScript well enough to apply it in real development and technical interviews.
+
+We'll focus on code reading, debugging, type safety, and problem-solving. Each question includes its solution and explanation.
+
+### **Code reading: Generic functions**
+
+Consider this code:
+
+```
+function getFirst<T>(items: T[]): T | undefined {
+  return items[0];
+}
+
+const firstNumber = getFirst([10, 20, 30]);
+const firstName = getFirst(["Ravi", "Priya"]);
+```
+
+What are the inferred types?
+
+```
+firstNumber // number | undefined
+firstName   // string | undefined
+```
+
+Why?
+
+- TypeScript infers `T` from the supplied array.
+- The first array contains numbers, so `T` is `number`.
+- The second contains strings, so `T` is `string`.
+- An array might be empty, so the function returns `undefined` when there is no first element.
+
+This is generic type inference.
+
+### **Debugging: Incorrect update function**
+
+Consider:
+
+```
+interface Employee {
+  id: number;
+  name: string;
+  salary: number;
+}
+
+function updateEmployee(
+  employee: Employee,
+  changes: Partial<Employee>
+): Employee {
+  return {
+    ...employee,
+    ...changes
+  };
+}
+```
+
+What's the problem?
+
+The `Partial<Employee>` type allows the caller to change the employee's ID.
+
+For example:
+
+```
+updateEmployee(employee, {
+  id: 999
+});
+```
+
+This is undesirable if employee IDs must remain unchanged.
+
+Correct implementation:
+
+```
+type EmployeeChanges = Partial<Omit<Employee, "id">>;
+
+function updateEmployee(
+  employee: Employee,
+  changes: EmployeeChanges
+): Employee {
+  return {
+    ...employee,
+    ...changes,
+    id: employee.id
+  };
+}
+```
+
+Why does this work?
+
+- `Omit` removes the ID from the update type.
+- `Partial` makes the remaining properties optional.
+- Setting `id` last preserves the original ID at runtime.
+
+### **Debugging: Unsafe API data**
+
+Consider:
+
+```
+interface Employee {
+  id: number;
+  name: string;
+}
+
+async function getEmployee(): Promise<Employee> {
+  const response = await fetch("/api/employee");
+  return response.json();
+}
+```
+
+The problem is that `response.json()` does not guarantee the returned data matches `Employee`.
+
+A safer approach:
+
+```
+async function getEmployee(): Promise<Employee> {
+  const response = await fetch("/api/employee");
+
+  if (!response.ok) {
+    throw new Error("Failed to fetch employee");
+  }
+
+  const data: unknown = await response.json();
+
+  if (
+    typeof data !== "object" ||
+    data === null ||
+    !("id" in data) ||
+    !("name" in data) ||
+    typeof data.id !== "number" ||
+    typeof data.name !== "string"
+  ) {
+    throw new Error("Invalid employee data");
+  }
+
+  return {
+    id: data.id,
+    name: data.name
+  };
+}
+```
+
+Key lesson: TypeScript types do not validate external data. You need runtime checks.
+
+### **Coding: Group employees by department**
+
+Problem: Write a generic function that groups employees by a selected property.
+
+Solution:
+
+```
+function groupBy<T, K extends keyof T>(
+  items: T[],
+  key: K
+): Record<string, T[]> {
+  return items.reduce((groups, item) => {
+    const groupName = String(item[key]);
+
+    if (!groups[groupName]) {
+      groups[groupName] = [];
+    }
+
+    groups[groupName].push(item);
+
+    return groups;
+  }, {} as Record<string, T[]>);
+}
+```
+
+Usage:
+
+```
+const employees = [
+  { id: 101, name: "Ravi", department: "IT" },
+  { id: 102, name: "Priya", department: "HR" },
+  { id: 103, name: "Arun", department: "IT" }
+];
+
+const grouped = groupBy(employees, "department");
+```
+
+Output:
+
+```
+{
+  IT: [
+    { id: 101, name: "Ravi", department: "IT" },
+    { id: 103, name: "Arun", department: "IT" }
+  ],
+  HR: [
+    { id: 102, name: "Priya", department: "HR" }
+  ]
+}
+```
+
+Why use `K extends keyof T`?
+
+It restricts the key argument to properties that exist on `T`.
+
+For example:
+
+```
+groupBy(employees, "department"); // Valid
+groupBy(employees, "age");        // TypeScript error
+```
+
+### **Interview questions**
+
+**What is the difference between&#x20;**`interface`**&#x20;and&#x20;**`type`**?**
+
+Both define types for objects. Interfaces support declaration merging and extension. Type aliases support unions, intersections, mapped types, and other type expressions.
+
+**What is the difference between&#x20;**`unknown`**&#x20;and&#x20;**`any`**?**
+
+`any` disables type checking for that value. `unknown` requires type checking before you use the value.
+
+**What is the difference between&#x20;**`never`**&#x20;and&#x20;**`void`**?**
+
+`void` represents a function that doesn't return a meaningful value. `never` represents a function that never completes normally, such as one that always throws an error.
+
+**What is type narrowing?**
+
+Type narrowing reduces a broad type to a more specific type through checks such as `typeof`, `instanceof`, and discriminated union conditions.
+
+**What does&#x20;**`keyof`**&#x20;do?**
+
+It produces a union of an object's property keys.
+
+```
+type Employee = {
+  id: number;
+  name: string;
+};
+
+type EmployeeKeys = keyof Employee;
+// "id" | "name"
+```
+
+**Does TypeScript change JavaScript runtime behavior?**
+
+No. TypeScript types are erased during compilation. The resulting JavaScript runs at runtime.
