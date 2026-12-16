@@ -74,6 +74,67 @@ var age = 25;
 - Allows redeclaration.
 - Avoid using it in modern JavaScript unless you have a specific reason.
 
+##  Why to avoid var?
+  
+var is avoided in modern JavaScript because it creates silent bugs through function-wide scoping, accidental redeclarations, and confusing hoisting behavior, which let and const were specifically introduced in ES6 (2015) to fix.
+
+1. Variables "Leak" Out of Blocks (if, for, {})
+
+Unlike almost every other programming language, var ignores curly braces {} (except for functions). If you declare a var inside an if block or a for loop, it leaks into the surrounding function or global scope and can accidentally overwrite other variables.
+javascript
+if (true) {
+  var message = "Hello";
+  let secret = "Hidden";
+}
+
+console.log(message); // "Hello" (Leaked outside the block!)
+console.log(secret);  // ReferenceError: secret is not defined (Properly contained)
+Use code with caution.
+
+2. Silent Redeclaration Overwrites Data
+
+var allows you to declare the exact same variable name twice in the same scope without throwing an error. In large files, this makes it easy to accidentally overwrite an existing variable without realizing it.
+javascript
+var userRole = "Admin";
+// ... 100 lines of code later ...
+var userRole = "Guest"; // No error thrown! "Admin" is silently overwritten.
+
+let status = "Active";
+let status = "Inactive"; // SyntaxError: Identifier 'status' has already been declared
+Use code with caution.
+
+3. Confusing Hoisting Behavior
+
+JavaScript moves variable declarations to the top of their scope before running the code (called hoisting).
+• With var, the variable is automatically initialized as undefined, meaning your code can read it before it is declared without crashing—often leading to hard-to-trace logic errors.
+• With let and const, accessing a variable before its declaration throws a clear ReferenceError, immediately alerting you to the mistake.
+javascript
+console.log(score); // undefined (Silent bug)
+var score = 100;
+
+console.log(level); // ReferenceError: Cannot access 'level' before initialization
+let level = 1;
+Use code with caution.
+
+4. Classic Loop Closure Bugs
+
+Because var shares a single variable across all iterations of a loop, asynchronous operations (like setTimeout or event listeners) inside a loop all end up referencing the final value instead of the value from each iteration.
+javascript
+for (var i = 0; i < 3; i++) {
+  setTimeout(() => console.log(i), 100); 
+}
+// Prints: 3, 3, 3 (Because all callbacks share the same 'i')
+
+for (let j = 0; j < 3; j++) {
+  setTimeout(() => console.log(j), 100);
+}
+// Prints: 0, 1, 2 ('let' creates a fresh binding per iteration)
+Use code with caution.
+
+5. Accidental Global Window Pollution
+
+When you declare a var at the top level of a script (outside any function), JavaScript attaches it directly to the global window object in browsers. This can accidentally overwrite built-in browser properties or clash with third-party scripts. let and const stay safely out of the window object.
+
 ### **B. let**
 
 ```
