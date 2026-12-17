@@ -3153,6 +3153,64 @@ const { name } = require("./employee");
 
 Modern frontend applications, including Vue projects built with Vite, commonly use ES Modules.
 
+ES Modules (ESM) is the modern, official JavaScript standard that uses import/export syntax and loads asynchronously, while CommonJS (CJS) is the older Node.js system that uses require()/module.exports and loads synchronously.
+
+Core Differences
+
+
+Feature	ES Modules (ESM)	CommonJS (CJS)
+Syntax
+	import / export	require() / module.exports
+Loading Behavior
+	Asynchronous (non-blocking)	Synchronous (loads one by one)
+Evaluation
+	Static (parsed before code runs)	Dynamic (evaluated at runtime)
+Where it runs
+	Browsers and modern Node.js	Primarily Node.js (needs bundlers for browsers)
+Tree-shaking
+	Supported (unused code can be removed)	Not supported well (due to dynamic require)
+Top-level await
+	Supported	Not supported
+Default file extension
+	.mjs (or .js with "type": "module")	.cjs (or .js by default in Node)
+
+
+Syntax Comparison
+
+
+1. Exporting
+
+CommonJS (math.cjs):
+javascript
+const add = (a, b) => a + b;
+const subtract = (a, b) => a - b;
+
+// Exporting multiple values
+module.exports = { add, subtract };
+Use code with caution.
+ES Modules (math.mjs):
+javascript
+export const add = (a, b) => a + b;
+export const subtract = (a, b) => a - b;
+Use code with caution.
+
+2. Importing
+
+CommonJS:
+javascript
+const { add, subtract } = require('./math');
+Use code with caution.
+ES Modules:
+javascript
+import { add, subtract } from './math.js'; // File extension is required in Node.js
+Use code with caution.
+
+Key Technical Distinctions
+
+• Static vs. Dynamic: Because CommonJS require() is just a normal function call, you can put it inside an if statement or construct the file path dynamically. ESM import statements must sit at the top level of the file so tools like Vite or Webpack can analyze dependencies before running the code (enabling tree-shaking to reduce bundle size).
+• Live Bindings vs. Copies: CommonJS exports a copy of a value. If the original variable changes later inside the module, the imported value won't update. ES Modules export live read-only bindings—if the exported variable updates inside its module, the imported reference reflects that new value.
+• Node.js Configuration: To use ES Modules in a standard .js file inside a Node project, add "type": "module" to your package.json.
+
 ### **Important interview concepts**
 
 - Each ES module has its own scope.
