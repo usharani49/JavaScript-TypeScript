@@ -3187,29 +3187,60 @@ const subtract = (a, b) => a - b;
 
 // Exporting multiple values
 module.exports = { add, subtract };
-Use code with caution.
+
 ES Modules (math.mjs):
 javascript
 export const add = (a, b) => a + b;
 export const subtract = (a, b) => a - b;
-Use code with caution.
 
 2. Importing
 
 CommonJS:
 javascript
 const { add, subtract } = require('./math');
-Use code with caution.
+
 ES Modules:
 javascript
 import { add, subtract } from './math.js'; // File extension is required in Node.js
-Use code with caution.
 
 Key Technical Distinctions
 
 • Static vs. Dynamic: Because CommonJS require() is just a normal function call, you can put it inside an if statement or construct the file path dynamically. ESM import statements must sit at the top level of the file so tools like Vite or Webpack can analyze dependencies before running the code (enabling tree-shaking to reduce bundle size).
 • Live Bindings vs. Copies: CommonJS exports a copy of a value. If the original variable changes later inside the module, the imported value won't update. ES Modules export live read-only bindings—if the exported variable updates inside its module, the imported reference reflects that new value.
 • Node.js Configuration: To use ES Modules in a standard .js file inside a Node project, add "type": "module" to your package.json.
+
+Here is a minimal, two-file example for each so you can compare them at a glance.
+
+1. CommonJS (.cjs or default .js in Node)
+
+greet.js:
+javascript
+function sayHi(name) {
+  return `Hi, ${name}!`;
+}
+
+module.exports = sayHi;
+
+app.js:
+javascript
+const sayHi = require('./greet');
+
+console.log(sayHi('Alex')); // Hi, Alex!
+
+2. ES Modules (.mjs or .js with "type": "module")
+
+greet.mjs:
+javascript
+export function sayHi(name) {
+  return `Hi, ${name}!`;
+}
+
+app.mjs:
+javascript
+import { sayHi } from './greet.mjs';
+
+console.log(sayHi('Alex')); // Hi, Alex!
+
 
 ### **Important interview concepts**
 
