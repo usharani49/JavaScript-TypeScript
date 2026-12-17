@@ -3158,25 +3158,17 @@ ES Modules (ESM) is the modern, official JavaScript standard that uses import/ex
 Core Differences
 
 
-Feature	ES Modules (ESM)	CommonJS (CJS)
-Syntax
-	import / export	require() / module.exports
-Loading Behavior
-	Asynchronous (non-blocking)	Synchronous (loads one by one)
-Evaluation
-	Static (parsed before code runs)	Dynamic (evaluated at runtime)
-Where it runs
-	Browsers and modern Node.js	Primarily Node.js (needs bundlers for browsers)
-Tree-shaking
-	Supported (unused code can be removed)	Not supported well (due to dynamic require)
-Top-level await
-	Supported	Not supported
-Default file extension
-	.mjs (or .js with "type": "module")	.cjs (or .js by default in Node)
+Feature							ES Modules (ESM)															CommonJS (CJS)
+Syntax							import / export															require() / module.exports
+Loading Behavior                Asynchronous (non-blocking)												Synchronous (loads one by one)
+Evaluation                      Static (parsed before code runs)	                                    Dynamic (evaluated at runtime)
+Where it runs                   Browsers and modern Node.js												Primarily Node.js (needs bundlers for browsers)
+Tree-shaking					Supported (unused code can be removed)									Not supported well (due to dynamic require)
+Top-level await					Supported																Not supported
+Default file extension			.mjs (or .js with "type": "module")										.cjs (or .js by default in Node)
 
 
 Syntax Comparison
-
 
 1. Exporting
 
