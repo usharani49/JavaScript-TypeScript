@@ -3086,6 +3086,8 @@ import employee from "./employee.js";
 
 This works even though the exported function is named `getEmployee`.
 
+Default exports share one primary value per file and can be imported with any name without curly braces, while named exports share multiple values per file that must be imported by their exact names inside curly braces.
+
 ### **Named export vs Default export**
 
 | Named export              | Default export             |
