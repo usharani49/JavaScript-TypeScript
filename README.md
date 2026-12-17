@@ -89,7 +89,6 @@ if (true) {
 
 console.log(message); // "Hello" (Leaked outside the block!)
 console.log(secret);  // ReferenceError: secret is not defined (Properly contained)
-Use code with caution.
 
 2. Silent Redeclaration Overwrites Data
 
@@ -101,7 +100,6 @@ var userRole = "Guest"; // No error thrown! "Admin" is silently overwritten.
 
 let status = "Active";
 let status = "Inactive"; // SyntaxError: Identifier 'status' has already been declared
-Use code with caution.
 
 3. Confusing Hoisting Behavior
 
@@ -114,7 +112,6 @@ var score = 100;
 
 console.log(level); // ReferenceError: Cannot access 'level' before initialization
 let level = 1;
-Use code with caution.
 
 4. Classic Loop Closure Bugs
 
@@ -129,7 +126,6 @@ for (let j = 0; j < 3; j++) {
   setTimeout(() => console.log(j), 100);
 }
 // Prints: 0, 1, 2 ('let' creates a fresh binding per iteration)
-Use code with caution.
 
 5. Accidental Global Window Pollution
 
@@ -1962,7 +1958,61 @@ The variable `greet` is hoisted and initially set to `undefined`. The function a
 
 Calling `undefined()` produces a TypeError.
 
-Remember the difference between function declarations and function expressions.
+Only function declarations (function greet() {}) can be called anywhere, whereas function expressions (var greet = function() {}) behave like regular variables and cannot be called before they are assigned.
+
+How JavaScript reads your original code
+
+Even though you put a function inside var greet, JavaScript treats it as a variable assignment. During its memory-creation phase (hoisting), JavaScript splits your code like this:
+javascript
+var greet; // Step 1: Variable name is created at the top, set to undefined
+
+greet();   // Step 2: You try to call undefined() -> TypeError!
+
+greet = function() { // Step 3: The function is finally attached here (too late)
+  console.log("Hello");
+};
+
+The key difference
+
+• Function Declaration (function greet() {}): JavaScript loads the entire function body into memory before running any code, so calling it from anywhere works.
+• Function Expression (var greet = function() {}): JavaScript only loads the variable name (greet) first, leaving it empty (undefined) until the code execution reaches that exact line.
+
+## How arrow functions (() => {}) behave with hoisting?
+
+Arrow functions (() => {}) are not hoisted with their function body—they follow the exact same hoisting rules as the variable keyword (const, let, or var) used to declare them.
+Because arrow functions are always written as expressions assigned to variables, calling them before the line where they are defined will always throw an error.
+
+How it behaves by keyword
+
+
+Keyword Used	              What Happens During Hoisting	                                               Error Thrown When Called Early
+const / let       Variable is hoisted into the Temporal Dead Zone (TDZ) (uninitialized).	     ReferenceError: Cannot access 'greet' before initialization
+var               Variable is hoisted and initialized with undefined.	                         TypeError: greet is not a function
+
+
+Code Examples
+
+With const (Modern standard):
+```
+greet(); // ReferenceError: Cannot access 'greet' before initialization
+
+const greet = () => {
+  console.log("Hello");
+};
+```
+With var:
+javascript
+```
+greet(); // TypeError: greet is not a function
+
+var greet = () => {
+  console.log("Hello");
+};
+```
+Quick Rule to Remember
+
+If a function starts with function name() {}, you can call it anywhere. If it uses = (whether function() or () => {}), you must define it before calling it.
+
 
 ## **JavaScript Execution Context**
 
